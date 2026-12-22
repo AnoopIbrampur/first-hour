@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+.env
+.env.*
+.DS_Store
+coverage
+playwright-report
+test-results
+blob-report
+*.tsbuildinfo
+.claude/settings.local.json
+.claude/launch.json
+.playwright-mcp

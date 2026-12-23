@@ -20,7 +20,7 @@ export function DangerLine() {
         <PhoneIcon />
       </span>
       <span>
-        If someone is threatening or hurting you, will not leave, or might hurt themselves, <Call911 />.
+        If someone is threatening or hurting you, will not leave, or might hurt themselves, <span className="whitespace-nowrap"><Call911 />.</span>
       </span>
     </p>
   );

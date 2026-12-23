@@ -28,3 +28,7 @@ All text in both sets is invented. People, businesses, phone numbers (555-01XX),
 addresses are made up; links use reserved or obviously invented domains. Scores on these
 sets show how the checker behaves on these examples. They do not measure accuracy on real
 scams, which change constantly and are written by people trying to avoid detection.
+
+`heldout-2/` was written on December 22, 2026, after the first held-out run and before the rule
+fixes that followed the final review. Its writer had not seen the rules, the other sets or the
+review. It is run once, like the first.

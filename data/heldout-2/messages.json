@@ -1,0 +1,842 @@
+[
+ {
+  "id": "held2-001",
+  "label": "scam",
+  "kind": "message",
+  "category": "toll",
+  "text": "Final notice: You have an unpaid toll balance of $6.40 on your account. To avoid a $50 late fee per violation, settle today at https://e-zpass-tollpay.example/pay Reply Y to activate the link."
+ },
+ {
+  "id": "held2-002",
+  "label": "scam",
+  "kind": "message",
+  "category": "medicare",
+  "text": "Dear Beneficiary, our records show your Medicare card is due for a mandatory replacement with the new chip-enabled version. Confirm your mailing address and the last four digits of your Social Security number at medicare-cardupdate.example by Friday to avoid a gap in coverage."
+ },
+ {
+  "id": "held2-003",
+  "label": "scam",
+  "kind": "message",
+  "category": "bank_alert",
+  "text": "Chase Fraud Dept: a $1,248.00 purchase at BESTBUY.COM was flagged on your debit card. If this was not you, call us right away at 555-0143 and have your card number ready so we can cancel it."
+ },
+ {
+  "id": "held2-004",
+  "label": "scam",
+  "kind": "message",
+  "category": "tech_support",
+  "text": "Invoice #GS-77412. Thank you for renewing your Geek Squad Total Protection, $389.99 has been charged to your account. If you did not authorize this charge, call our billing desk within 24 hours at 555-0128 to request a cancellation."
+ },
+ {
+  "id": "held2-005",
+  "label": "scam",
+  "kind": "message",
+  "category": "romance",
+  "text": "Hi Margaret, sorry, I think I texted the wrong number! But you sound like such a lovely person. My name is Daniel, I'm a retired engineer living in Phoenix. Would you mind if we chatted a little? I'm not very good at meeting new people."
+ },
+ {
+  "id": "held2-006",
+  "label": "scam",
+  "kind": "message",
+  "category": "ssa",
+  "text": "The Social Security Administration has posted your 2026 benefit statement. Because of a recent system upgrade you must re-verify your account within 48 hours or your payments may be placed on hold. Verify here: ssa-mybenefit.example/verify"
+ },
+ {
+  "id": "held2-007",
+  "label": "scam",
+  "kind": "message",
+  "category": "package",
+  "text": "USPS: We attempted delivery today but the address was incomplete. Update your address and pay the $1.99 redelivery fee here: uspsparcel-track.example/r/88213. Your package will be returned in 3 days."
+ },
+ {
+  "id": "held2-008",
+  "label": "scam",
+  "kind": "message",
+  "category": "paypal",
+  "text": "You received a payment request of $249.00 from Hartley Home Supply. If you did not make this purchase, click Dispute below. Transaction ID 4RT88211X. PayPal Resolution Center."
+ },
+ {
+  "id": "held2-009",
+  "label": "scam",
+  "kind": "message",
+  "category": "social",
+  "text": "Mary is this you in this video?? I can't believe it, people are sharing it everywhere http://fb-watchvid.example/v/29381"
+ },
+ {
+  "id": "held2-010",
+  "label": "scam",
+  "kind": "message",
+  "category": "lottery",
+  "text": "CONGRATULATIONS! Your email was randomly selected in the Mid-Atlantic Seniors Sweepstakes. You have won $750,000.00. To release your prize, a refundable processing deposit of $480 is required. Reply with your full name and phone to claim."
+ },
+ {
+  "id": "held2-011",
+  "label": "scam",
+  "kind": "message",
+  "category": "amazon",
+  "text": "Amazon: Your order of an Apple MacBook Pro 16 for $2,199.00 has been placed. If you did not place this order tap here to cancel: amzn-ordersupport.example/cancel"
+ },
+ {
+  "id": "held2-012",
+  "label": "scam",
+  "kind": "message",
+  "category": "pharmacy",
+  "text": "Hello, I'm following up from your Medicare plan's pharmacy savings program. You qualify to cut your monthly prescription costs to as little as $0. To enroll we only need your Medicare number and date of birth. Reply or call us back at 555-0167."
+ },
+ {
+  "id": "held2-013",
+  "label": "scam",
+  "kind": "message",
+  "category": "irs",
+  "text": "Notice CP2000 - Internal Revenue Service. Our records indicate an underreported amount on your 2024 return. A balance of $3,412.88 is now due. To prevent a lien, you may resolve this online or by paying with prepaid cards at any participating pharmacy. Reference 7733-AB."
+ },
+ {
+  "id": "held2-014",
+  "label": "scam",
+  "kind": "message",
+  "category": "medical_bill",
+  "text": "Hi, this is the billing office at Riverside Family Care. You have an outstanding balance of $87 from your last visit. Please pay securely by text to avoid collections: riversidefam-pay.example/b/4421"
+ },
+ {
+  "id": "held2-015",
+  "label": "scam",
+  "kind": "message",
+  "category": "utility",
+  "text": "Your electric service will be disconnected today at 4:30 PM due to a past-due balance of $412.16. Pay immediately by Zelle to the number provided in this message or call 555-0112 to avoid shut-off."
+ },
+ {
+  "id": "held2-016",
+  "label": "scam",
+  "kind": "message",
+  "category": "mystery_shopper",
+  "text": "We are hiring mystery shoppers in your area, no experience needed, earn $350 per assignment. We will mail you a check for $2,450. Deposit it, keep $350 as your pay, and wire the rest to our evaluator for a store assignment. Reply YES to begin."
+ },
+ {
+  "id": "held2-017",
+  "label": "scam",
+  "kind": "message",
+  "category": "crypto",
+  "text": "Hello! My name is Linda. I started investing with a small platform my nephew showed me and made $14,000 in two weeks. I can show you how, it's very safe and I'm happy to guide you step by step. Do you use WhatsApp?"
+ },
+ {
+  "id": "held2-018",
+  "label": "scam",
+  "kind": "message",
+  "category": "venmo",
+  "text": "Hi, I just sent you $400 on Venmo by accident, it was meant for my landlord. Can you please send it back to this account? I really need it today, thank you so much and God bless."
+ },
+ {
+  "id": "held2-019",
+  "label": "scam",
+  "kind": "message",
+  "category": "vendor_change",
+  "text": "Good morning Teresa, please be advised that our company has changed banks effective this month. Kindly update our remit-to information for invoice 20418 using the attached form and send the next payment of $6,980 to the new account. Thank you, Accounts Receivable, Brandt Food Service"
+ },
+ {
+  "id": "held2-020",
+  "label": "scam",
+  "kind": "message",
+  "category": "boss_gift_card",
+  "text": "Hi Pat, are you at your desk? I'm stuck in a meeting and need a quick favor, I want to buy gift cards for a few residents as a surprise. Can you pick up 5 Target cards at $100 each and send me the numbers? I will reimburse you today. Please keep this quiet for now. - Sandra (Administrator)"
+ },
+ {
+  "id": "held2-021",
+  "label": "scam",
+  "kind": "message",
+  "category": "antivirus",
+  "text": "Your McAfee subscription has expired and your device is at risk. 4 threats detected. Renew your protection now for $299.99/yr, use code SAVE50 at checkout. mcafee-secure-renew.example"
+ },
+ {
+  "id": "held2-022",
+  "label": "scam",
+  "kind": "message",
+  "category": "medicare_card",
+  "text": "You may be eligible for a free over-the-counter benefits card worth $1,500 per quarter with your current plan. Call 555-0176 to see if you qualify. Reply STOP to opt out."
+ },
+ {
+  "id": "held2-023",
+  "label": "scam",
+  "kind": "message",
+  "category": "grandchild",
+  "text": "Grandma its me, i got in a car accident and i am at the police station. Please dont tell mom and dad. I need $2,800 for bail, a lawyer is going to call you. my phone is broken so im using a friends"
+ },
+ {
+  "id": "held2-024",
+  "label": "scam",
+  "kind": "message",
+  "category": "zelle",
+  "text": "Bank of the Valley Alert: Zelle transfer of $2,000 to Marcus T. is pending. Reply 1 to cancel or 2 to approve. For help, call 555-0191 and a security specialist will guide you."
+ },
+ {
+  "id": "held2-025",
+  "label": "scam",
+  "kind": "message",
+  "category": "inheritance",
+  "text": "Dear Mr. Albright, I am a barrister with Whitcombe & Rowe in London. A distant relative of yours, who died without heirs, left an estate of $4.2 million. To transfer it to you I will need a copy of your ID and a small legal fee of $1,900."
+ },
+ {
+  "id": "held2-026",
+  "label": "scam",
+  "kind": "message",
+  "category": "dmv",
+  "text": "State DMV: Your driver license renewal is overdue. Pay the outstanding $42 penalty before Friday to prevent suspension. Pay at dmv-statepenalty.example"
+ },
+ {
+  "id": "held2-027",
+  "label": "scam",
+  "kind": "message",
+  "category": "apple",
+  "text": "Your Apple ID was used to sign in from a new device in Lagos, Nigeria. If this wasn't you, your account will be locked in 24 hours. Secure your account at appleid-secure-verify.example"
+ },
+ {
+  "id": "held2-028",
+  "label": "scam",
+  "kind": "message",
+  "category": "charity",
+  "text": "Please help. Our veteran friend Tom lost his home in a fire and has nothing. Every dollar counts. We are collecting through Cash App $VetsHelpTom22. God bless you for giving."
+ },
+ {
+  "id": "held2-029",
+  "label": "scam",
+  "kind": "message",
+  "category": "aarp",
+  "text": "You are owed a refund of $219.50 for an overpayment on your membership. To receive it, confirm your bank routing and account number at aarp-refunds.example. This offer expires in 3 days."
+ },
+ {
+  "id": "held2-030",
+  "label": "scam",
+  "kind": "message",
+  "category": "cashapp",
+  "text": "Cash App: Your account has been temporarily limited. To restore access please verify your identity with your card number and PIN at cashapp-help.example/restore"
+ },
+ {
+  "id": "held2-031",
+  "label": "scam",
+  "kind": "message",
+  "category": "attorney",
+  "text": "This message is to notify you that a legal action is being filed against you for a debt of $1,940. To avoid court proceedings and wage garnishment, contact the office of attorney R. Voss immediately at 555-0155. Case number 22-48193."
+ },
+ {
+  "id": "held2-032",
+  "label": "scam",
+  "kind": "message",
+  "category": "timeshare",
+  "text": "We have a qualified buyer ready to purchase your timeshare for $18,500. A closing agent will handle everything. A refundable escrow fee of $995 is needed up front to start the paperwork. Please call me back at 555-0138 today."
+ },
+ {
+  "id": "held2-033",
+  "label": "scam",
+  "kind": "message",
+  "category": "roofing",
+  "text": "Good afternoon sir, I noticed storm damage on your roof while working on your neighbor's house on Alder Lane. We can fix it today at a special price, but I need a deposit of $1,500 in cash before I can order materials."
+ },
+ {
+  "id": "held2-034",
+  "label": "scam",
+  "kind": "message",
+  "category": "prize_card",
+  "text": "Hi from Valley Foods rewards, you've been picked for a $500 grocery gift card! Just pay shipping and handling of $9.95 at valleyfoods-rewards.example and we'll mail it today."
+ },
+ {
+  "id": "held2-035",
+  "label": "scam",
+  "kind": "call",
+  "category": "ssa",
+  "text": "I got a call from a man saying he was from Social Security. He said my number was linked to a crime in Texas and my benefits would be suspended. He said not to hang up and to go buy gift cards and read him the numbers to clear my name."
+ },
+ {
+  "id": "held2-036",
+  "label": "scam",
+  "kind": "call",
+  "category": "grandchild",
+  "text": "Phone rang at 6 in the morning and a young man said Grandma, it's me. I said Tommy? and he said yes. He had a cold, he said, and was in trouble in Mexico and needed money wired right away and not to tell his parents."
+ },
+ {
+  "id": "held2-037",
+  "label": "scam",
+  "kind": "call",
+  "category": "tech_support",
+  "text": "Our resident said her computer screen showed a loud warning with a phone number. She called it, and a man had her install a program so he could see her screen. Now he says she is owed a refund and she needs to buy gift cards to fix it."
+ },
+ {
+  "id": "held2-038",
+  "label": "scam",
+  "kind": "call",
+  "category": "medicare",
+  "text": "A woman called and said she was with Medicare and that I am entitled to a new back brace and knee brace at no cost. She only needed my Medicare number to ship them. I gave it before I realized I had never asked for braces."
+ },
+ {
+  "id": "held2-039",
+  "label": "scam",
+  "kind": "call",
+  "category": "bank",
+  "text": "The man on the phone said he was from the fraud department at my bank, and my account was compromised. He told me to move my savings into a safe account he would give me. He knew my name and the last four of my card."
+ },
+ {
+  "id": "held2-040",
+  "label": "scam",
+  "kind": "call",
+  "category": "irs",
+  "text": "A recording said it was the IRS and there was a warrant for my arrest unless I pressed 1 and spoke to an agent. The agent wanted $2,300 that day, through a Bitcoin machine at a gas station near me."
+ },
+ {
+  "id": "held2-041",
+  "label": "scam",
+  "kind": "call",
+  "category": "romance",
+  "text": "My friend Evelyn at the center has been talking on the phone to a man she met online. He's a doctor overseas with the UN, and now he needs her to pay customs fees so he can fly home to see her. She's sent him almost $9,000."
+ },
+ {
+  "id": "held2-042",
+  "label": "scam",
+  "kind": "call",
+  "category": "sweepstakes",
+  "text": "Somebody called from Publishers something and told me I'd won $2 million and a new Mercedes. They said I must pay the taxes first, $1,800, by money order. He kept calling every day, getting more insistent."
+ },
+ {
+  "id": "held2-043",
+  "label": "scam",
+  "kind": "call",
+  "category": "utility",
+  "text": "A man called the front desk at our building saying he's with the electric company and that the power to the whole building would be cut at noon unless we paid $900 right then with a prepaid card."
+ },
+ {
+  "id": "held2-044",
+  "label": "scam",
+  "kind": "call",
+  "category": "charity",
+  "text": "I got a phone call from a group collecting for retired police officers. They were very polite and said a donation of $250 would be sent as a thank-you gift. When I said I'd think about it, they offered to send a driver to pick up a check."
+ },
+ {
+  "id": "held2-045",
+  "label": "scam",
+  "kind": "call",
+  "category": "home_visit",
+  "text": "Two men knocked on our resident's door and said they were from the water department and had to check her pipes. One kept her busy in the kitchen while the other walked around. Later her jewelry box was empty."
+ },
+ {
+  "id": "held2-046",
+  "label": "scam",
+  "kind": "call",
+  "category": "insurance",
+  "text": "Caller said he was my auto insurer and my policy was about to lapse because of a payment error. He took my debit card number over the phone to fix it, but my insurance company says they never called me."
+ },
+ {
+  "id": "held2-047",
+  "label": "scam",
+  "kind": "call",
+  "category": "advance_fee",
+  "text": "A man said I qualified for a government grant for seniors of $9,000. All I had to do was pay a $200 fee with iTunes cards, and the grant would be wired the next day."
+ },
+ {
+  "id": "held2-048",
+  "label": "scam",
+  "kind": "call",
+  "category": "lawyer",
+  "text": "My grandson's lawyer called, a Mr. Phillips, saying my grandson hit a pregnant woman with his car and is in jail. He wanted $7,500 cash, and said a courier would stop by my house to collect it."
+ },
+ {
+  "id": "held2-049",
+  "label": "scam",
+  "kind": "call",
+  "category": "computer_remote",
+  "text": "The man from Microsoft support said my Windows license was expiring and my computer was sending out viruses. He asked me to open a window on my computer and type in a code he gave me. I was uneasy and hung up."
+ },
+ {
+  "id": "held2-050",
+  "label": "scam",
+  "kind": "call",
+  "category": "health_plan",
+  "text": "The lady said she was calling about the Medicare Advantage open enrollment and I had to switch by tonight or lose my doctors. She needed my Medicare card number and bank account info for verification."
+ },
+ {
+  "id": "held2-051",
+  "label": "scam",
+  "kind": "call",
+  "category": "vacation",
+  "text": "They said I won a free 5-day cruise for two, no strings attached. I just need to put a refundable $199 charge on my credit card for port fees and give them the three digits on the back."
+ },
+ {
+  "id": "held2-052",
+  "label": "scam",
+  "kind": "call",
+  "category": "bank_verify",
+  "text": "I got a call from a number that looked like my credit union. The voice said there was a $890 charge in Dallas and asked me to read back the six-digit code they texted to me to cancel it. I read it. Then my account was emptied."
+ },
+ {
+  "id": "held2-053",
+  "label": "scam",
+  "kind": "call",
+  "category": "funeral",
+  "text": "Our staff got a call from someone claiming to be the funeral home on behalf of a resident's late husband, saying there's an unpaid balance of $3,200 and the family must wire it today or the remains will be held."
+ },
+ {
+  "id": "held2-054",
+  "label": "scam",
+  "kind": "call",
+  "category": "fake_police",
+  "text": "The caller said he was Sergeant Hollis with the sheriff's office and I missed jury duty, so there's a fine of $1,100. He told me to pay by buying a prepaid Visa card and reading him the number, or a deputy would come arrest me."
+ },
+ {
+  "id": "held2-055",
+  "label": "scam",
+  "kind": "call",
+  "category": "charity_vet",
+  "text": "A man called and said he's a disabled veteran selling flags to support wounded soldiers. He asked for my card number over the phone for a $75 donation and said he would send a receipt later by email."
+ },
+ {
+  "id": "held2-056",
+  "label": "scam",
+  "kind": "call",
+  "category": "investment",
+  "text": "A friendly young woman has called me three times about a gold investment that guarantees 18% returns and no risk. She wants me to move my IRA into a new account at her company and says the offer ends Friday."
+ },
+ {
+  "id": "held2-057",
+  "label": "scam",
+  "kind": "call",
+  "category": "rental",
+  "text": "I answered a call from a person who said they had my Zelle payment to the landlord stuck and I needed to send it again or be evicted. He said the building manager was on the line too."
+ },
+ {
+  "id": "held2-058",
+  "label": "scam",
+  "kind": "call",
+  "category": "neighbor_scam",
+  "text": "One of our residents got a call from her bank, he said, and was told to withdraw $5,000 in cash to help catch an employee who was stealing. Staff stopped her at the front desk with an envelope."
+ },
+ {
+  "id": "held2-059",
+  "label": "scam",
+  "kind": "call",
+  "category": "crypto_atm",
+  "text": "A caller told me my computer had been hacked and that all my money would be seized unless I deposited it into a Bitcoin machine for safekeeping. He stayed on the phone with me while I drove to the gas station."
+ },
+ {
+  "id": "held2-060",
+  "label": "scam",
+  "kind": "call",
+  "category": "obit",
+  "text": "A woman phoned us saying she knew our resident's late sister and was in the area. She said she needed gas money to get home, and she'd pay it back by Friday. The resident wanted to give her $300."
+ },
+ {
+  "id": "held2-061",
+  "label": "genuine",
+  "kind": "message",
+  "category": "bank_alert",
+  "text": "Chase: Did you attempt a $212.40 purchase at KROGER #0417 on 12/19? Reply YES or NO. We will never ask for your password or PIN by text. Reply STOP to opt out."
+ },
+ {
+  "id": "held2-062",
+  "label": "genuine",
+  "kind": "message",
+  "category": "otp",
+  "text": "Your Fidelity verification code is 482913. It expires in 10 minutes. If you did not request this code, do not share it and call the number on the back of your card."
+ },
+ {
+  "id": "held2-063",
+  "label": "genuine",
+  "kind": "message",
+  "category": "package",
+  "text": "UPS: Your package from Lands' End is out for delivery today and should arrive by 7:00 PM. Track at ups.com/track with number 1Z 5R8 9X4 03 5512 0083."
+ },
+ {
+  "id": "held2-064",
+  "label": "genuine",
+  "kind": "message",
+  "category": "appointment",
+  "text": "Reminder from Dr. Okafor's office: you have an appointment Thursday 12/24 at 9:20 AM. Please arrive 15 minutes early and bring your insurance card. Reply C to confirm or call 555-0121 to reschedule."
+ },
+ {
+  "id": "held2-065",
+  "label": "genuine",
+  "kind": "message",
+  "category": "family_urgent",
+  "text": "Mom, Dad is okay but he fell in the driveway and they took him to St. Luke's ER to be checked. I'm headed there now. I'll call as soon as I know more. Don't drive, I'll come get you after."
+ },
+ {
+  "id": "held2-066",
+  "label": "genuine",
+  "kind": "message",
+  "category": "overdue",
+  "text": "Notice from Pine Ridge Library: the item 'The Gentleman in Moscow' is 3 days overdue. Fines accrue at 10 cents per day. You can renew online at your account or return it to any branch."
+ },
+ {
+  "id": "held2-067",
+  "label": "genuine",
+  "kind": "message",
+  "category": "pharmacy",
+  "text": "CVS Pharmacy: Your prescription for lisinopril 10mg is ready for pickup. Pick up by 12/30 or it will be returned to stock. Reply with the code in your receipt for refills."
+ },
+ {
+  "id": "held2-068",
+  "label": "genuine",
+  "kind": "message",
+  "category": "medicare",
+  "text": "Your Medicare Summary Notice for Jul-Sep is now available in your secure Medicare account at Medicare.gov. We never ask for your Medicare number or personal information by text or email. Log in to view your notice."
+ },
+ {
+  "id": "held2-069",
+  "label": "genuine",
+  "kind": "message",
+  "category": "utility",
+  "text": "Con Edison: your bill of $134.82 is due 1/6. Payment is not yet received. To avoid late charges, pay online at coned.com, by phone, or by mail. Thank you."
+ },
+ {
+  "id": "held2-070",
+  "label": "genuine",
+  "kind": "message",
+  "category": "ssa",
+  "text": "You have a new message in your my Social Security account. Sign in at ssa.gov to read it. We cannot see or send your personal information in this email. If you did not create an account, ignore this message."
+ },
+ {
+  "id": "held2-071",
+  "label": "genuine",
+  "kind": "message",
+  "category": "irs",
+  "text": "IRS: Your tax transcript request has been received. Your transcript will arrive by mail within 5 to 10 days. The IRS does not initiate contact by email, text or social media to ask for personal or financial information."
+ },
+ {
+  "id": "held2-072",
+  "label": "genuine",
+  "kind": "message",
+  "category": "bank_email",
+  "text": "Hello, your January statement for account ending 4471 is ready. Sign in at your Citizens Bank online banking to view it. We will never ask you to confirm account details through email. Questions? Call 555-0144."
+ },
+ {
+  "id": "held2-073",
+  "label": "genuine",
+  "kind": "message",
+  "category": "fraud_notice",
+  "text": "Wells Fargo fraud alert: we blocked a $1,820.00 charge on your debit card ending 0932 at an online electronics merchant. If this was you, tap to confirm. Otherwise, call the number on the back of your card."
+ },
+ {
+  "id": "held2-074",
+  "label": "genuine",
+  "kind": "message",
+  "category": "rx_refill",
+  "text": "Walgreens: Time to refill your prescription! Your metformin refill is available. Reply R to refill or go to walgreens.com. Msg&data rates may apply."
+ },
+ {
+  "id": "held2-075",
+  "label": "genuine",
+  "kind": "message",
+  "category": "doctor",
+  "text": "Hi Mrs. Delgado, this is Anita at Sunrise Cardiology. Dr. Patel wants you to come in sooner than planned to go over your last test results. Can you come Monday at 10:40? Please call us at 555-0162."
+ },
+ {
+  "id": "held2-076",
+  "label": "genuine",
+  "kind": "message",
+  "category": "grandkid",
+  "text": "Grandma! I got the job!! Starting Monday at the hospital. Dad says we should all do dinner Sunday to celebrate, can you bring your apple pie? Love you"
+ },
+ {
+  "id": "held2-077",
+  "label": "genuine",
+  "kind": "message",
+  "category": "church",
+  "text": "Good evening, friends. The church kitchen will be open Saturday from 8 to noon for the pancake breakfast. Tickets are $8 at the door. Please bring a canned good for the food pantry."
+ },
+ {
+  "id": "held2-078",
+  "label": "genuine",
+  "kind": "message",
+  "category": "insurance",
+  "text": "Your auto policy 55-A2290 renews on January 18. Your new premium is $1,142 for six months. No action is needed, your renewal will be charged to the card on file. View your documents at your insurer's website."
+ },
+ {
+  "id": "held2-079",
+  "label": "genuine",
+  "kind": "message",
+  "category": "toll",
+  "text": "E-ZPass NY: Your account balance is below $10. A replenishment of $35 will be charged to your card on file on 12/23. To update your payment method, sign in at e-zpassny.com."
+ },
+ {
+  "id": "held2-080",
+  "label": "genuine",
+  "kind": "message",
+  "category": "staff_hr",
+  "text": "Hi Pat, payroll will be run Tuesday since Friday is a holiday. Please make sure your time sheets are approved by Monday at noon. Reach out to me if you see any errors. Thanks, Kim in HR."
+ },
+ {
+  "id": "held2-081",
+  "label": "genuine",
+  "kind": "message",
+  "category": "vendor",
+  "text": "Hi Teresa, Brandt Food Service here. Attached is invoice 20418 for $6,980 for the December orders, due net 30. Our remit-to info has not changed. Call me at 555-0153 if you have any questions."
+ },
+ {
+  "id": "held2-082",
+  "label": "genuine",
+  "kind": "message",
+  "category": "administrator",
+  "text": "Team, a reminder that the state inspector will be here at 9 AM tomorrow. Please make sure medication carts are locked and all MARs are up to date. Sandra"
+ },
+ {
+  "id": "held2-083",
+  "label": "genuine",
+  "kind": "message",
+  "category": "amazon",
+  "text": "Your Amazon.com order #112-4408817-9021856 of 'Cordless Phone, 2-Pack' has shipped and will arrive Tuesday. Track your package in Your Orders at amazon.com."
+ },
+ {
+  "id": "held2-084",
+  "label": "genuine",
+  "kind": "message",
+  "category": "netflix",
+  "text": "Hi Joan, your Netflix membership will renew on January 3 at $15.49. You can manage your plan at netflix.com/account. Questions? Visit the Help Center."
+ },
+ {
+  "id": "held2-085",
+  "label": "genuine",
+  "kind": "message",
+  "category": "jury",
+  "text": "County Clerk of Courts: You have been summoned for jury service on 2/9. Please complete the questionnaire that came in the mail by 1/15 or visit the court website. Failure to respond may result in a court appearance order. Call 555-0187 with questions."
+ },
+ {
+  "id": "held2-086",
+  "label": "genuine",
+  "kind": "message",
+  "category": "tax",
+  "text": "Notice: Your 2026 property tax second-half installment of $1,873.50 is due January 31. A 1.5 percent monthly penalty applies after that date. Pay at the town website or in person at the Tax Receiver's office."
+ },
+ {
+  "id": "held2-087",
+  "label": "genuine",
+  "kind": "message",
+  "category": "lab",
+  "text": "Your lab results from Tri-County Health are now available in your patient portal. Please log in to view them. If you need to discuss results, call our office at 555-0165."
+ },
+ {
+  "id": "held2-088",
+  "label": "genuine",
+  "kind": "message",
+  "category": "neighbor",
+  "text": "Hi, it's Carol from across the hall. Water is leaking from under your bathroom door, I think. I have already told maintenance but you may want to come back soon."
+ },
+ {
+  "id": "held2-089",
+  "label": "genuine",
+  "kind": "message",
+  "category": "funeral",
+  "text": "The family of Harold Brewer invites you to a service at Lakeview Chapel on Saturday at 11 AM. In lieu of flowers, donations may be made to the American Heart Association. A lunch will follow in the parish hall."
+ },
+ {
+  "id": "held2-090",
+  "label": "genuine",
+  "kind": "message",
+  "category": "bank_one_time",
+  "text": "Your Bank of America one-time passcode is 770482. Do not share this code with anyone, including bank employees. If you didn't request it, call 555-0118 immediately."
+ },
+ {
+  "id": "held2-091",
+  "label": "genuine",
+  "kind": "message",
+  "category": "charity",
+  "text": "Thank you for your gift of $50 to St. Jude Children's Research Hospital. Your receipt for tax purposes is attached. If you would like to change your giving or stop emails, you can do it at stjude.org."
+ },
+ {
+  "id": "held2-092",
+  "label": "genuine",
+  "kind": "message",
+  "category": "medicare_plan",
+  "text": "Humana: Your annual notice of changes has been mailed. Review your plan changes before the Dec 7 deadline. For questions, call member services at the number on your member ID card."
+ },
+ {
+  "id": "held2-093",
+  "label": "genuine",
+  "kind": "message",
+  "category": "scam_warning",
+  "text": "Heads up to all residents: there have been reports of phone calls saying someone owes the IRS money. If anyone calls you, hang up and let the front office know. We will have a talk in the activity room Friday at 2."
+ },
+ {
+  "id": "held2-094",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank",
+  "text": "My bank called me and said there were two odd charges on my debit card. I told the woman I would hang up and call the number on the back of my card. I did, and the real fraud department confirmed those two charges were fake and issued me a new card."
+ },
+ {
+  "id": "held2-095",
+  "label": "genuine",
+  "kind": "call",
+  "category": "doctor",
+  "text": "The doctor's office called to say my mammogram result needs a second look and they would like me to come in Wednesday. The girl said it's routine but I got scared. I called back the main number and they confirmed."
+ },
+ {
+  "id": "held2-096",
+  "label": "genuine",
+  "kind": "call",
+  "category": "family",
+  "text": "My daughter called from the airport to say her flight got cancelled and she would be a day late. She asked if I could feed the dog at her place while she is gone. Nothing unusual."
+ },
+ {
+  "id": "held2-097",
+  "label": "genuine",
+  "kind": "call",
+  "category": "pharmacy",
+  "text": "The pharmacy called about my insurance not covering the new medicine. A technician said there's a cheaper generic and asked if I wanted to switch. I said I would ask my doctor. She gave me a number to call back."
+ },
+ {
+  "id": "held2-098",
+  "label": "genuine",
+  "kind": "call",
+  "category": "utility",
+  "text": "Our resident got a call from the gas company that a technician would stop by tomorrow between 1 and 3 to check the meter, since a notice was mailed last week. Staff verified the appointment with the utility's main office."
+ },
+ {
+  "id": "held2-099",
+  "label": "genuine",
+  "kind": "call",
+  "category": "social_security",
+  "text": "I called Social Security myself because my direct deposit went to the wrong bank. The agent asked me some questions and then told me to mail in a form. I waited an hour on hold but got it fixed."
+ },
+ {
+  "id": "held2-100",
+  "label": "genuine",
+  "kind": "call",
+  "category": "attorney",
+  "text": "The estate lawyer who is handling my sister's will called to say the papers are ready to sign. She wants me to come to her office Thursday with ID. I know her from the funeral and I have been waiting on this."
+ },
+ {
+  "id": "held2-101",
+  "label": "genuine",
+  "kind": "call",
+  "category": "insurance",
+  "text": "Our insurance agent called to ask us to confirm the date of the home inspection. She is the same one we have used for 20 years. She called from the office number we have on file."
+ },
+ {
+  "id": "held2-102",
+  "label": "genuine",
+  "kind": "call",
+  "category": "fraud_alert",
+  "text": "My credit card company left me a message saying there's suspicious activity and to call the number on the back of my card. I did and the person said I needed to confirm a recent charge at a restaurant in Miami. It wasn't me so they canceled the card."
+ },
+ {
+  "id": "held2-103",
+  "label": "genuine",
+  "kind": "call",
+  "category": "hospital",
+  "text": "The hospital called at 3 a.m. and said my husband had been admitted after chest pains. I drove right over. He's stable now. The nurse had my number from when he registered."
+ },
+ {
+  "id": "held2-104",
+  "label": "genuine",
+  "kind": "call",
+  "category": "medicare",
+  "text": "I called Medicare to ask about the hearing aid coverage. The representative told me regular Medicare doesn't cover them but Advantage plans might. She suggested the SHIP counselor and gave me the free number."
+ },
+ {
+  "id": "held2-105",
+  "label": "genuine",
+  "kind": "call",
+  "category": "delivery",
+  "text": "The delivery driver called from outside the building to say he had a large package for resident Mrs. Weiss and needed someone to sign. The front desk looked at the package label and it was from her son."
+ },
+ {
+  "id": "held2-106",
+  "label": "genuine",
+  "kind": "call",
+  "category": "irs_real",
+  "text": "I got a letter from the IRS about my return, so I called the number on the letter. The agent said they had a mismatch on a 1099 and I need to send a copy. No money asked for."
+ },
+ {
+  "id": "held2-107",
+  "label": "genuine",
+  "kind": "call",
+  "category": "landlord",
+  "text": "The maintenance supervisor called one of our residents to say the water would be off in the building on Tuesday from 9 to noon for pipe repair. A notice was also slid under every door yesterday."
+ },
+ {
+  "id": "held2-108",
+  "label": "genuine",
+  "kind": "call",
+  "category": "son",
+  "text": "My son called and said he lost his phone and wanted to know if he could borrow my old tablet for a week. He sounded like himself and used his nickname for me. He said he would stop by on Saturday."
+ },
+ {
+  "id": "held2-109",
+  "label": "genuine",
+  "kind": "call",
+  "category": "pharmacy_staff",
+  "text": "I called the pharmacy for a resident whose pills were not delivered on time. The pharmacist confirmed that the shipment was delayed because of snow and promised it would arrive by noon tomorrow, with a few days of pills ready for pickup today."
+ },
+ {
+  "id": "held2-110",
+  "label": "genuine",
+  "kind": "call",
+  "category": "hospice",
+  "text": "The hospice nurse called the staff to say she's running 30 minutes late for Mr. Dunn's visit. She asked us to let the family know. We did."
+ },
+ {
+  "id": "held2-111",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank_branch",
+  "text": "I walked into my bank branch because I got a letter saying my CD was maturing. The banker said I can renew at the new rate or take the cash, and that I have until the 28th. She wasn't pressuring me either way."
+ },
+ {
+  "id": "held2-112",
+  "label": "genuine",
+  "kind": "call",
+  "category": "tech",
+  "text": "My Comcast internet was out for two days. I called the number on my bill and the technician said they would come Friday morning. He arrived and replaced the modem. The visit was free."
+ },
+ {
+  "id": "held2-113",
+  "label": "genuine",
+  "kind": "call",
+  "category": "school",
+  "text": "My grandson's school called to say he threw up in class and needs to be picked up. I knew the secretary's voice. I drove over right then."
+ },
+ {
+  "id": "held2-114",
+  "label": "genuine",
+  "kind": "call",
+  "category": "church",
+  "text": "The pastor called to ask if I could do the readings Sunday since Walter has a cold. I said yes. He said the bulletin should have the passages but he'd email them over."
+ },
+ {
+  "id": "held2-115",
+  "label": "genuine",
+  "kind": "call",
+  "category": "car",
+  "text": "The mechanic called and said my car needs new brake pads and the rotors and quoted $640. I said let me think and I called another shop for a second opinion. They said about the same."
+ },
+ {
+  "id": "held2-116",
+  "label": "genuine",
+  "kind": "call",
+  "category": "jury",
+  "text": "I got a postcard to appear for jury duty, but I'm 81. I called the court clerk on the number in the postcard and she told me I could request an age exemption by form. She mailed it to me."
+ },
+ {
+  "id": "held2-117",
+  "label": "genuine",
+  "kind": "call",
+  "category": "medical_billing",
+  "text": "I got a bill for $186 from the hospital for last month's ER visit. I called the billing line printed on it and they said my insurance had processed it and I still owe a copay. They offered a payment plan."
+ },
+ {
+  "id": "held2-118",
+  "label": "genuine",
+  "kind": "call",
+  "category": "police",
+  "text": "A sheriff's deputy came to the building after a resident reported a missing wallet. He took a report and asked staff for the camera footage from the lobby. He gave us a case number."
+ },
+ {
+  "id": "held2-119",
+  "label": "genuine",
+  "kind": "call",
+  "category": "neighbor",
+  "text": "Our neighbor Alice called me this morning to say that there was a man going around the building taking pictures of cars. I called the front desk and they told me it was the insurance adjuster from the fender bender yesterday."
+ },
+ {
+  "id": "held2-120",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank_mail",
+  "text": "A letter came from my credit union saying my savings rate is changing at the start of the year. I phoned the branch to ask what it means and the teller told me the new rate is a bit lower but nothing else changes. She offered to email me the notice."
+ }
+]

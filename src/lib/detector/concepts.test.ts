@@ -71,7 +71,7 @@ describe('next steps for handing over money', () => {
   it('puts "Call 911" first when someone is on the way or at the door', () => {
     const r = run('A man said her account was hacked and she should take out her savings in cash. A courier is on his way to her door to collect it.', 'call');
     if (r.status !== 'judged') throw new Error('expected a judgement');
-    expect(r.nextStep).toBe('If you feel in danger, call 911. Do not hand over any cash, gold or cards, and stop replying.');
+    expect(r.nextStep).toBe('If you feel in danger, call 911. Do not hand over any cash, gold or cards, and hang up. Do not let them in.');
   });
 
   it('puts "Call 911" first for blackmail', () => {

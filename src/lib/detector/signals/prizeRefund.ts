@@ -13,7 +13,7 @@ export const prizeRefundSignals: Signal[] = [
     explanation: 'Real prizes do not ask you to pay to collect them.',
     weight: 0.55,
     patterns: g(
-      String.raw`\byou(?:'ve| have)?\s+(?:been selected|won\b|been chosen)|\bcongratulations\b${CL}{0,40}?\b(?:won|winner|selected|chosen|prize)\b|\b(?:weekly|daily|lucky|grand)\s+winner\b|\byou(?:'re| are)\s+(?:a|the)\s+winner\b|\bclaim your (?:prize|reward|winnings)\b`,
+      String.raw`\byou(?:'ve| have)?\s+(?:been selected|won\b(?!')|been chosen)|\bcongratulations\b${CL}{0,40}?\b(?:won|winner|selected|chosen|prize)\b|\b(?:weekly|daily|lucky|grand)\s+winner\b|\byou(?:'re| are)\s+(?:a|the)\s+winner\b|\bclaim your (?:prize|reward|winnings)\b`,
     ),
   },
   {

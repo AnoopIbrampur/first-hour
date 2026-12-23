@@ -13,7 +13,8 @@ export const impersonationConcepts: Concept[] = [
     group: 'impersonation',
     title: 'Says it is a relative writing from a new number',
     explanation: '"New number" messages are how scammers pretend to be a child or grandchild.',
-    weight: 0.5,
+    // A new number on its own is common and harmless. It matters when money is asked for.
+    weight: 0.3,
     roles: [
       r(String.raw`\b(?:text\w*|messag\w+|call\w*|rang|phon\w+|wrote|email\w*|hi|hello)\b`),
       r(String.raw`\b${RELATIVE}\b`),
@@ -28,10 +29,12 @@ export const impersonationConcepts: Concept[] = [
     explanation: 'Emergency stories with a request for money are the core of family emergency scams. Call your relative on a number you know.',
     weight: 0.8,
     scope: 'text',
+    // Good news about a relative ("she is doing well, bring $20 for flowers") is not an emergency.
+    exclude: /\b(?:doing (?:well|fine|great)|is (?:okay|ok|fine|safe|resting)|recover\w*|will be home|no rush|nothing serious)\b/,
     roles: [
       r(String.raw`\b${RELATIVE}\b`),
-      r(String.raw`\b(?:crash\w*|accident|wreck\w*|hospital|jail|arrest\w*|in\s+a\s+cell|held\s+overnight|bail|hurt|injur\w+|detained|custody|lawyer|attorney|public\s+defender|judge|court|trouble|kidnap\w*)\b`),
-      r(String.raw`\b(?:cash|money|funds|payment|wir(?:e|ed|ing)|bail|courier|runner|\$\s?\d[\d,.]*|\d[\d,]*\s+dollars|thousand|gift\s*cards?|pay\w*|bring\w*|settl\w+)\b`),
+      r(String.raw`\b(?:crash\w*|accident|wreck\w*|jail|arrest\w*|in\s+a\s+cell|held\s+overnight|bail|hurt|injur\w+|detained|custody|lawyer|attorney|public\s+defender|judge|court|kidnap\w*|hospital)\b`),
+      r(String.raw`\b(?:cash|money|funds|payment|wir(?:e|ed|ing)|bail|courier|runner|\$\s?\d[\d,.]{3,}|\d[\d,]{3,}\s+dollars|thousand|gift\s*cards?|settl\w+)\b`),
     ],
   },
   {

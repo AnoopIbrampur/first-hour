@@ -8,6 +8,7 @@ import { paymentSignals } from './payment';
 import { prizeRefundSignals } from './prizeRefund';
 import { remoteAccessSignals } from './remoteAccess';
 import { secrecySignals } from './secrecy';
+import { threatSignals } from './threat';
 import { urgencySignals } from './urgency';
 
 export const allSignals: Signal[] = [
@@ -21,9 +22,11 @@ export const allSignals: Signal[] = [
   ...investmentRomanceSignals,
   ...moveAppSignals,
   ...linkAskSignals,
+  ...threatSignals,
 ];
 
 export {
+  threatSignals,
   linkAskSignals,
   credentialsSignals,
   impersonationSignals,

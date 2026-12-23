@@ -21,8 +21,28 @@ function noisyOr(ws: number[]): number {
 const MITIGATORS: Array<{ re: RegExp; factor: number }> = [
   {
     // "call the number on the back of your card", "hang up and call", "type the address yourself"
-    re: /\b(?:call|phone|contact|dial)\b[^.!?\n]{0,50}\b(?:number|numbers)\s+(?:on|printed on|listed on|from|saved)\b|\bhang up and call\b|\btyping (?:the|our) address\b|\btype the address yourself\b|\bthe usual way\b|\bnumber on (?:the back of |your )?(?:card|bill|statement|paperwork)\b|\bofficial website\b|\bopen the app\b|\bpatient portal\b|\bnumber on your member card\b/,
+    re: /\b(?:call\w*|phon\w+|contact\w*|dial\w*|rang|ring)\b[^.!?\n]{0,50}\b(?:number|numbers)\s+(?:on|printed on|listed on|from|saved)\b|\bhang up and call\b|\btyping (?:the|our) address\b|\btype the address yourself\b|\bthe usual way\b|\bnumber on (?:the back of |your )?(?:card|bill|statement|paperwork)\b|\bofficial website\b|\bopen the app\b|\bpatient portal\b|\bnumber on your member card\b/,
     factor: 0.65,
+  },
+  {
+    // A relationship already in place, or business already finished.
+    re: /\b(?:front desk|our maintenance|our staff|set up (?:my|her|his|your) \w+|we hired|appointment|met in person|at the branch|was received|were received|at the (?:front )?office|at our office|front office|was delivered|has been delivered|ready for pickup|is ready for pick ?up|your receipt|thank you for)\b/,
+    factor: 0.75,
+  },
+  {
+    // Signs that the person checked for themselves, or that the matter was dealt with in person.
+    re: /\b(?:hung up|did not give|didn't give|showed (?:his|her|the) (?:badge|work order|id)|work order|written receipt|helped (?:her|him) file|dispute form|wished (?:him|her) well|thank-?you note|company's own number|number from the (?:government )?(?:website|letter)|that was the end of it|herself|himself|yourself|themselves|from the building|non-emergency|no pressure|every (?:sunday|week|friday|monday|day|month))\b/,
+    factor: 0.6,
+  },
+  {
+    // Plain information: opening hours, closures.
+    re: /\b(?:is closed|will be closed|are closed|opening hours|open (?:until|from)|store hours)\b/,
+    factor: 0.7,
+  },
+  {
+    // Ordinary community and family wording: a drive with no phone calls, a request made at the person's own convenience, a family message that says all is well.
+    re: /\b(?:nobody will|no one will|food pantry|your own (?:online )?account|will never (?:text|call|email|ask)|in person|pick (?:it|them) up (?:from|at|in)|if you(?:'d| would) like|optional|whenever|at your convenience|like you (?:asked|requested)|as you (?:asked|requested)|as quoted|when you're ready|i'm fine|don't panic|pop round|see you (?:sunday|saturday|tomorrow))\b/,
+    factor: 0.6,
   },
   {
     re: /\b(?:no action (?:is )?(?:needed|required)|nothing to pay|no payment (?:is )?(?:due|needed|required)|reply stop|stop to opt out|opt out|no further action)\b/,
@@ -61,7 +81,7 @@ export function scoreHits(hits: Hit[], normalizedText: string): Scored {
   let score = noisyOr([...groupScores.values()]);
 
   const has = (g: SignalGroup, min = 0.25) => (groupScores.get(g) ?? 0) >= min;
-  const hasId = (id: string) => unique.some((h) => h.id.startsWith(id));
+  const hasId = (id: string) => hits.some((h) => h.id.startsWith(id));
 
   // A request for secrecy together with a request for money or details is a classic scam.
   if (has('secrecy', 0.4) && (has('payment') || has('credentials') || has('investment_romance') || has('prize_refund'))) {

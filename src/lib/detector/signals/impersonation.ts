@@ -115,7 +115,8 @@ export const impersonationSignals: Signal[] = [
     group: 'impersonation',
     title: 'Says it is a relative with a new number',
     explanation: '"New number" messages are how scammers pretend to be a child or grandchild.',
-    weight: 0.5,
+    // Alone, a new number is ordinary. The score rises when money is asked for.
+    weight: 0.3,
     patterns: g(
       String.raw`\b(?:this is|it's|its|here is|texting from|writing from|using|got)\s+(?:my\s+)?new\s+(?:phone\s+)?number\b`,
       String.raw`\bmy\s+(?:new|temporary|other)\s+(?:phone\s+)?number\b`,

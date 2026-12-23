@@ -169,7 +169,7 @@ describe('result shape', () => {
     const r = run('Hi Dad, running about 15 minutes late to lunch. I will bring the photos.');
     if (r.status !== 'judged') throw new Error('expected a judgement');
     expect(r.level).toBe('none_found');
-    expect(r.nextStep).toBe('We found no warning signs, but that does not mean it is real, so check with the company yourself before you act.');
+    expect(r.nextStep).toBe('Check with the person or company yourself before you act. Finding no warning signs does not mean it is real.');
     expect(r.reasons).toEqual([]);
   });
 

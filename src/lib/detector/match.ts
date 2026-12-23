@@ -4,7 +4,7 @@ import type { Hit, InputKind, Signal } from './types';
 // Where a clause starts: after . ! ? ; : or a new line, or after a comma that begins a new
 // instruction ("I can't talk, send me the code"), or at "but".
 const CLAUSE_BREAK =
-  /[.!?;:](?!\d)|\n|,\s*(?=(?:please|just|now|so|then|but|instead|however|and then|can you|could you|will you|send|read|tell|buy|pay|go|enter|reply|install|download|wire|deposit|transfer|confirm|verify)\b)|,\s*and\s+(?=(?:she|he|they|i|we|it|then|the|you)\b)|\band\s+(?=(?:ask|want|need|tell|told|beg|demand|insist)\w*\b)|\b(?:but|however|instead|although|unless)\b/g;
+  /[.!?;:](?!\d)|\n|,\s*(?=(?:please|just|now|so|then|but|instead|however|and then|can you|could you|will you|send|read|tell|buy|pay|go|enter|reply|install|download|wire|deposit|transfer|confirm|verify)\b)|,\s*and\s+(?=(?:she|he|they|i|we|it|then|the|you)\b)|\band\s+(?=(?:ask|want|need|tell|told|beg|demand|insist)\w*\b|said\b|says\b|could\b|can\b|would\b|will\b)|\b(?:but|however|instead|although|unless)\b/g;
 
 // How far back a negator reaches. Beyond this it is a different thought.
 const NEGATION_REACH = 60;
@@ -31,7 +31,7 @@ export function isNegated(text: string, start: number, end: number): boolean {
 // Sentences that warn about scams are about scams, not part of one: "Scam alert: someone is
 // calling residents pretending to be the bank and asking them to take out cash."
 const WARNING =
-  /\b(?:scam alert|scammers?|crooks?|con artists?|fraudsters?|beware|is a fake|going around|crime prevention|pretending to be|pretend to be|pose as|posing as|poses as|pose as|warn(?:s|ed|ing)? (?:residents|people|everyone|us|them)|remind(?:s|ed|ing)? (?:residents|people|everyone|him|her|them))\b|\bnever (?:give|let|pay|share|tell)\b/;
+  /\b(?:scam alert|scammers?|crooks?|con artists?|fraudsters?|beware|is a fake|going around|crime prevention|warn(?:s|ed|ing)? (?:residents|people|everyone|us|them)|remind(?:s|ed|ing)? (?:residents|people|everyone|him|her|them))\b|\bnever (?:give|let|pay|share|tell)\b/;
 // Concepts span whole sentences, so a promise like "we will never ask you to..." also counts.
 const PROMISE = /\bnever\s+ask\w*|\b(?:will|would|we)\s+never\b/;
 

@@ -51,6 +51,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </Link>
           <Link
             to="/recover"
+            state={{ fromEntry: true }}
             className="inline-flex min-h-12 items-center py-1 text-right text-base font-bold leading-tight text-action underline underline-offset-4 sm:text-lg"
           >
             Something already happened
@@ -60,17 +61,17 @@ export function Layout({ children }: { children: ReactNode }) {
           <ul className="m-0 flex list-none flex-wrap p-0">
             <li>
               <NavLink to="/check" className={navClass}>
-                Check something
+                Check
               </NavLink>
             </li>
             <li>
               <NavLink to="/staff" className={navClass}>
-                For staff
+                Staff
               </NavLink>
             </li>
             <li>
               <NavLink to="/communities" className={navClass}>
-                For communities
+                Communities
               </NavLink>
             </li>
           </ul>

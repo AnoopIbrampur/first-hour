@@ -1,4 +1,4 @@
-// Usage: npm run evaluate -- dev|heldout
+// Usage: npm run evaluate -- dev|heldout|heldout-2
 // Reads labelled messages, runs the rules detector, prints a confusion table.
 // Saves nothing. The held-out set is for the lead to run once; it prints only ids and categories.
 import { createHash } from 'node:crypto';
@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const set = process.argv[2];
-if (set !== 'dev' && set !== 'heldout') {
-  console.error('Usage: npm run evaluate -- dev|heldout');
+if (!['dev', 'heldout', 'heldout-2'].includes(set)) {
+  console.error('Usage: npm run evaluate -- dev|heldout|heldout-2');
   process.exit(2);
 }
 const root = fileURLToPath(new URL('..', import.meta.url));

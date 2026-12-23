@@ -55,3 +55,10 @@ line cannot depend on the rules finding one.
 **D16. "Be careful" is a wide net.** Rules that matched exact phrases caught every scam they
 were written against and about half of new ones. "Be careful" now needs only an outsider
 asking for something of value. "High risk" still needs a clear combination.
+
+**D17. A bare nine-digit number after "case" or "reference" is not masked.** It is more likely
+a report number than a Social Security number, and staff need report numbers. Numbers
+written in Social Security shape, and valid card numbers, are always masked.
+
+**D18. Monthly totals leave out sample reports once real ones exist.** The page says how many
+were left out.

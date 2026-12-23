@@ -35,7 +35,7 @@ export const prizeRefundSignals: Signal[] = [
     weight: 0.55,
     patterns: g(
       String.raw`\b(?:new|free|202\d)\b${CL}{0,30}?\b(?:medicare|benefits)\s+card\b`,
-      String.raw`\bfree\b${CL}{0,30}?\b(?:back brace|knee brace|genetic test|dna test|medical alert|catheters?|diabetic (?:supplies|testing)|walker)\b`,
+      String.raw`\bfree\b${CL}{0,30}?\b(?:back brace|knee brace|knee supports?|genetic test|dna (?:test|kit)|cheek swab|medical alert|catheters?|diabetic (?:supplies|testing)|walker)\b`,
     ),
   },
   {

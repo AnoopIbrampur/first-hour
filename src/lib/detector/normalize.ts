@@ -58,6 +58,8 @@ export function normalize(original: string): Normalized {
     i = end;
   }
   let n: Normalized = { original, text, spans };
+  // Quote marks around a word ('manager') get in the way of phrases; apostrophes inside words stay.
+  n = rewrite(n, /(?<=^|\s|[([])['"]|['"](?=$|\s|[.,;:!?)\]])/g, () => ' ');
   n = rewrite(n, / {2,}/g, () => ' ');
   n = collapseSpacedLetters(n);
   n = restoreDefanged(n);

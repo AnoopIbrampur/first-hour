@@ -61,7 +61,7 @@ export function scoreHits(hits: Hit[], normalizedText: string): Scored {
   let score = noisyOr([...groupScores.values()]);
 
   const has = (g: SignalGroup, min = 0.25) => (groupScores.get(g) ?? 0) >= min;
-  const hasId = (id: string) => unique.some((h) => h.id === id);
+  const hasId = (id: string) => unique.some((h) => h.id.startsWith(id));
 
   // A request for secrecy together with a request for money or details is a classic scam.
   if (has('secrecy', 0.4) && (has('payment') || has('credentials') || has('investment_romance') || has('prize_refund'))) {

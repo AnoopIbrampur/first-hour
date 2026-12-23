@@ -70,8 +70,8 @@ export const impersonationSignals: Signal[] = [
     weight: 0.4,
     negatable: false,
     patterns: g(
-      String.raw`\b(?:do not|don't|dont|never)\s+hang up\b`,
-      String.raw`\b(?:stay|remain|keep me)\s+on the (?:line|phone)\b`,
+      String.raw`\b(?:do not|don't|dont|never|not to)\s+hang up\b`,
+      String.raw`\b(?:stay|remain|keep (?:me|him|her|them))\s+on the (?:line|phone)\b`,
     ),
   },
   {
@@ -170,7 +170,7 @@ export const impersonationSignals: Signal[] = [
     explanation: 'Fake delivery notices are a common way to get a fee or card number.',
     weight: 0.3,
     patterns: g(
-      String.raw`\b(?:could\s*n[o']t|unable to|failed to|can't|cannot|not able to)\s+(?:be\s+)?deliver\w*\b|\bdelivery\s+(?:attempt\s+)?(?:failed|unsuccessful|problem|issue|exception)\b|\bundeliverable\b|\bincomplete address\b|\bredelivery\b`,
+      String.raw`\b(?:could\s*n[o']t|unable to|failed to|can't|cannot|not able to)\s+(?:be\s+)?deliver\w*\b|\bdelivery\s+(?:attempt\s+)?(?:failed|unsuccessful|problem|issue|exception)\b|\bundeliverable\b|\bincomplete address\b|\baddress is incomplete\b|\bredelivery\b`,
       String.raw`\b(?:package|parcel|shipment)\b${CL}{0,20}?\b(?:on hold|held|returned|stuck|pending)\b|\bconfirm\s+(?:your\s+)?(?:delivery\s+)?address\b`,
     ),
   },
@@ -181,17 +181,7 @@ export const impersonationSignals: Signal[] = [
     explanation: 'Fake toll texts are a common scam. Check with the toll agency yourself.',
     weight: 0.35,
     patterns: g(
-      String.raw`\b(?:unpaid|outstanding|overdue|past[- ]due)\s+(?:toll|parking|ticket|citation|violation)s?\b|\btoll\s+(?:balance|notice|fee|violation|charges?)\b`,
-    ),
-  },
-  {
-    id: 'utility_threat',
-    group: 'impersonation',
-    title: 'Threatens to shut off a utility',
-    explanation: 'Utility shut-off threats by phone or text are a common scam.',
-    weight: 0.4,
-    patterns: g(
-      String.raw`\b(?:power|electric(?:ity)?|water|gas|service|utilities|cable|internet)\b${CL}{0,30}?\b(?:shut ?off|disconnect\w*|cut off|terminated|turned off|shutoff)\b`,
+      String.raw`\b(?:unpaid|outstanding|overdue|past[- ]due)\s+(?:[a-z]+\s+)?(?:toll|road|parking|ticket|citation|violation|traffic)s?\b|\btoll\s+(?:balance|notice|fee|violation|charges?)\b`,
     ),
   },
   {

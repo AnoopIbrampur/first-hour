@@ -28,7 +28,7 @@ export const urgencySignals: Signal[] = [
     patterns: g(
       String.raw`\b(?:or|otherwise|else|to avoid|before)\b${CL}{0,40}?\b(?:(?:will|would) be )?(?:arrest\w*|closed|closure|suspend\w*|cancel\w*|delet\w*|disconnect\w*|shut ?off|shut down|terminated|returned|blocked|frozen|locked|lose|lost|fined|late fee|penalt\w+|stop(?:ped)?|deport\w*|legal action|prosecut\w*)\b`,
       String.raw`\b(?:will|would)\s+be\s+(?:shut ?off|disconnected|cut off|suspended|closed|cancel(?:l)?ed|terminated|deleted|blocked|locked|frozen)\b`,
-      String.raw`\bunless you\s+(?:pay|call|confirm|verify|respond|act)\b`,
+      String.raw`\bunless\s+(?:you|she|he|they|the resident)\s+(?:pay\w*|call\w*|confirm\w*|verif\w+|respond\w*|act\w*|send\w*|wir(?:e|ed))\b`,
     ),
   },
   {

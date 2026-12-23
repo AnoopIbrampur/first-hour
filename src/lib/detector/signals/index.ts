@@ -2,6 +2,7 @@ import type { Signal } from '../types';
 import { credentialsSignals } from './credentials';
 import { impersonationSignals } from './impersonation';
 import { investmentRomanceSignals } from './investmentRomance';
+import { linkAskSignals } from './linkAsk';
 import { moveAppSignals } from './moveApp';
 import { paymentSignals } from './payment';
 import { prizeRefundSignals } from './prizeRefund';
@@ -19,9 +20,11 @@ export const allSignals: Signal[] = [
   ...prizeRefundSignals,
   ...investmentRomanceSignals,
   ...moveAppSignals,
+  ...linkAskSignals,
 ];
 
 export {
+  linkAskSignals,
   credentialsSignals,
   impersonationSignals,
   investmentRomanceSignals,
@@ -32,3 +35,22 @@ export {
   secrecySignals,
   urgencySignals,
 };
+
+import type { Concept } from '../concepts';
+import { credentialsConcepts } from './credentialsConcepts';
+import { impersonationConcepts } from './impersonationConcepts';
+import { investmentRomanceConcepts } from './investmentRomanceConcepts';
+import { moveAppConcepts } from './moveAppConcepts';
+import { paymentConcepts } from './paymentConcepts';
+import { prizeRefundConcepts } from './prizeRefundConcepts';
+import { remoteAccessConcepts } from './remoteAccessConcepts';
+
+export const allConcepts: Concept[] = [
+  ...paymentConcepts,
+  ...credentialsConcepts,
+  ...remoteAccessConcepts,
+  ...impersonationConcepts,
+  ...prizeRefundConcepts,
+  ...investmentRomanceConcepts,
+  ...moveAppConcepts,
+];

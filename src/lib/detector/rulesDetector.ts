@@ -46,7 +46,7 @@ function check(input: CheckInput): CheckResult {
     status: 'judged',
     level,
     reasons: reasons.map(toReason),
-    nextStep: nextStepFor(level, reasons[0]),
+    nextStep: nextStepFor(level, reasons[0], hits, norm.text),
     verify: verifyFor(hits),
     links,
     limits,

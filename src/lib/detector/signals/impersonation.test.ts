@@ -11,7 +11,7 @@ describe('impersonation signals', () => {
     ['new number', 'Mom this is my new number, my phone broke.'],
     ['undelivered', 'Your package could not be delivered.'],
     ['toll', 'You have an unpaid toll balance.'],
-    ['utility', 'Your electricity will be shut off today.'],
+    ['utility', 'Your electricity will be shut off unless you pay today.'],
     ['boss', 'Your boss needs a favor right now.'],
     ['fake charge', 'If you did not authorize this, call 555-0113.'],
     ['press one', 'Press 1 to speak to an agent.'],

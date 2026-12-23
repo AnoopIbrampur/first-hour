@@ -24,7 +24,8 @@ describe('normalize', () => {
   });
 
   it('turns curly quotes and dashes into plain ones', () => {
-    expect(normalize('don’t tell “anyone” — ever').text).toBe('don\'t tell "anyone" - ever');
+    // Quote marks around a word are dropped, apostrophes inside words stay.
+    expect(normalize('don’t tell “anyone” — ever').text).toBe("don't tell anyone - ever");
   });
 
   it('folds look-alike letters from other alphabets', () => {

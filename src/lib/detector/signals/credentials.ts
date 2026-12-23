@@ -28,6 +28,8 @@ export const credentialsSignals: Signal[] = [
   {
     id: 'password_request',
     group: 'credentials',
+    // Typing a Wi-Fi password into your own device yourself is not handing it over.
+    exclude: /\b(?:herself|himself|yourself|themselves|myself|wi-?fi)\b/,
     title: 'Asks for a password, PIN or bank login',
     explanation: 'No real company asks you to send or type your password or PIN into a message or a link.',
     weight: 0.9,
@@ -56,7 +58,7 @@ export const credentialsSignals: Signal[] = [
     explanation: 'Asking for a Social Security, Medicare or bank number by message or phone is a warning sign.',
     weight: 0.55,
     patterns: g(
-      String.raw`\b(?:confirm|send|provide|give|reply(?: to this \w+)? with|text|need|needs|verify|update|submit|enter|share|read|require[sd]?|wanted|wants|asked? for|asks for)\b${CL}{0,60}?\b(?:social security(?: number| no\.?)?|ssn|medicare (?:number|card number|id)|(?:bank|checking|savings)\s+account(?: number)?|routing number|account number|full account|date of birth|dob|card number|credit card(?: number)?|debit card(?: number)?|photo of your (?:id|license|passport)|driver's licen[sc]e|bank (?:details|information))`,
+      String.raw`\b(?:confirm\w*|send\w*|sent|provid\w+|giv(?:e|es|ing)|gave|reply(?: to this \w+)? with|text\w*|need\w*|verif\w+|updat\w+|submit\w*|ent(?:er|ered|ering)|shar\w+|read\w*|recit\w+|require[sd]?|want\w*|ask\w*)\b${CL}{0,60}?\b(?:insurance (?:number|id|card)|health plan number|plan number|member id|social security(?: number| no\.?)?|ssn|medicare (?:number|card number|id)|(?:bank|checking|savings)\s+account(?: number)?|routing number|account number|full account|date of birth|dob|card number|credit card(?: number)?|debit card(?: number)?|photo of your (?:id|license|passport)|driver's licen[sc]e|bank (?:details|information))`,
       String.raw`\b(?:with|by)\s+(?:a\s+)?(?:credit |debit )?card number\b`,
       String.raw`\bmedicare number\b${CL}{0,20}?\b(?:and|or)\b${CL}{0,20}?\b(?:date of birth|bank|account)`,
     ),

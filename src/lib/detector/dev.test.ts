@@ -4,8 +4,12 @@ import { describe, expect, it } from 'vitest';
 import { rulesDetector } from './rulesDetector';
 import type { InputKind, RiskLevel } from './types';
 
-// The development set is the only labelled data the rules may be tuned on.
+// The development sets are the only labelled data the rules may be tuned on.
 // Never read data/heldout from here.
+// Note: set 1 was used while writing the first rules. Set 2 was written blind to those rules;
+// its first (untuned) result was 34% of scams careful or high, and the concept detectors were
+// then built from the patterns it showed. Both sets are therefore tuned data, not a fair
+// measure of how the checker does on new wording.
 interface DevMessage {
   id: string;
   label: 'scam' | 'genuine';
@@ -14,15 +18,17 @@ interface DevMessage {
   text: string;
 }
 
-const dev = JSON.parse(readFileSync(resolve(process.cwd(), 'data/dev/messages.json'), 'utf8')) as DevMessage[];
+function load(file: string): DevMessage[] {
+  return JSON.parse(readFileSync(resolve(process.cwd(), 'data/dev', file), 'utf8')) as DevMessage[];
+}
 
 function levelOf(m: DevMessage): RiskLevel | 'cannot_judge' {
   const r = rulesDetector.check({ text: m.text, kind: m.kind }) as Awaited<ReturnType<typeof rulesDetector.check>>;
   return r.status === 'judged' ? r.level : 'cannot_judge';
 }
 
-describe('development set', () => {
-  const results = dev.map((m) => ({ m, level: levelOf(m) }));
+describe.each([['messages.json'], ['messages-2.json']])('development set %s', (file) => {
+  const results = load(file).map((m) => ({ m, level: levelOf(m) }));
   const scams = results.filter((r) => r.m.label === 'scam');
   const genuine = results.filter((r) => r.m.label === 'genuine');
 
@@ -35,20 +41,18 @@ describe('development set', () => {
 
   it('rates at most 5% of genuine messages high', () => {
     const wrong = genuine.filter((r) => r.level === 'high');
-    const rate = wrong.length / genuine.length;
     const detail = wrong.map((r) => `${r.m.id} [${r.m.category}]: ${r.m.text.slice(0, 110)}`).join('\n');
-    expect(rate, `Genuine rated high:\n${detail}`).toBeLessThanOrEqual(0.05);
+    expect(wrong.length / genuine.length, `Genuine rated high:\n${detail}`).toBeLessThanOrEqual(0.05);
   });
 
-  it('reports how many genuine messages are rated careful', () => {
+  it('rates at most 15% of genuine messages careful', () => {
     const careful = genuine.filter((r) => r.level === 'careful');
-    const high = scams.filter((r) => r.level === 'high').length;
+    const detail = careful.map((r) => `${r.m.id} [${r.m.category}]: ${r.m.text.slice(0, 110)}`).join('\n');
     console.log(
-      `dev: scams ${scams.length}, careful-or-high ${scams.filter((r) => r.level !== 'none_found' && r.level !== 'cannot_judge').length}, high ${high}; ` +
-        `genuine ${genuine.length}, careful ${careful.length} (${((100 * careful.length) / genuine.length).toFixed(1)}%), ` +
-        `high ${genuine.filter((r) => r.level === 'high').length}\n` +
-        careful.map((r) => `  careful: ${r.m.id} [${r.m.category}]`).join('\n'),
+      `${file}: scams ${scams.length}, careful-or-high ${scams.filter((r) => r.level === 'careful' || r.level === 'high').length}, ` +
+        `high ${scams.filter((r) => r.level === 'high').length}; genuine ${genuine.length}, careful ${careful.length}, ` +
+        `high ${genuine.filter((r) => r.level === 'high').length}`,
     );
-    expect(careful.length / genuine.length).toBeLessThan(0.2);
+    expect(careful.length / genuine.length, `Genuine rated careful:\n${detail}`).toBeLessThanOrEqual(0.15);
   });
 });

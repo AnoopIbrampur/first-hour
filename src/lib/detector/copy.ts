@@ -20,12 +20,22 @@ const FAMILY_VERIFY = [
   'Ask someone you trust before you send anything.',
 ];
 
-export function nextStepFor(level: RiskLevel, strongest: Hit | undefined): string {
+const HANDOVER_IDS = ['cash_handover', 'bring_money_to_person', 'courier_cash', 'gold_payment'];
+const DANGER_IDS = ['extortion', 'extortion_concept', 'arrest_threat', 'authority_crime'];
+// Someone is on the way, at the door, or making threats.
+const NEAR_DANGER = /\b(?:on (?:his|her|their|the) way|at (?:the|her|his|their|my|your) door|came to (?:the|her|his|their) door|knock\w*|outside|threat\w*)\b/;
+
+export function nextStepFor(level: RiskLevel, strongest: Hit | undefined, hits: Hit[] = [], text = ''): string {
   if (level === 'none_found') return NO_WARNING_STEP;
   if (level === 'careful') return CAREFUL_STEP;
+  const handover = hits.some((h) => HANDOVER_IDS.includes(h.id));
+  const danger = hits.some((h) => DANGER_IDS.includes(h.id)) || (handover && NEAR_DANGER.test(text));
+  if (handover) {
+    return `${danger ? 'If you feel in danger, call 911. ' : ''}Do not hand over any cash, gold or cards, and stop replying.`;
+  }
   switch (strongest?.group) {
     case 'payment':
-      return strongest.id === 'extortion'
+      return danger
         ? 'If you feel in danger, call 911. Do not pay, and stop replying.'
         : 'Do not pay, and stop replying.';
     case 'credentials':

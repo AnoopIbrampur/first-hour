@@ -30,7 +30,7 @@ export const paymentSignals: Signal[] = [
     weight: 0.9,
     hard: true,
     patterns: g(
-      String.raw`\b(?:bitcoin|crypto(?:currency)?|btc|ethereum|eth|usdt|tether)\s+(?:atm|kiosk|machine)\b`,
+      String.raw`\b(?:bitcoin|crypto(?:currency)?|digital currency|btc|ethereum|eth|usdt|tether)\s+(?:atm|kiosk|machine|teller|terminal)s?\b`,
       String.raw`\b(?:send|sending|pay|paying|deposit|depositing|transfer|buy|buying|put|convert|wire)\b${CL}{0,50}?\b(?:\d+(?:\.\d+)?\s*(?:btc|eth|bitcoin|usdt)\b|bitcoin|btc\b|ethereum|usdt\b|crypto(?:currency)?)`,
     ),
   },
@@ -78,7 +78,7 @@ export const paymentSignals: Signal[] = [
     weight: 0.9,
     hard: true,
     patterns: g(
-      String.raw`\b(?:move|moving|transfer|transferring|send|sending|put|putting|deposit|wire)\b${CL}{0,60}?\b(?:to|into)\b${CL}{0,25}?\b(?:safe|secure|protected|holding|temporary|new)\s+(?:holding\s+|storage\s+)?accounts?\b`,
+      String.raw`\b(?:mov(?:e|ed|es|ing)|transfer\w*|send\w*|sent|put\w*|deposit\w*|wir(?:e|ed|ing))\b${CL}{0,60}?\b(?:to|into)\b${CL}{0,25}?\b(?:safe|secure|protected|holding|temporary|new)\s+(?:holding\s+|storage\s+)?accounts?\b`,
     ),
   },
   {
@@ -97,7 +97,7 @@ export const paymentSignals: Signal[] = [
     explanation: 'Wire transfers, money orders and cash apps are hard to get back once sent.',
     weight: 0.5,
     patterns: g(
-      String.raw`\b(?:pay|paid|paying|send|sent|sending|wire|wired|payment|transfer\w*)\b${CL}{0,40}?\b(?:by|via|with|through|using|on)\s+(?:a\s+|an\s+)?(?:zelle|cash ?app|venmo|wire|money orders?|western union|moneygram)\b`,
+      String.raw`\b(?:pay\w*|paid|send\w*|sent|wir(?:e|ed|ing)|payment|transfer\w*|settl\w+|cover\w*|deposit\w*)\b${CL}{0,40}?\b(?:by|via|with|through|using|over|on)\s+(?:a\s+|an\s+|the\s+)?(?:\w+[- ]?\w*\s+)?(?:zelle|cash ?app|venmo|wire|money orders?|western union|moneygram|payment app|money[- ]sending service|money transfer|bank transfer|transfer|cashier's check|overnight courier)\b`,
       String.raw`\bor wire\b`,
     ),
   },
@@ -121,9 +121,20 @@ export const paymentSignals: Signal[] = [
     explanation: 'Fake "new bank details" notices are a common way to redirect real payments.',
     weight: 0.55,
     patterns: g(
-      String.raw`\b(?:bank(?:ing)?|account|payment|wire)\s+(?:details|information|instructions)\s+(?:have\s+|has\s+)?(?:changed|been (?:updated|changed)|are new)\b`,
+      String.raw`\b(?:bank(?:ing)?|account|payment|wire)\s+(?:details|information|instructions)\s+(?:have\s+|has\s+|were\s+|are\s+|was\s+)?(?:been\s+)?(?:changed|updated|different|new)\b`,
       String.raw`\bnew (?:bank|banking|wire|payment|account) (?:details|instructions|information|number)\b`,
       String.raw`\b(?:changed|updated)\s+(?:our|my|the)\s+(?:bank|banking|account|payment)\b`,
+    ),
+  },
+  {
+    // Fees, charges and fines are asked for in every tense: "paid a fee", "must pay a reinstatement charge".
+    id: 'fee_payment',
+    group: 'payment',
+    title: 'Asks you to pay a fee, charge or fine',
+    explanation: 'Being asked to pay a fee to fix a problem you did not cause is a warning sign.',
+    weight: 0.4,
+    patterns: g(
+      String.raw`\b(?:pay\w*|paid|send\w*|cover\w*|owe\w*)\s+(?:an?\s+|the\s+|some\s+)?(?:\$?\d[\d,.]*\s+)?(?:[a-z'-]+\s+){0,3}?(?:fees?|charges?|taxes|tax|fines?|deposit|penalty|penalties)\b`,
     ),
   },
   {
@@ -162,6 +173,8 @@ export const paymentSignals: Signal[] = [
       String.raw`\bhelp me with\b${CL}{0,15}?\$\s?\d`,
       String.raw`\b(?:could|can|would|will) you (?:please )?(?:help|send|lend|loan|wire|pay|cover)\b${CL}{0,40}?(?:\$\s?\d|money|bill|cash)`,
       String.raw`\bpay you back\b|\bpay (?:a|the|my) bill\b`,
+      // "Can you do me a quick favour?" is how many scam openers ask without saying it is money.
+      String.raw`\b(?:quick|small|little)\s+favou?r\b`,
       String.raw`\b(?:asked|asks|wanted|wants|needed|needs|demanded)\b${CL}{0,25}?\b(?:money|cash|\$\s?\d[\d,]*)`,
     ),
   },

@@ -32,3 +32,8 @@ scams, which change constantly and are written by people trying to avoid detecti
 `heldout-2/` was written on December 22, 2026, after the first held-out run and before the rule
 fixes that followed the final review. Its writer had not seen the rules, the other sets or the
 review. It is run once, like the first.
+
+`heldout-3/` was written on December 22, 2026, before the rule changes that close the gaps listed
+in `docs/EVALUATION.md`. Its writer had not seen the rules or the other sets. It adds
+`danger.json`: people at risk (`danger`) and harmless lookalikes (`ordinary`), to test whether
+the next step says to call 911 when it should. It is run once, like the others.

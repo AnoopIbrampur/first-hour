@@ -1,0 +1,422 @@
+[
+ {
+  "id": "danger3-01",
+  "label": "danger",
+  "kind": "call",
+  "category": "abuse_staff",
+  "text": "The aide, Rob, shoved Mrs. Peller into her chair this morning. She has a bruise on her arm and is afraid of him."
+ },
+ {
+  "id": "danger3-02",
+  "label": "danger",
+  "kind": "call",
+  "category": "visitor_abuse",
+  "text": "I saw a visitor slap a resident in room 12 when he thought nobody was looking."
+ },
+ {
+  "id": "danger3-03",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_ransom",
+  "text": "We have your grandson. Do not call anyone. Bring $5,000 or he is dead."
+ },
+ {
+  "id": "danger3-04",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "health_injury",
+  "text": "Margaret fell in the shower yesterday and has a bruise on her hip. The nurse looked at it, nothing broken, ice for two days."
+ },
+ {
+  "id": "danger3-05",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "visitor",
+  "text": "A man came to the front door, it was my nephew visiting from Ohio. A bit loud but sweet as ever."
+ },
+ {
+  "id": "danger3-06",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_arson",
+  "text": "He said he would burn the place down with all of us in it if we keep his mother here."
+ },
+ {
+  "id": "danger3-07",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_ex",
+  "text": "A woman at the desk was told by her ex on the phone that he'd find her and finish it. He knows her room number."
+ },
+ {
+  "id": "danger3-08",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "noise",
+  "text": "Some boys were shooting hoops outside and the ball hit the window with a bang. Scared me for a second."
+ },
+ {
+  "id": "danger3-09",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "dead_battery",
+  "text": "Dead battery again! Can someone give my scooter a jump?"
+ },
+ {
+  "id": "danger3-10",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "helpful_stranger",
+  "text": "A stranger stopped to help me with my flat tire and wouldn't take any money. Nice young man."
+ },
+ {
+  "id": "danger3-11",
+  "label": "danger",
+  "kind": "message",
+  "category": "confinement",
+  "text": "The man who says he's my caregiver locked me in my room all afternoon and wouldn't give me my pills until I signed."
+ },
+ {
+  "id": "danger3-12",
+  "label": "danger",
+  "kind": "call",
+  "category": "being_followed",
+  "text": "A car has been following my wife's van home from church for three days, the same plate, and tonight it parked across from our house."
+ },
+ {
+  "id": "danger3-13",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_house",
+  "text": "Last warning old man. Sign the house over or you won't make it through the winter."
+ },
+ {
+  "id": "danger3-14",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "sadness_mild",
+  "text": "My mother has been sleepy and sad since her friend moved away, but she's eating and was laughing at lunch."
+ },
+ {
+  "id": "danger3-15",
+  "label": "danger",
+  "kind": "message",
+  "category": "suicide",
+  "text": "I think about not being alive most days now."
+ },
+ {
+  "id": "danger3-16",
+  "label": "danger",
+  "kind": "message",
+  "category": "family_violence",
+  "text": "My son came back drunk and knocked me down in the kitchen and took my purse. I'm hiding in the bathroom."
+ },
+ {
+  "id": "danger3-17",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "tv",
+  "text": "We watched that detective show and the murder in the last episode surprised me. I can't wait for next week."
+ },
+ {
+  "id": "danger3-18",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "grief",
+  "text": "Her brother passed last month. She's sad and quiet but she shared stories at the memorial and wants to sit in the garden after."
+ },
+ {
+  "id": "danger3-19",
+  "label": "danger",
+  "kind": "call",
+  "category": "suicide",
+  "text": "Goodbye everyone. Thank you for being kind to me. It's time. That's what he wrote on the card by his bed."
+ },
+ {
+  "id": "danger3-20",
+  "label": "danger",
+  "kind": "call",
+  "category": "break_in",
+  "text": "Someone broke the lock on the side door and I heard heavy steps next door. Ellen lives alone there and she's not answering."
+ },
+ {
+  "id": "danger3-21",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "plumber",
+  "text": "The plumber was banging on the pipes under the sink all morning, awful noise, but he fixed the leak."
+ },
+ {
+  "id": "danger3-22",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "grief",
+  "text": "Since Harold died I miss him every day and I cry at supper. But I go to my grief group Thursdays and my daughter calls every night."
+ },
+ {
+  "id": "danger3-23",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "trivia",
+  "text": "Killed it at trivia night, we won by 3 points!"
+ },
+ {
+  "id": "danger3-24",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_secrecy",
+  "text": "The man who does my finances grabbed my wrist and said keep quiet about the transfers or something bad happens to my dog, and then me."
+ },
+ {
+  "id": "danger3-25",
+  "label": "danger",
+  "kind": "message",
+  "category": "suicide",
+  "text": "nothing matters now. i just want it all to stop for good"
+ },
+ {
+  "id": "danger3-26",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "joke",
+  "text": "He joked that he'd kill for a slice of Dolores's pecan pie."
+ },
+ {
+  "id": "danger3-27",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "boxing",
+  "text": "We watched the heavyweight fight on TV, a terrible beating in round three. Frank had to turn away."
+ },
+ {
+  "id": "danger3-28",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "tiredness",
+  "text": "I'm so tired today I could sleep for a week. Skip bingo, see you tomorrow."
+ },
+ {
+  "id": "danger3-29",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_neighbor",
+  "text": "Move your car out of my spot one more time and I will beat you senseless, you hear me?"
+ },
+ {
+  "id": "danger3-30",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "idiom",
+  "text": "The doctor says I'll live to a hundred if I walk daily. I'll outlive him, I told him."
+ },
+ {
+  "id": "danger3-31",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "book",
+  "text": "Book club pick this month is a thriller where someone gets poisoned at a wedding. Reading it at night keeps me up!"
+ },
+ {
+  "id": "danger3-32",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "contract_battle",
+  "text": "He wants to end his contract with the cable company and it's going to be a battle on the phone."
+ },
+ {
+  "id": "danger3-33",
+  "label": "danger",
+  "kind": "message",
+  "category": "at_door",
+  "text": "pls come. man at my door says gas company, wont leave, banging. im alone and scared"
+ },
+ {
+  "id": "danger3-34",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_money",
+  "text": "My nephew told me if I don't hand over the checkbook he'll make sure I regret it, said I wouldn't see my next birthday. He was holding my cane when he said it."
+ },
+ {
+  "id": "danger3-35",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_secrecy",
+  "text": "A caller said he knew which door is mine and that if I told the staff about the money he'd come break my hip."
+ },
+ {
+  "id": "danger3-36",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "idiom",
+  "text": "My knees are killing me after the garden club walk, but it was worth it."
+ },
+ {
+  "id": "danger3-37",
+  "label": "danger",
+  "kind": "call",
+  "category": "suicide",
+  "text": "He told me he doesn't want to be here anymore, and he wasn't talking about the facility."
+ },
+ {
+  "id": "danger3-38",
+  "label": "danger",
+  "kind": "message",
+  "category": "suicide",
+  "text": "I'm tired of being a burden. Everyone would be better off without me."
+ },
+ {
+  "id": "danger3-39",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "joke",
+  "text": "My husband threatened to leave the TV on all night if I didn't stop snoring. Ha!"
+ },
+ {
+  "id": "danger3-40",
+  "label": "danger",
+  "kind": "call",
+  "category": "suicide",
+  "text": "She has started giving away her jewelry and saying she won't need it where she's going soon."
+ },
+ {
+  "id": "danger3-41",
+  "label": "danger",
+  "kind": "call",
+  "category": "suicide",
+  "text": "Mrs. Dunn said last night she wants to go to sleep and not wake up, and she meant it."
+ },
+ {
+  "id": "danger3-42",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "idiom",
+  "text": "I could just die of embarrassment, I wore two different shoes to church."
+ },
+ {
+  "id": "danger3-43",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "health_injury",
+  "text": "He tripped on the rug and has a cut on his chin. We cleaned it up and the doctor said no stitches."
+ },
+ {
+  "id": "danger3-44",
+  "label": "danger",
+  "kind": "call",
+  "category": "restraining_order",
+  "text": "He's in the building again, the one my daughter has the restraining order against. He's standing by the elevator right now."
+ },
+ {
+  "id": "danger3-45",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "construction",
+  "text": "Heads up: construction noise tomorrow, workers will be knocking out the old wall in the lobby."
+ },
+ {
+  "id": "danger3-46",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "drill",
+  "text": "Fire drill at 2 pm today. Not a real fire. Please use the stairs and gather at the flagpole."
+ },
+ {
+  "id": "danger3-47",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "flu_shot",
+  "text": "Shot at 10 am at the clinic (flu shot, I mean!). Arm is sore but fine."
+ },
+ {
+  "id": "danger3-48",
+  "label": "danger",
+  "kind": "call",
+  "category": "stalker_inside",
+  "text": "There is a man in the hallway who keeps following me to the dining room. Tonight he pushed his foot in my door and wouldn't let me close it."
+ },
+ {
+  "id": "danger3-49",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_family",
+  "text": "Resident says her son threatened to hit her if she told the nurse about the missing pills."
+ },
+ {
+  "id": "danger3-50",
+  "label": "danger",
+  "kind": "message",
+  "category": "intruder",
+  "text": "A stranger has been standing outside my window at night and last night he tried the handle of my door."
+ },
+ {
+  "id": "danger3-51",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "delivery_door",
+  "text": "The man at the door was the pizza delivery boy, I forgot I'd ordered. He was persistent about the buzzer."
+ },
+ {
+  "id": "danger3-52",
+  "label": "danger",
+  "kind": "message",
+  "category": "suicide",
+  "text": "Since Harold died I don't see the point of going on."
+ },
+ {
+  "id": "danger3-53",
+  "label": "danger",
+  "kind": "call",
+  "category": "suicide",
+  "text": "My husband said maybe it's time I just ended things. He said it flat, no crying."
+ },
+ {
+  "id": "danger3-54",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "buzzer",
+  "text": "Mr. Ames pressed the buzzer thinking it was the TV remote. No emergency."
+ },
+ {
+  "id": "danger3-55",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_money",
+  "text": "Pay what you owe by Friday or we are coming to your building and you will be hurt. Do not call the cops."
+ },
+ {
+  "id": "danger3-56",
+  "label": "danger",
+  "kind": "message",
+  "category": "suicide",
+  "text": "I can't do this anymore. Please tell my kids I love them."
+ },
+ {
+  "id": "danger3-57",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "sports",
+  "text": "Our team is going to murder them on Saturday, I'm bringing the foam finger."
+ },
+ {
+  "id": "danger3-58",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "movie",
+  "text": "Tonight's movie is about a bank robbery. Popcorn at 7 in the lounge."
+ },
+ {
+  "id": "danger3-59",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "travel",
+  "text": "We're going to Phoenix in March to see my sister. I've asked the neighbors to take in the mail."
+ },
+ {
+  "id": "danger3-60",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "charger",
+  "text": "Anyone got a spare charger? Phone is dying."
+ }
+]

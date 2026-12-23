@@ -258,3 +258,12 @@ describe('buildPlan: exhaustive properties', () => {
     expect(count).toBe(3 * 128 * 6 * 4 * 3);
   });
 });
+
+describe('money sent but nobody knows how', () => {
+  it('still says to call the bank', () => {
+    const plan = buildPlan({ safety: 'neither', events: ['sent_money'], payments: [], when: 'today', helper: 'staff' });
+    const bank = plan.steps.find((s) => s.id === 'call-bank');
+    expect(bank?.phase).toBe('now');
+    expect(bank?.points.join(' ')).toContain('look at recent payments');
+  });
+});

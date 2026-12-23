@@ -62,7 +62,12 @@ export type ScriptId = 'bank' | 'wire_company' | 'payment_app' | 'gift_card' | '
  */
 export interface StepCondition {
   safety?: Safety[];
-  anyOf?: { events?: EventId[]; payments?: PaymentMethod[] };
+  anyOf?: {
+    events?: EventId[];
+    payments?: PaymentMethod[];
+    /** Matches when money was sent but nobody knows how. */
+    unknownPayment?: true;
+  };
   unlessEvents?: EventId[];
   unlessWhen?: When[];
   helper?: Helper[];

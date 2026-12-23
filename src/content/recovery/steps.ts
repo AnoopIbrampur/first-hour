@@ -68,7 +68,11 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
       { text: 'Use the number on the back of the card or on a statement. Do not use a number from the message or caller.' },
       {
         text: 'Say a scammer tricked you into paying. Ask them to reverse the payment and refund the money.',
-        condition: { anyOf: { payments: ['card', 'bank_transfer'] } },
+        condition: { anyOf: { payments: ['card', 'bank_transfer'], unknownPayment: true } },
+      },
+      {
+        text: 'If you do not know how the money was sent, ask them to look at recent payments with you.',
+        condition: { anyOf: { unknownPayment: true } },
       },
       {
         text: 'If your bank sent a wire, ask for a “recall” and a “hold harmless letter.” Asking quickly may reduce the loss.',
@@ -110,6 +114,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
       anyOf: {
         events: ['shared_code', 'remote_access', 'shared_card_bank'],
         payments: ['card', 'bank_transfer', 'cash_check'],
+        unknownPayment: true,
       },
     },
     scriptId: 'bank',

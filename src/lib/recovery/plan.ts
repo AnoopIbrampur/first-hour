@@ -63,7 +63,9 @@ export function matches(condition: StepCondition | undefined, answers: Answers):
     const payments = effectivePayments(answers);
     const hitEvent = (anyOf.events ?? []).some((e) => answers.events.includes(e));
     const hitPayment = (anyOf.payments ?? []).some((p) => payments.includes(p));
-    if (!hitEvent && !hitPayment) return false;
+    const hitUnknown =
+      anyOf.unknownPayment === true && answers.events.includes('sent_money') && payments.length === 0;
+    if (!hitEvent && !hitPayment && !hitUnknown) return false;
   }
   return true;
 }

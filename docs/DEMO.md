@@ -44,7 +44,9 @@ Say: "It can't get the money back, and it says so."
 
 ## 2:30 Checking a message (1 minute)
 
-Choose **Check**, paste this, and choose **Check this message**:
+Choose **Check**. It asks first whether anyone is in danger. Say: "Safety comes before scams. If they
+say yes, or they are not sure, it tells them about 911 before anything else." Choose **No, go to the
+check**. Then paste this, and choose **Check this message**:
 
 > Your bank account is locked. Buy gift cards today and read me the numbers. Do not tell your
 > bank.

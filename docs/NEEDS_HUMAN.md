@@ -23,10 +23,10 @@ Nothing blocks the demo. The items below matter before real use.
 
 ## Before a pilot
 
-- **Decide how the site should handle danger.** The checker notices only about half of the threats,
-  intruders and suicidal words it was tested on, so do not say in a demo that it catches them. A
-  care lead should review the fixed 911 line. Asking "Is anyone in danger right now?" before a
-  check, as the recovery plan does, may work better than more rules.
+- **Have a care lead review the danger question.** The check page asks "Is anyone in danger right
+  now?" and shows a fixed 911 line on every result. The wording has not been tried with residents
+  or staff. The rules alone notice only about half of the people in danger, so do not say in a demo
+  that the checker catches them.
 - Have someone reread each source page and update `checkedOn` in
   `src/content/recovery/sources.ts`. Phone numbers and pages change.
 

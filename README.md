@@ -16,9 +16,9 @@ within the hour, today, this week. Each step shows its official source (FTC, Ide
 FBI IC3, CFPB, SSA) and the date it was checked. There are call scripts, a report draft to copy
 into the official forms, and a large-type page to print.
 
-**Check something suspicious.** Paste a message, describe a call, or add a screenshot. It shows
-a risk level, one next step, and the exact words that raised it. It never says a message is
-safe.
+**Check something suspicious.** It asks first whether anyone is in danger. Then paste a message,
+describe a call, or add a screenshot. It shows a risk level, one next step, and the exact words
+that raised it. It never says a message is safe.
 
 | Check a message | Staff view, with sample data |
 | --- | --- |

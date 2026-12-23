@@ -72,3 +72,8 @@ the check page. "I gave the man my code" is rated high and points to the recover
 **D21. Danger is handled by a fixed line, not by more rules.** Three rounds of rules did not carry
 over to new wording. Every result shows when to call 911, and "No warning signs found" says the
 tool cannot tell whether someone is in danger.
+
+**D22. The check page first asks "Is anyone in danger right now?"** Asking does not depend on how
+someone words a message, so it covers what the rules miss. "No" is one tap. "Yes" and "I am not
+sure" show 911 first, and the result repeats it whatever the rules find. It asks again for each new
+check. The answer is not saved.

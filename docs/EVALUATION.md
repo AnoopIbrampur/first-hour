@@ -33,7 +33,8 @@ the messages they were built with they score 100%, so they learned those example
 idea. More phrases will not fix this. For that reason every result shows a fixed line, whatever
 the rules find: "If someone is threatening or hurting you, will not leave, or might hurt
 themselves, call 911." When nothing is found, the page also says it cannot tell whether someone
-is in danger.
+is in danger. Since this run, the check page also asks "Is anyone in danger right now?" first. That
+was not part of the test, and it does not change the rules.
 
 ### Third run in detail
 

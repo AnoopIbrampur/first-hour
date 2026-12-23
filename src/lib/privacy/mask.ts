@@ -37,7 +37,7 @@ const MBI = new RegExp(
   `\\b[1-9][${ALPHA}][${ALPHA}\\d]\\d[ -]?[${ALPHA}][${ALPHA}\\d]\\d[ -]?[${ALPHA}]{2}\\d{2}\\b`,
   'gi',
 );
-const CARD = /\b(?:\d[ -]?){12,18}\d\b/g;
+const CARD = /\b(?:\d[ -]{0,2}){12,18}\d\b/g;
 const CARD_GROUPED = /\b\d{4}([ .-])\d{4}\1\d{4}\1\d{4}\b/g;
 const SSN_FORMATTED = /\b\d{3}[-. ]\d{2}[-. ]\d{4}\b/g;
 const SSN_BARE = /(?<![\d$.,+])\d{9}(?!\d|[,.]\d)/g;
@@ -74,6 +74,92 @@ const NOT_A_PASSWORD = new Set([
   'a', 'an', 'the', 'my', 'not', 'wrong', 'that', 'this', 'it', 'what', 'weak', 'strong', 'too', 'still', 'now', 'same', 'old', 'new',
 ]);
 
+/** One character of the working text, and what to write out if nothing hides it. */
+interface Cell {
+  ch: string;
+  orig: string;
+}
+
+/** Look-alike digits, dashes and spaces become plain ones. One character stays one character. */
+function plainChar(c: string): string {
+  const code = c.charCodeAt(0);
+  if (code >= 0xff10 && code <= 0xff19) return String.fromCharCode(code - 0xff10 + 48);
+  if ((code >= 0x2010 && code <= 0x2015) || code === 0x2212 || code === 0xfe63 || code === 0xff0d) return '-';
+  if (code === 0xa0 || code === 0x202f || code === 0x2007 || code === 0x2009 || code === 0x2008) return ' ';
+  return c;
+}
+
+/** Cells for the text. Card groups split over a line break are joined for matching only. */
+function toCells(text: string): Cell[] {
+  const cells: Cell[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charAt(i);
+    cells.push({ ch: plainChar(c), orig: c });
+  }
+  if (!text.includes('\n')) return cells;
+  const joined = cells.map((c) => c.ch).join('');
+  for (const m of joined.matchAll(/(?<=\d{4})[ \t]*\r?\n[ \t]*(?=\d{4})/g)) {
+    for (let k = m.index; k < m.index + m[0].length; k++) {
+      const cell = cells[k];
+      if (cell && (cell.ch === '\n' || cell.ch === '\r')) cell.ch = ' ';
+    }
+  }
+  return cells;
+}
+
+const toText = (cells: readonly Cell[], key: 'ch' | 'orig') => cells.map((c) => c[key]).join('');
+
+/**
+ * Replaces every match. Text before and after the changed part keeps its original characters,
+ * so only what is hidden differs from the input.
+ */
+function sub(cells: Cell[], re: RegExp, replace: (m: RegExpExecArray) => string): Cell[] {
+  const text = toText(cells, 'ch');
+  re.lastIndex = 0;
+  let m = re.exec(text);
+  if (m === null) return cells;
+  const out: Cell[] = [];
+  let last = 0;
+  for (; m !== null; m = re.exec(text)) {
+    if (m[0] === '') {
+      re.lastIndex++;
+      continue;
+    }
+    const whole = m[0];
+    const rep = replace(m);
+    if (rep === whole) continue;
+    const start = m.index;
+    let pre = 0;
+    while (pre < whole.length && pre < rep.length && whole[pre] === rep[pre]) pre++;
+    let post = 0;
+    while (
+      post < whole.length - pre &&
+      post < rep.length - pre &&
+      whole[whole.length - 1 - post] === rep[rep.length - 1 - post]
+    )
+      post++;
+    for (let k = last; k < start + pre; k++) out.push(cells[k] as Cell);
+    for (const ch of rep.slice(pre, rep.length - post)) out.push({ ch, orig: ch });
+    for (let k = start + whole.length - post; k < start + whole.length; k++) out.push(cells[k] as Cell);
+    last = start + whole.length;
+  }
+  for (let k = last; k < cells.length; k++) out.push(cells[k] as Cell);
+  return out;
+}
+
+const CARD_AT_START = /^(?:\d[ -]{0,2}){12,18}\d\b/;
+const SSN_AT_START = /^\d{3}[-. ]\d{2}[-. ]\d{4}\b/;
+
+/** A reference number that is really a card or a formatted Social Security number is not a reference. */
+function looksPrivate(rest: string): boolean {
+  const card = CARD_AT_START.exec(rest);
+  if (card) {
+    const digits = card[0].replace(/\D/g, '');
+    if (digits.length >= 13 && digits.length <= 19 && luhnValid(digits)) return true;
+  }
+  return SSN_AT_START.test(rest);
+}
+
 export function maskSensitive(text: string): MaskResult {
   const found = new Set<MaskKind>();
   let count = 0;
@@ -83,39 +169,83 @@ export function maskSensitive(text: string): MaskResult {
     return replacement;
   };
 
-  const kept: string[] = [];
-  let out = text.replace(REFERENCE, (_m, lead: string, num: string) => `${lead}\uE000${kept.push(num) - 1}\uE000`);
-  out = out.replace(CARD, (m) => {
-    const digits = m.replace(/\D/g, '');
-    return digits.length >= 13 && digits.length <= 19 && luhnValid(digits) ? hit('card', HIDDEN.card) : m;
+  let cells = toCells(text);
+  const kept: Cell[][] = [];
+  // Reference numbers are set aside while masking. Their original characters come back at the end.
+  const referenceText = toText(cells, 'ch');
+  const stashed: { start: number; end: number }[] = [];
+  REFERENCE.lastIndex = 0;
+  for (let m = REFERENCE.exec(referenceText); m !== null; m = REFERENCE.exec(referenceText)) {
+    const lead = m[1] ?? '';
+    const num = m[2] ?? '';
+    const numStart = m.index + lead.length;
+    if (looksPrivate(referenceText.slice(numStart))) continue;
+    stashed.push({ start: numStart, end: numStart + num.length });
+  }
+  {
+    const out: Cell[] = [];
+    let last = 0;
+    for (const s of stashed) {
+      for (let k = last; k < s.start; k++) out.push(cells[k] as Cell);
+      const idx = kept.push(cells.slice(s.start, s.end)) - 1;
+      for (const ch of `\uE000${idx}\uE000`) out.push({ ch, orig: ch });
+      last = s.end;
+    }
+    for (let k = last; k < cells.length; k++) out.push(cells[k] as Cell);
+    cells = out;
+  }
+
+  const g = (m: RegExpExecArray, n: number) => m[n] ?? '';
+  cells = sub(cells, CARD, (m) => {
+    const digits = m[0].replace(/\D/g, '');
+    return digits.length >= 13 && digits.length <= 19 && luhnValid(digits) ? hit('card', HIDDEN.card) : m[0];
   });
-  out = out.replace(CARD_GROUPED, () => hit('card', HIDDEN.card));
-  out = out.replace(SSN_FORMATTED, () => hit('ssn', HIDDEN.ssn));
-  out = out.replace(MBI, () => hit('account', HIDDEN.medicare));
-  out = out.replace(SSN_NEAR_WORD, (_m, lead: string) => lead + hit('ssn', HIDDEN.ssn));
-  out = out.replace(ACCOUNT, (m, lead: string, digits: string) =>
-    PHONE_SHAPE.test(digits) ? m : lead + hit('account', HIDDEN.account),
+  cells = sub(cells, CARD_GROUPED, () => hit('card', HIDDEN.card));
+  cells = sub(cells, SSN_FORMATTED, () => hit('ssn', HIDDEN.ssn));
+  cells = sub(cells, MBI, () => hit('account', HIDDEN.medicare));
+  cells = sub(cells, SSN_NEAR_WORD, (m) => g(m, 1) + hit('ssn', HIDDEN.ssn));
+  cells = sub(cells, ACCOUNT, (m) => (PHONE_SHAPE.test(g(m, 2)) ? m[0] : g(m, 1) + hit('account', HIDDEN.account)));
+  cells = sub(cells, SSN_BARE, () => hit('ssn', HIDDEN.ssn));
+  cells = sub(cells, LONG_NUMBER, (m) =>
+    (m[0].length === 10 && /^[2-9]/.test(m[0])) || (m[0].length === 11 && /^1[2-9]/.test(m[0]))
+      ? m[0]
+      : hit('account', HIDDEN.long),
   );
-  out = out.replace(SSN_BARE, () => hit('ssn', HIDDEN.ssn));
-  out = out.replace(LONG_NUMBER, (m) =>
-    (m.length === 10 && /^[2-9]/.test(m)) || (m.length === 11 && /^1[2-9]/.test(m)) ? m : hit('account', HIDDEN.long),
-  );
-  out = out.replace(GIFT_CODE, (_m, lead: string) => lead + hit('code', HIDDEN.code));
-  out = out.replace(CODE_AFTER_WORD, (_m, lead: string) => lead + hit('code', HIDDEN.code));
-  out = out.replace(CODE_WITH_VERB, (_m, lead: string) => lead + hit('code', HIDDEN.code));
-  out = out.replace(READ_OUT, (_m, lead: string) => lead + hit('code', HIDDEN.code));
-  out = out.replace(CVV, (_m, lead: string) => lead + hit('code', HIDDEN.code));
-  out = out.replace(CODE_BEFORE_WORD, () => hit('code', HIDDEN.code));
-  out = out.replace(PASSWORD, (m, word: string, glue: string, value: string) => {
-    if (value.startsWith('[') || NOT_A_PASSWORD.has(value.toLowerCase())) return m;
+  cells = sub(cells, GIFT_CODE, (m) => g(m, 1) + hit('code', HIDDEN.code));
+  cells = sub(cells, CODE_AFTER_WORD, (m) => g(m, 1) + hit('code', HIDDEN.code));
+  cells = sub(cells, CODE_WITH_VERB, (m) => g(m, 1) + hit('code', HIDDEN.code));
+  cells = sub(cells, READ_OUT, (m) => g(m, 1) + hit('code', HIDDEN.code));
+  cells = sub(cells, CVV, (m) => g(m, 1) + hit('code', HIDDEN.code));
+  cells = sub(cells, CODE_BEFORE_WORD, () => hit('code', HIDDEN.code));
+  cells = sub(cells, PASSWORD, (m) => {
+    const word = g(m, 1);
+    const glue = g(m, 2);
+    const value = g(m, 3);
+    if (value.startsWith('[') || NOT_A_PASSWORD.has(value.toLowerCase())) return m[0];
     // Without "is", "was" or a colon, only something that looks like a password counts.
     const explicit = /[:=]|\b(?:is|was|are)\b/i.test(glue);
-    if (!explicit && !/[\d\p{Lu}]|[^\p{L}\d]/u.test(value)) return m;
+    if (!explicit && !/[\d\p{Lu}]|[^\p{L}\d]/u.test(value)) return m[0];
     return word + glue + hit('password', HIDDEN.password);
   });
 
-  out = out.replace(/\uE000(\d+)\uE000/g, (_m, i: string) => kept[Number(i)] ?? '');
-  return { text: out, masked: [...found], count };
+  // Put the set-aside reference numbers back, with their original characters.
+  if (kept.length === 0) return { text: toText(cells, 'orig'), masked: [...found], count };
+  const restored: Cell[] = [];
+  for (let k = 0; k < cells.length; k++) {
+    const cell = cells[k] as Cell;
+    if (cell.ch === '\uE000') {
+      let j = k + 1;
+      let digits = '';
+      while (j < cells.length && /\d/.test((cells[j] as Cell).ch)) digits += (cells[j++] as Cell).ch;
+      if (j < cells.length && (cells[j] as Cell).ch === '\uE000' && digits !== '') {
+        restored.push(...(kept[Number(digits)] ?? []));
+        k = j;
+        continue;
+      }
+    }
+    restored.push(cell);
+  }
+  return { text: toText(restored, 'orig'), masked: [...found], count };
 }
 
 const PHRASES: Record<MaskKind, string> = {

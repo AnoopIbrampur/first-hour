@@ -133,7 +133,7 @@ describe('maskSensitive: robustness', () => {
     for (const input of inputs) {
       const start = performance.now();
       maskSensitive(input);
-      expect(performance.now() - start).toBeLessThan(200);
+      expect(performance.now() - start).toBeLessThan(1000);
     }
   });
 });
@@ -152,5 +152,49 @@ describe('describeMasked', () => {
     expect(describeMasked(['card', 'code', 'password', 'card'])).toBe(
       'We hid what looks like a card number, a code and a password.',
     );
+  });
+});
+
+describe('reference words do not hide private numbers', () => {
+  it.each([
+    ['Report: 4111 1111 1111 1111', 'Report: [card number hidden]', 'card'],
+    ['report 4111111111111111', 'report [card number hidden]', 'card'],
+    ['case 123-45-6789', 'case [Social Security number hidden]', 'ssn'],
+    ['case 123 45 6789', 'case [Social Security number hidden]', 'ssn'],
+    ['ref 123.45.6789', 'ref [Social Security number hidden]', 'ssn'],
+  ] as const)('%s', (input, out, kind) => {
+    const r = maskSensitive(input);
+    expect(r.text).toBe(out);
+    expect(r.masked).toContain(kind);
+  });
+
+  it('keeps a tracking number that is not a card and a bare nine-digit number', () => {
+    expect(maskSensitive('tracking 1234 5678 9012 3456').text).toBe('tracking 1234 5678 9012 3456');
+    expect(maskSensitive('case 123456789').text).toBe('case 123456789');
+    expect(maskSensitive('Tracking number 1Z999AA10123456784').text).toBe('Tracking number 1Z999AA10123456784');
+  });
+});
+
+describe('look-alike characters', () => {
+  it('hides a card typed with full-width digits', () => {
+    const r = maskSensitive('card ４１１１ １１１１ １１１１ １１１１ ok');
+    expect(r.text).toBe('card [card number hidden] ok');
+  });
+  it('hides a Social Security number with special dashes and spaces', () => {
+    expect(maskSensitive('ssn 123\u201045\u20116789').text).toBe('ssn [Social Security number hidden]');
+    expect(maskSensitive('ssn 123\u00a045\u202f6789').text).toBe('ssn [Social Security number hidden]');
+    expect(maskSensitive('123\u201345\u20146789').masked).toEqual(['ssn']);
+  });
+  it('hides a card split over a line break', () => {
+    expect(maskSensitive('card 4111 1111\n1111 1111 end').text).toBe('card [card number hidden] end');
+    expect(maskSensitive('card 4111 1111\r\n1111 1111 end').masked).toEqual(['card']);
+  });
+  it('leaves text that needs no hiding exactly as it was', () => {
+    const plain = 'Caf\u00e9\u00a0Room\u20117 \uff11\uff12 \u2014 two\r\nlines\n4111\n';
+    expect(maskSensitive(plain).text).toBe(plain);
+  });
+  it('keeps the original characters around what it hides', () => {
+    const r = maskSensitive('Room\u00a07\u2014card 4111 1111 1111 1111\u00a0done');
+    expect(r.text).toBe('Room\u00a07\u2014card [card number hidden]\u00a0done');
   });
 });

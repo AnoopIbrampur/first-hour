@@ -70,6 +70,10 @@ const GIFT_CODE = new RegExp(
 );
 const PASSWORD =
   /\b(passwords?|passphrase)\b(\s*[,:=]?\s*(?:(?:is|was|are)\s+)?(?:my\s+(?=\S))?)([^\s]+?)(?=[.,;!?]*(?:\s|$))((?:\s\d{1,6}(?!\d))?)/gi;
+// "pass" and "pw" count only with a value that looks like a password: letters and a digit, six or more
+// characters. "bus pass 12", "boarding pass A12" and "pass the salt" stay as they are.
+const SHORT_PASSWORD =
+  /(?<!\b(?:bus|boarding|parking|day|season|free|hall|metro|train|ski|gate|press|back|mountain|toll|rail|transit|backstage|lift)\s)\b(pass|pw|pwd)\b(\s*[,:=]?\s*(?:(?:is|was)\s+)?)(?=[A-Za-z0-9!@#$%^&*_.-]*\d)(?=[A-Za-z0-9!@#$%^&*_.-]*[A-Za-z])([A-Za-z0-9!@#$%^&*_.-]{6,})(?![\w-])/gi;
 const NOT_A_PASSWORD = new Set([
   'a', 'an', 'the', 'my', 'not', 'wrong', 'that', 'this', 'it', 'what', 'weak', 'strong', 'too', 'still', 'now', 'same', 'old', 'new',
 ]);
@@ -221,12 +225,13 @@ export function maskSensitive(text: string): MaskResult {
     const word = g(m, 1);
     const glue = g(m, 2);
     const value = g(m, 3);
-    if (value.startsWith('[') || NOT_A_PASSWORD.has(value.toLowerCase())) return m[0];
+    if (m.input[m.index - 1] === '[' || value.startsWith('[') || NOT_A_PASSWORD.has(value.toLowerCase())) return m[0];
     // Without "is", "was" or a colon, only something that looks like a password counts.
     const explicit = /[:=]|\b(?:is|was|are)\b/i.test(glue);
     if (!explicit && !/[\d\p{Lu}]|[^\p{L}\d]/u.test(value)) return m[0];
     return word + glue + hit('password', HIDDEN.password);
   });
+  cells = sub(cells, SHORT_PASSWORD, (m) => g(m, 1) + g(m, 2) + hit('password', HIDDEN.password));
 
   // Put the set-aside reference numbers back, with their original characters.
   if (kept.length === 0) return { text: toText(cells, 'orig'), masked: [...found], count };

@@ -49,6 +49,9 @@ const cases: [string, string, string, MaskKind[]][] = [
   ['password was my', 'password was my Fluffy22', 'password was my [password hidden]', ['password']],
   ['password with a space', 'my password is Fluffy 22', 'my password is [password hidden]', ['password']],
   ['short account number', 'my checking account number is 1234567', 'my checking account number is [account number hidden]', ['account']],
+  ['pass with a password', 'I told him pass Hunter22', 'I told him pass [password hidden]', ['password']],
+  ['pw colon', 'pw: Hunter22', 'pw: [password hidden]', ['password']],
+  ['passcode', 'passcode 4821', 'passcode [code hidden]', ['code']],
   ['password colon', 'Password: Tr0ub4dor&3, thanks', 'Password: [password hidden], thanks', ['password']],
 ];
 
@@ -82,6 +85,9 @@ const negatives: [string, string][] = [
   ['account ending', 'the account ending 1234 was used'],
   ['zip plus four', 'ZIP+4 is 10001-1234'],
   ['dollars and date', 'They took $123456789 on 2024-12-05'],
+  ['bus pass number', 'I lost my bus pass 12'],
+  ['pass the salt', 'Please pass the salt'],
+  ['boarding pass', 'My boarding pass A12 is in my bag'],
   ['password no value', 'I told them the password'],
   ['password is the', 'the password is the problem'],
   ['account word near phone', 'my account is at the bank, call 800-555-1212'],

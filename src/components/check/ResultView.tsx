@@ -46,14 +46,12 @@ const LIMIT_TEXT: Partial<Record<Limit, string>> = {
 
 interface Props {
   result: CheckResult;
-  /** Sentence about numbers that were hidden before checking, or an empty string. */
-  maskedNote: string;
   onEdit: () => void;
   onReset: () => void;
 }
 
 export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultView(
-  { result, maskedNote, onEdit, onReset },
+  { result, onEdit, onReset },
   headingRef,
 ) {
   const judged = result.status === 'judged';
@@ -72,7 +70,7 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
         <p className="max-w-none text-2xl font-bold">{judged ? result.nextStep : result.message}</p>
       </div>
 
-      {result.reasons.length > 0 ? <Reasons reasons={result.reasons} /> : null}
+      {result.reasons.length > 0 ? <Reasons reasons={result.reasons} links={result.links} /> : null}
 
       <div>
         <h3 className="mb-3">How to check for yourself</h3>
@@ -89,12 +87,11 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
         {limits.map((t) => (
           <p key={t}>{t}</p>
         ))}
-        {maskedNote ? <p>{maskedNote} We checked the version with these hidden.</p> : null}
         <p>This tool looks for known warning signs. It can miss things.</p>
       </div>
 
       <div className="space-y-4">
-        <Button to="/recover" className="w-full py-2 text-center leading-snug sm:w-auto">
+        <Button to="/recover" className="h-auto w-full py-3 text-center leading-snug sm:w-auto">
           I already clicked, replied or paid
         </Button>
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -110,7 +107,7 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
   );
 });
 
-function Reasons({ reasons }: { reasons: Reason[] }) {
+function Reasons({ reasons, links }: { reasons: Reason[]; links: LinkFinding[] }) {
   return (
     <div>
       <h3 className="mb-3">Why we say this</h3>
@@ -122,6 +119,11 @@ function Reasons({ reasons }: { reasons: Reason[] }) {
             <blockquote className="m-0 mt-2 break-words text-ink-soft [overflow-wrap:anywhere]">
               <q>{r.quote}</q>
             </blockquote>
+            {linkToShow(r, links) ? (
+              <p className="mt-1 max-w-none text-ink-soft [overflow-wrap:anywhere]">
+                The link: {linkToShow(r, links)}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
@@ -148,4 +150,11 @@ function Links({ links }: { links: LinkFinding[] }) {
       </ul>
     </div>
   );
+}
+
+/** A link reason quotes a brand name. If the link is not itself the quote, show the one link too. */
+function linkToShow(reason: Reason, links: LinkFinding[]): string | null {
+  if (reason.group !== 'link' || links.length !== 1) return null;
+  if (links.some((l) => reason.quote.includes(l.raw))) return null;
+  return links[0]?.raw ?? null;
 }

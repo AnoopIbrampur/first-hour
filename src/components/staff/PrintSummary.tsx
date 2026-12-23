@@ -1,6 +1,5 @@
 import { config } from '@/config';
-import { SAMPLE_NOTE } from '@/lib/incidents/csv';
-import type { MonthSummary } from '@/lib/incidents/summary';
+import { SAMPLE_NOTE, leftOutNote, type MonthSummary } from '@/lib/incidents/summary';
 import { formatMonth } from '@/lib/incidents/types';
 import { summaryTables } from './SummaryTables';
 
@@ -14,6 +13,7 @@ export function PrintSummary({ summary }: { summary: MonthSummary }) {
       <p className="print-foot">
         {summary.total} {summary.total === 1 ? 'report' : 'reports'}.
         {summary.includesSample ? ` ${SAMPLE_NOTE}: ${summary.sampleCount} of ${summary.total} are sample.` : ''}
+        {summary.leftOutSamples > 0 ? ` ${leftOutNote(summary.leftOutSamples)}` : ''}
       </p>
       <div className="print-columns">
         {summaryTables(summary).map((t) => (

@@ -1,27 +1,38 @@
-import { useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
+import { RECOVERY_STEPS } from '@/content/recovery';
 import { describeMasked } from '@/lib/privacy/mask';
-import type { MaskKind } from '@/lib/privacy/mask';
-import { maskIncidentText } from '@/lib/incidents/store';
+import { maskIncidentText, StoreError } from '@/lib/incidents/store';
 import { stepsText } from '@/lib/incidents/summary';
-import { CHANNEL_LABELS, TYPE_LABELS, formatDate } from '@/lib/incidents/types';
-import type { NewIncident } from '@/lib/incidents/types';
+import { CHANNEL_LABELS, TYPE_LABELS, formatDate, localToday } from '@/lib/incidents/types';
 import { ConfirmDialog } from './ConfirmDialog';
-import { IncidentForm } from './IncidentForm';
-import { SampleTag, StatusText } from './parts';
+import { IncidentForm, type FormFields } from './IncidentForm';
+import { LoadProblem, SampleTag, StatusText, wrapClass } from './parts';
 import { useStaff } from './StaffContext';
+
+function stepAction(id: string): string {
+  return RECOVERY_STEPS.find((s) => s.id === id)?.action ?? 'A saved step that is no longer in the plan.';
+}
 
 export function IncidentDetail() {
   const { id = '' } = useParams();
-  const { store, incidents, loaded, loadError, today, run, say } = useStaff();
+  const { store, incidents, loaded, loadError, run, say, focusTitle } = useStaff();
   const navigate = useNavigate();
-  const location = useLocation();
   const [editing, setEditing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [saving, setSaving] = useState(false);
-  const arrivedMasked = (location.state as { masked?: MaskKind[] } | null)?.masked ?? [];
+  const firstRender = useRef(true);
+
+  // Opening or leaving the edit form puts the screen reader on the new page heading.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    focusTitle();
+  }, [editing, focusTitle]);
 
   const incident = incidents.find((i) => i.id === id);
 
@@ -29,6 +40,7 @@ export function IncidentDetail() {
     return (
       <div>
         <PageHeading>Report</PageHeading>
+        <LoadProblem error={loadError} />
         <Button to="/staff" variant="secondary">Back to the list</Button>
       </div>
     );
@@ -53,24 +65,37 @@ export function IncidentDetail() {
 
   const title = `${TYPE_LABELS[incident.type]}, ${formatDate(incident.date)}`;
 
-  const save = async (value: NewIncident) => {
-    const { masked } = maskIncidentText(value);
+  const save = async (fields: FormFields) => {
+    const { masked } = maskIncidentText(fields);
     setSaving(true);
-    const ok = await run(() => store.update(incident.id, value));
+    // Only the fields on the form are changed. Status and steps stay as they are now.
+    const ok = await run(() => store.update(incident.id, fields));
     setSaving(false);
     if (!ok) return;
     setEditing(false);
     const hidden = describeMasked(masked);
     say(hidden ? `Report saved. ${hidden}` : 'Report saved.');
-    window.scrollTo(0, 0);
   };
+
+  const toggleStep = (stepId: string, done: boolean) =>
+    run(
+      async () => {
+        const fresh = await store.get(incident.id);
+        if (!fresh) throw new StoreError('not_found', 'That report is no longer here.');
+        const next = new Set(fresh.doneStepIds);
+        if (done) next.add(stepId);
+        else next.delete(stepId);
+        await store.update(incident.id, { doneStepIds: [...next] });
+      },
+      done ? 'Step marked done.' : 'Step marked not done.',
+    );
 
   if (editing) {
     return (
       <div>
         <PageHeading>Edit report</PageHeading>
         <IncidentForm
-          today={today}
+          today={localToday()}
           initial={incident}
           saving={saving}
           onSave={(v) => void save(v)}
@@ -80,14 +105,14 @@ export function IncidentDetail() {
     );
   }
 
-  const rows: [string, React.ReactNode][] = [
+  const rows: [string, ReactNode][] = [
     ['Date', formatDate(incident.date)],
     ['Type', TYPE_LABELS[incident.type]],
     ['How', CHANNEL_LABELS[incident.channel]],
     ['Status', <StatusText key="s" status={incident.status} />],
     ['Steps done', stepsText(incident)],
     ['Resident label', incident.residentLabel ?? 'No label'],
-    ['Notes', incident.notes ? <span key="n" className="whitespace-pre-wrap break-words">{incident.notes}</span> : 'No notes'],
+    ['Notes', incident.notes ? <span key="n" className="whitespace-pre-wrap">{incident.notes}</span> : 'No notes'],
   ];
 
   return (
@@ -98,16 +123,41 @@ export function IncidentDetail() {
           <SampleTag /> <span className="ml-1">This report is sample data.</span>
         </p>
       ) : null}
-      {arrivedMasked.length > 0 ? <p className="mb-4 font-bold">{describeMasked(arrivedMasked)}</p> : null}
-      <dl className="m-0 mb-8 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[11rem_1fr]">
+      <dl className="m-0 mb-8 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
             <dt className="font-bold text-ink-soft">{k}</dt>
-            <dd className="m-0 mb-2 sm:mb-0">{v}</dd>
+            <dd className={`m-0 mb-2 sm:mb-0 ${wrapClass}`}>{v}</dd>
           </div>
         ))}
       </dl>
-      <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+
+      <section aria-labelledby="steps-h" className="mb-8">
+        <h2 id="steps-h" className="mb-2 text-2xl">
+          Steps from the plan
+        </h2>
+        {incident.stepIds.length === 0 ? (
+          <p>No steps were saved with this report.</p>
+        ) : (
+          <ul className="m-0 list-none space-y-1 p-0">
+            {incident.stepIds.map((stepId) => (
+              <li key={stepId}>
+                <label className="flex min-h-12 cursor-pointer items-start gap-3 py-2">
+                  <input
+                    type="checkbox"
+                    className="mt-1 size-7 shrink-0 accent-action"
+                    checked={incident.doneStepIds.includes(stepId)}
+                    onChange={(e) => void toggleStep(stepId, e.target.checked)}
+                  />
+                  <span className={wrapClass}>{stepAction(stepId)}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
         <Button onClick={() => setEditing(true)}>Edit report</Button>
         <Button
           variant="secondary"
@@ -134,8 +184,10 @@ export function IncidentDetail() {
         cancelLabel="No, keep it"
         onConfirm={() => {
           setConfirmDelete(false);
-          void run(() => store.remove(incident.id), 'Report deleted.').then((ok) => {
-            if (ok) navigate('/staff');
+          void run(() => store.remove(incident.id)).then((ok) => {
+            if (!ok) return;
+            say('Report deleted.', '/staff');
+            navigate('/staff');
           });
         }}
         onCancel={() => setConfirmDelete(false)}

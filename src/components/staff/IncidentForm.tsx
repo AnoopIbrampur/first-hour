@@ -1,33 +1,48 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/Button';
-import type { Incident, IncidentChannel, IncidentType, NewIncident } from '@/lib/incidents/types';
+import { MAX_LABEL, MAX_NOTES } from '@/lib/incidents/store';
+import type { Incident, IncidentChannel, IncidentType } from '@/lib/incidents/types';
 import {
   CHANNEL_LABELS,
   INCIDENT_CHANNELS,
   INCIDENT_TYPES,
   TYPE_LABELS,
   isDateString,
+  localToday,
 } from '@/lib/incidents/types';
-import { fieldClass } from './parts';
+import { FieldError, fieldClass } from './parts';
+
+/** What the form fills in. Everything else on a report is left as it is. */
+export interface FormFields {
+  date: string;
+  type: IncidentType;
+  channel: IncidentChannel;
+  residentLabel: string | undefined;
+  notes: string | undefined;
+}
 
 interface Props {
   today: string;
   initial?: Incident;
   /** Steps carried over from the recovery plan. Only ids. */
   carried?: { stepIds: string[]; doneStepIds: string[] };
-  onSave: (value: NewIncident) => void;
+  onSave: (value: FormFields) => void;
   onCancel: () => void;
   saving: boolean;
 }
 
+type Errors = { date?: string; type?: string; channel?: string };
+
 export function IncidentForm({ today, initial, carried, onSave, onCancel, saving }: Props) {
   const [date, setDate] = useState(initial?.date ?? today);
-  const [type, setType] = useState<IncidentType>(initial?.type ?? 'other');
-  const [channel, setChannel] = useState<IncidentChannel>(initial?.channel ?? 'phone');
+  const [type, setType] = useState<IncidentType | ''>(initial?.type ?? '');
+  const [channel, setChannel] = useState<IncidentChannel | ''>(initial?.channel ?? '');
   const [label, setLabel] = useState(initial?.residentLabel ?? '');
   const [notes, setNotes] = useState(initial?.notes ?? '');
-  const [dateError, setDateError] = useState('');
+  const [errors, setErrors] = useState<Errors>({});
   const dateRef = useRef<HTMLInputElement>(null);
+  const typeRef = useRef<HTMLSelectElement>(null);
+  const channelRef = useRef<HTMLSelectElement>(null);
 
   const stepIds = initial?.stepIds ?? carried?.stepIds ?? [];
   const doneStepIds = initial?.doneStepIds ?? carried?.doneStepIds ?? [];
@@ -35,27 +50,24 @@ export function IncidentForm({ today, initial, carried, onSave, onCancel, saving
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!isDateString(date)) {
-      setDateError('Choose the date it happened.');
-      dateRef.current?.focus();
-      return;
-    }
-    if (date > today) {
-      setDateError('Choose today or an earlier date.');
-      dateRef.current?.focus();
-      return;
-    }
-    setDateError('');
+    const found: Errors = {};
+    // The clock is read again here, in case the page has been open past midnight.
+    const now = localToday();
+    if (!isDateString(date)) found.date = 'Choose the date it happened.';
+    else if (date > now) found.date = 'Choose today or an earlier date.';
+    if (type === '') found.type = 'Choose what kind of scam it was.';
+    if (channel === '') found.channel = 'Choose how they reached the resident.';
+    setErrors(found);
+    if (found.date) dateRef.current?.focus();
+    else if (found.type) typeRef.current?.focus();
+    else if (found.channel) channelRef.current?.focus();
+    if (found.date || found.type || found.channel || type === '' || channel === '') return;
     onSave({
       date,
       type,
       channel,
-      status: initial?.status ?? 'open',
       residentLabel: label.trim() || undefined,
       notes: notes.trim() || undefined,
-      stepIds,
-      doneStepIds,
-      isSample: initial?.isSample ?? false,
     });
   };
 
@@ -73,44 +85,59 @@ export function IncidentForm({ today, initial, carried, onSave, onCancel, saving
           value={date}
           max={today}
           onChange={(e) => setDate(e.target.value)}
-          aria-invalid={dateError ? true : undefined}
-          aria-describedby={dateError ? 'inc-date-error' : undefined}
+          aria-invalid={errors.date ? true : undefined}
+          aria-describedby={errors.date ? 'inc-date-error' : undefined}
           className={`${fieldClass} sm:max-w-xs`}
         />
-        {dateError ? (
-          <p id="inc-date-error" role="alert" className="mt-2 font-bold text-urgent">
-            {dateError}
-          </p>
-        ) : null}
+        <FieldError id="inc-date-error" text={errors.date} />
       </div>
       <div>
         <label htmlFor="inc-type" className="mb-1 block font-bold">
           What kind of scam
         </label>
-        <select id="inc-type" value={type} onChange={(e) => setType(e.target.value as IncidentType)} className={`${fieldClass} sm:max-w-md`}>
+        <select
+          ref={typeRef}
+          id="inc-type"
+          value={type}
+          required
+          aria-required="true"
+          onChange={(e) => setType(e.target.value as IncidentType | '')}
+          aria-invalid={errors.type ? true : undefined}
+          aria-describedby={errors.type ? 'inc-type-error' : undefined}
+          className={`${fieldClass} sm:max-w-md`}
+        >
+          <option value="">Choose one</option>
           {INCIDENT_TYPES.map((t) => (
             <option key={t} value={t}>
               {TYPE_LABELS[t]}
             </option>
           ))}
         </select>
+        <FieldError id="inc-type-error" text={errors.type} />
       </div>
       <div>
         <label htmlFor="inc-channel" className="mb-1 block font-bold">
           How they reached the resident
         </label>
         <select
+          ref={channelRef}
           id="inc-channel"
           value={channel}
-          onChange={(e) => setChannel(e.target.value as IncidentChannel)}
+          required
+          aria-required="true"
+          onChange={(e) => setChannel(e.target.value as IncidentChannel | '')}
+          aria-invalid={errors.channel ? true : undefined}
+          aria-describedby={errors.channel ? 'inc-channel-error' : undefined}
           className={`${fieldClass} sm:max-w-md`}
         >
+          <option value="">Choose one</option>
           {INCIDENT_CHANNELS.map((c) => (
             <option key={c} value={c}>
               {CHANNEL_LABELS[c]}
             </option>
           ))}
         </select>
+        <FieldError id="inc-channel-error" text={errors.channel} />
       </div>
       <div>
         <label htmlFor="inc-label" className="mb-1 block font-bold">
@@ -123,7 +150,7 @@ export function IncidentForm({ today, initial, carried, onSave, onCancel, saving
           id="inc-label"
           type="text"
           value={label}
-          maxLength={60}
+          maxLength={MAX_LABEL}
           onChange={(e) => setLabel(e.target.value)}
           aria-describedby="inc-label-hint"
           autoComplete="off"
@@ -142,7 +169,7 @@ export function IncidentForm({ today, initial, carried, onSave, onCancel, saving
           id="inc-notes"
           value={notes}
           rows={5}
-          maxLength={2000}
+          maxLength={MAX_NOTES}
           onChange={(e) => setNotes(e.target.value)}
           aria-describedby="inc-notes-hint"
           className={fieldClass}
@@ -153,7 +180,7 @@ export function IncidentForm({ today, initial, carried, onSave, onCancel, saving
           Steps from the plan: {doneCount} of {stepIds.length} done.
         </p>
       ) : null}
-      <div className="flex flex-col items-start gap-3 sm:flex-row">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-stretch">
         <button
           type="submit"
           disabled={saving}

@@ -1,4 +1,4 @@
-import type { MonthSummary } from '@/lib/incidents/summary';
+import { NO_STEPS, type MonthSummary } from '@/lib/incidents/summary';
 import {
   CHANNEL_LABELS,
   INCIDENT_CHANNELS,
@@ -6,6 +6,9 @@ import {
   STATUS_LABELS,
   TYPE_LABELS,
 } from '@/lib/incidents/types';
+
+/** An id with no spaces, made from a heading. */
+export const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export interface SummaryRow {
   label: string;
@@ -34,8 +37,11 @@ export function summaryTables(s: MonthSummary): { title: string; head: string; r
       title: 'Steps completed',
       head: 'Measure',
       rows: [
-        { label: 'Steps done', value: `${s.stepsDone} of ${s.stepsPlanned}` },
-        { label: 'Reports with every step done', value: `${s.allDone} of ${s.withSteps}` },
+        { label: 'Steps done', value: s.stepsPlanned === 0 ? NO_STEPS : `${s.stepsDone} of ${s.stepsPlanned}` },
+        {
+          label: 'Reports with every step done',
+          value: s.withSteps === 0 ? NO_STEPS : `${s.allDone} of ${s.withSteps}`,
+        },
       ],
     },
   ];

@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import type { Incident } from '@/lib/incidents/types';
 import { CHANNEL_LABELS, TYPE_LABELS, formatDate } from '@/lib/incidents/types';
 import { stepsText } from '@/lib/incidents/summary';
-import { SampleTag, StatusText, residentText } from './parts';
+import { SampleTag, StatusText, residentText, wrapClass } from './parts';
 
 const linkClass = 'inline-flex min-h-12 items-center font-bold text-action underline underline-offset-4';
 
@@ -10,7 +10,7 @@ const linkClass = 'inline-flex min-h-12 items-center font-bold text-action under
 export function IncidentRows({ incidents }: { incidents: Incident[] }) {
   return (
     <>
-      <table className="hidden w-full border-collapse text-left text-lg md:table">
+      <table data-testid="report-list" className="hidden w-full border-collapse text-left text-lg md:table">
         <caption className="sr-only">Reports, newest first</caption>
         <thead>
           <tr className="border-b-2 border-ink">
@@ -35,16 +35,16 @@ export function IncidentRows({ incidents }: { incidents: Incident[] }) {
               <td className="py-3 pr-3">{CHANNEL_LABELS[i.channel]}</td>
               <td className="py-3 pr-3"><StatusText status={i.status} /></td>
               <td className="py-3 pr-3">{stepsText(i)}</td>
-              <td className="py-3">
+              <td className={`py-3 ${wrapClass}`}>
                 {residentText(i)} {i.isSample ? <SampleTag /> : null}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <ul className="m-0 list-none space-y-3 p-0 md:hidden">
+      <ul data-testid="report-list" className="m-0 list-none space-y-3 p-0 md:hidden">
         {incidents.map((i) => (
-          <li key={i.id} className="rounded-sheet border-2 border-rule p-3">
+          <li key={i.id} className="min-w-0 rounded-sheet border-2 border-rule p-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Link to={`/staff/${i.id}`} className={linkClass}>
                 {formatDate(i.date)}
@@ -52,7 +52,7 @@ export function IncidentRows({ incidents }: { incidents: Incident[] }) {
               </Link>
               {i.isSample ? <SampleTag /> : null}
             </div>
-            <dl className="m-0 mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+            <dl className="m-0 mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
               <dt className="text-ink-soft">Type</dt>
               <dd className="m-0">{TYPE_LABELS[i.type]}</dd>
               <dt className="text-ink-soft">How</dt>
@@ -62,7 +62,7 @@ export function IncidentRows({ incidents }: { incidents: Incident[] }) {
               <dt className="text-ink-soft">Steps done</dt>
               <dd className="m-0">{stepsText(i)}</dd>
               <dt className="text-ink-soft">Label</dt>
-              <dd className="m-0 break-words">{residentText(i)}</dd>
+              <dd className={`m-0 ${wrapClass}`}>{residentText(i)}</dd>
             </dl>
           </li>
         ))}

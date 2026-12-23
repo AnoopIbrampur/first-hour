@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
-import { SAMPLE_NOTE, csvFileName, toCsv } from '@/lib/incidents/csv';
-import { currentMonth, monthsWithData, summarize } from '@/lib/incidents/summary';
+import { csvFileName, toCsv } from '@/lib/incidents/csv';
+import { SAMPLE_NOTE, currentMonth, leftOutNote, monthsWithData, reportsFor, summarize } from '@/lib/incidents/summary';
 import { formatMonth } from '@/lib/incidents/types';
 import { PrintSummary } from './PrintSummary';
-import { summaryTables } from './SummaryTables';
+import { slug, summaryTables } from './SummaryTables';
+import { LoadProblem } from './parts';
 import { useStaff } from './StaffContext';
 
 function download(text: string, name: string) {
@@ -20,17 +21,34 @@ function download(text: string, name: string) {
 }
 
 export function SummaryView() {
-  const { incidents, loaded, loadError, today, say } = useStaff();
+  const { incidents, loaded, loadError, today, say, refresh } = useStaff();
   const [month, setMonth] = useState(currentMonth(today));
   const months = monthsWithData(incidents, today);
   const shown = months.includes(month) ? month : currentMonth(today);
   const summary = summarize(incidents, shown);
 
+  // Print and the spreadsheet read the saved records again, so they match what is saved now.
+  const printFresh = async () => {
+    await refresh({ sync: true });
+    window.print();
+  };
+  const exportFresh = async () => {
+    const list = await refresh({ sync: true });
+    const { rows, includesSample } = reportsFor(list, shown);
+    if (rows.length === 0) {
+      say('There are no reports in this month to download.');
+      return;
+    }
+    const name = csvFileName(shown, includesSample);
+    download(toCsv(list, shown), name);
+    say(`Saved ${name}.`);
+  };
+
   if (loadError) {
     return (
       <div>
         <PageHeading>Monthly summary</PageHeading>
-        <p className="mb-4">The saved records could not be read, so there is nothing to total.</p>
+        <LoadProblem error={loadError} />
         <Button to="/staff" variant="secondary">Back to the list</Button>
       </div>
     );
@@ -65,6 +83,7 @@ export function SummaryView() {
             <p className="mb-2 text-xl font-bold" aria-live="polite">
               {summary.total} {summary.total === 1 ? 'report' : 'reports'} in {formatMonth(shown)}
             </p>
+            {summary.leftOutSamples > 0 ? <p className="mb-6 font-bold text-caution">{leftOutNote(summary.leftOutSamples)}</p> : null}
             {summary.includesSample ? (
               <p className="mb-6 font-bold text-caution">
                 {SAMPLE_NOTE}: {summary.sampleCount} of {summary.total} {summary.total === 1 ? 'report is' : 'reports are'}{' '}
@@ -73,11 +92,11 @@ export function SummaryView() {
             ) : null}
             <div className="space-y-8">
               {summaryTables(summary).map((t) => (
-                <section key={t.title} aria-labelledby={`sum-${t.title}`}>
-                  <h2 id={`sum-${t.title}`} className="mb-2 text-2xl">
+                <section key={t.title} aria-labelledby={`sum-${slug(t.title)}`}>
+                  <h2 id={`sum-${slug(t.title)}`} className="mb-2 text-2xl">
                     {t.title}
                   </h2>
-                  <table className="w-full max-w-xl border-collapse text-left text-lg">
+                  <table aria-labelledby={`sum-${slug(t.title)}`} className="w-full max-w-xl border-collapse text-left text-lg">
                     <thead>
                       <tr className="border-b-2 border-ink">
                         <th scope="col" className="py-2 pr-3">{t.head}</th>
@@ -96,17 +115,10 @@ export function SummaryView() {
                 </section>
               ))}
             </div>
-            <div className="mt-8 flex flex-col items-start gap-3 border-t border-rule pt-6 sm:flex-row sm:flex-wrap">
-              <Button onClick={() => window.print()}>Print this summary</Button>
-              <Button
-                variant="secondary"
-                disabled={summary.total === 0}
-                onClick={() => {
-                  download(toCsv(incidents, shown), csvFileName(shown));
-                  say(`Saved ${csvFileName(shown)}.`);
-                }}
-              >
-                Export CSV
+            <div className="mt-8 flex flex-col items-start gap-3 border-t border-rule pt-6 sm:flex-row sm:flex-wrap sm:items-stretch">
+              <Button onClick={() => void printFresh()}>Print this summary</Button>
+              <Button variant="secondary" disabled={summary.total === 0} onClick={() => void exportFresh()}>
+                Download spreadsheet (CSV)
               </Button>
               <Button to="/staff" variant="quiet">
                 Back to the list

@@ -15,7 +15,7 @@ function sharedStore(): IncidentStore {
 }
 
 function Notices() {
-  const { store, message, problem } = useStaff();
+  const { store, message, problem, unreadable } = useStaff();
   return (
     <>
       <section aria-label="Demo notice" className="mb-4 rounded-sheet border-l-4 border-caution bg-caution-tint p-4 print:hidden">
@@ -26,6 +26,13 @@ function Notices() {
       {store.kind === 'memory' ? (
         <p role="status" className="mb-4 rounded-sheet border-l-4 border-caution bg-caution-tint p-4 font-bold print:hidden">
           {NOT_SAVING_NOTICE}
+        </p>
+      ) : null}
+      {unreadable > 0 ? (
+        <p className="mb-4 rounded-sheet border-l-4 border-caution bg-caution-tint p-4 font-bold print:hidden">
+          {unreadable === 1
+            ? '1 saved report could not be read. It has been kept.'
+            : `${unreadable} saved reports could not be read. They have been kept.`}
         </p>
       ) : null}
       <div role="status" className="print:hidden">

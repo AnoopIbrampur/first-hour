@@ -4,6 +4,7 @@ import { PageHeading } from '@/components/PageHeading';
 import { findPatterns } from '@/lib/incidents/patterns';
 import { sampleIncidents } from '@/lib/incidents/sample';
 import { ConfirmDialog } from './ConfirmDialog';
+import { LoadProblem } from './parts';
 import { IncidentRows } from './IncidentRows';
 import { SampleTag } from './parts';
 import { useStaff } from './StaffContext';
@@ -18,7 +19,23 @@ export function IncidentList() {
 
   const deleteAll = async () => {
     setConfirmAll(false);
-    await run(() => store.clear(), 'All data in this browser was deleted.');
+    await run(() => store.clear(), 'All data in this browser was deleted.', { focus: true });
+  };
+
+  const loadSamples = () =>
+    void run(
+      () => store.createMany(sampleIncidents(today)),
+      'Sample data added. Every sample report is marked Sample.',
+      { focus: true },
+    );
+
+  const removeSamples = () => {
+    const ids = incidents.filter((x) => x.isSample).map((x) => x.id);
+    void run(
+      () => store.removeMany(ids),
+      `${ids.length} sample ${ids.length === 1 ? 'report was' : 'reports were'} removed.`,
+      { focus: true },
+    );
   };
 
   const dialog = (
@@ -39,16 +56,12 @@ export function IncidentList() {
     return (
       <div>
         <PageHeading>Incident list</PageHeading>
-        <div role="alert" className="mb-6 rounded-sheet border-l-4 border-caution bg-caution-tint p-4">
-          <p className="mb-2 font-bold">{loadError.message}</p>
-          <p>
-            Your records are not shown. You can clear what is saved here and start again. Clearing removes everything
-            saved in this browser.
-          </p>
-        </div>
-        <Button variant="secondary" onClick={() => setConfirmAll(true)}>
-          Clear saved records
-        </Button>
+        <LoadProblem error={loadError} />
+        {loadError.code === 'newer' ? null : (
+          <Button variant="secondary" onClick={() => setConfirmAll(true)}>
+            Clear saved records
+          </Button>
+        )}
         {dialog}
       </div>
     );
@@ -57,7 +70,7 @@ export function IncidentList() {
   return (
     <div>
       <PageHeading>Incident list</PageHeading>
-      <div className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+      <div className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
         <Button to="/staff/new">Add a report</Button>
         <Button to="/staff/summary" variant="secondary">
           Monthly summary
@@ -87,18 +100,11 @@ export function IncidentList() {
             No reports yet
           </h2>
           <p className="mb-4">Add a report, or load sample data to see how this page works.</p>
-          <div className="flex flex-col items-start gap-3 sm:flex-row">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-stretch">
             <Button to="/staff/new" variant="secondary">
               Add a report
             </Button>
-            <Button
-              variant="secondary"
-              onClick={() =>
-                void run(async () => {
-                  for (const s of sampleIncidents(today)) await store.create(s);
-                }, 'Sample data added. Every sample report is marked Sample.')
-              }
-            >
+            <Button variant="secondary" onClick={loadSamples}>
               Load sample data
             </Button>
           </div>
@@ -108,27 +114,13 @@ export function IncidentList() {
       )}
 
       {loaded && sorted.length > 0 ? (
-        <section aria-label="Data actions" className="mt-8 flex flex-col items-start gap-3 border-t border-rule pt-6 sm:flex-row sm:flex-wrap">
+        <section aria-label="Data actions" className="mt-8 flex flex-col items-start gap-3 border-t border-rule pt-6 sm:flex-row sm:flex-wrap sm:items-stretch">
           {sampleCount === 0 ? (
-            <Button
-              variant="secondary"
-              onClick={() =>
-                void run(async () => {
-                  for (const s of sampleIncidents(today)) await store.create(s);
-                }, 'Sample data added. Every sample report is marked Sample.')
-              }
-            >
+            <Button variant="secondary" onClick={loadSamples}>
               Load sample data
             </Button>
           ) : (
-            <Button
-              variant="secondary"
-              onClick={() =>
-                void run(async () => {
-                  for (const i of incidents.filter((x) => x.isSample)) await store.remove(i.id);
-                }, `${sampleCount} sample ${sampleCount === 1 ? 'report was' : 'reports were'} removed.`)
-              }
-            >
+            <Button variant="secondary" onClick={removeSamples}>
               Remove sample data
             </Button>
           )}

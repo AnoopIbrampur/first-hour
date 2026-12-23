@@ -77,3 +77,9 @@ tool cannot tell whether someone is in danger.
 someone words a message, so it covers what the rules miss. "No" is one tap. "Yes" and "I am not
 sure" show 911 first, and the result repeats it whatever the rules find. It asks again for each new
 check. The answer is not saved.
+
+**D23. The front-desk sheet is one paper page with blanks for a pen.** Contacts are not typed on the
+site, so there is nothing to store and nothing personal on screen. Each line repeats a recovery step
+and names it in the code, and phone numbers are read from that step, so the sheet cannot drift from
+its sources. The QR code always opens the live site (`siteUrl` in `src/config.ts`), even when the
+sheet is printed from a test copy. If the site moves, change `siteUrl` and print the sheet again.

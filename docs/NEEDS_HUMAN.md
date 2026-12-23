@@ -27,6 +27,9 @@ Nothing blocks the demo. The items below matter before real use.
   now?" and shows a fixed 911 line on every result. The wording has not been tried with residents
   or staff. The rules alone notice only about half of the people in danger, so do not say in a demo
   that the checker catches them.
+- **Reprint the front-desk sheet when anything changes.** Paper does not update itself. The sheet shows
+  the date its sources were last checked. If a phone number, a step or the site address changes, every
+  printed copy has to be replaced.
 - Have someone reread each source page and update `checkedOn` in
   `src/content/recovery/sources.ts`. Phone numbers and pages change.
 

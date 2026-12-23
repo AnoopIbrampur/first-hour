@@ -27,6 +27,10 @@ that raised it. It never says a message is safe.
 **Staff view.** A simple incident list that points out similar reports within a week, with a
 monthly summary to print or download.
 
+**Front-desk sheet.** [One page to print](https://anoopibrampur.github.io/first-hour/#/front-desk)
+and keep at the desk: the first steps, a code that opens the plan on a phone, and blanks for the
+community's own contacts.
+
 ## Privacy
 
 Everything runs in the browser. There is no server, account, analytics or tracking. What you
@@ -64,6 +68,7 @@ npm run dev
 | Path | Contents |
 | --- | --- |
 | `src/content/recovery` | Recovery steps, scripts and sources |
+| `src/content/frontDesk.ts` | The front-desk sheet, built from the recovery steps |
 | `src/lib/recovery` | Turns answers into an ordered plan |
 | `src/lib/detector` | Warning-sign rules, behind a `Detector` interface |
 | `src/lib/incidents` | Browser storage for staff records, behind an `IncidentStore` interface |

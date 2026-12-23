@@ -8,6 +8,8 @@ https://anoopibrampur.github.io/first-hour/
 - **Checker:** 92% of held-out scams flagged (goal 90%), no genuine message rated High risk.
 - **Weak spot:** the rules notice only half of the people in danger. The check page asks
   about danger first, and every result shows when to call 911.
+- **Front-desk sheet:** at `/front-desk`. One printed page on Letter and A4 in Chrome. Safari's engine
+  measures the same height. Firefox and a real printer have not been tried.
 - **Work for people:** see `NEEDS_HUMAN.md`.
 - **To resume:** read `CLAUDE.md`, `SAFETY.md` and this file, then run `npm install` and
   `npm run check`.

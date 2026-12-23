@@ -11,6 +11,8 @@ For a senior living manager. Use a laptop or tablet. Everything here is invented
 4. Open **Check** and **Communities** once, so they work if the internet drops. After that, do
    not reload the site.
 5. Put the sample text below on your clipboard.
+6. Print the front-desk sheet (**Staff**, then **Front-desk sheet**) and bring one copy for each
+   person. Scan its code with your own phone once, to be sure it opens.
 
 ## 0:00 The moment (30 seconds)
 
@@ -39,6 +41,8 @@ Point out, in this order:
 3. Every step names its government source and the date it was checked.
 4. It asks the resident whom they trust. It does not assume family.
 5. Tick two steps. Then choose print, and show the page they could hand to the resident.
+6. Hand over the front-desk sheet. Say: "This stays at the desk. It has the first steps, and the code
+   opens what you just saw." The blanks are for their own contacts.
 
 Say: "It can't get the money back, and it says so."
 

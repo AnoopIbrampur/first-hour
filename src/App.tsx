@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router';
+import { Route, Routes, useLocation } from 'react-router';
 import { Layout } from '@/components/Layout';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Home } from '@/pages/Home';
@@ -11,19 +11,24 @@ const Communities = lazy(() => import('@/pages/Communities'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
 export function App() {
+  // One start per page (the first part of the address), so moving inside /staff keeps its state.
+  const page = useLocation().pathname.split('/')[1] ?? '';
   return (
     <ErrorBoundary>
       <Layout>
-        <Suspense fallback={<p>Loading…</p>}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/check" element={<Check />} />
-            <Route path="/recover" element={<Recover />} />
-            <Route path="/staff/*" element={<Staff />} />
-            <Route path="/communities" element={<Communities />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        {/* Inside the layout, so the header stays when one page fails. A new page gets a fresh start. */}
+        <ErrorBoundary key={page}>
+          <Suspense fallback={<p>Loading…</p>}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/check" element={<Check />} />
+              <Route path="/recover" element={<Recover />} />
+              <Route path="/staff/*" element={<Staff />} />
+              <Route path="/communities" element={<Communities />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </Layout>
     </ErrorBoundary>
   );

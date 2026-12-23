@@ -102,7 +102,24 @@ describe('check result', () => {
     expect(heading.parentElement?.className).not.toMatch(/green|done/);
     expect(document.body.textContent).not.toMatch(/\b(safe|legitimate|verified)\b/i);
     expect(screen.getByText('This tool looks for known warning signs. It can miss things.')).toBeInTheDocument();
-    expect(screen.getByText(/We hid what looks like a code/)).toBeInTheDocument();
+  });
+
+  it('quotes the exact words typed, even when they hold a code', async () => {
+    const user = setup();
+    const typed = 'Please read me the code 482913 we sent. Do not tell your bank. Buy gift cards today.';
+    await check(user, typed);
+    await screen.findByRole('heading', { level: 2 });
+    const quotes = [...document.querySelectorAll('blockquote q')].map((q) => q.textContent ?? '');
+    expect(quotes.length).toBeGreaterThan(0);
+    for (const q of quotes) expect(typed).toContain(q);
+    expect(document.body.textContent).not.toContain('[code hidden]');
+  });
+
+  it('shows the one link beside a reason that only quotes a company name', async () => {
+    const user = setup();
+    await check(user, SCAM);
+    await screen.findByRole('heading', { level: 2, name: 'High risk' });
+    expect(screen.getByText(/The link: http:\/\/amaz0n-help\.example\.com\/verify/)).toBeInTheDocument();
   });
 
   it('says "We could not judge this" for non-English text', async () => {

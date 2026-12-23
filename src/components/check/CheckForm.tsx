@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { InputKind } from '@/lib/detector';
 import { Button } from '@/components/Button';
 import { Choice, ChoiceGroup } from '@/components/Choice';
+import { ScreenshotInput } from './ScreenshotInput';
+import { useScreenshot } from './useScreenshot';
 
 export const KIND_COPY: Record<InputKind, { choice: string; label: string; hint: string; button: string }> = {
   message: {
@@ -38,6 +40,13 @@ export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, fo
   const area = useRef<HTMLTextAreaElement>(null);
   const [emptyTries, setEmptyTries] = useState(0);
   const copy = KIND_COPY[kind];
+  const shot = useScreenshot({
+    onText: (read) => {
+      onTextChange(text.trim() === '' ? read : `${text.trimEnd()}\n\n${read}`);
+      area.current?.focus();
+    },
+  });
+  const reading = shot.state.phase === 'working';
   const showError = emptyTries > 0 && text.trim() === '';
 
   useEffect(() => {
@@ -68,7 +77,7 @@ export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, fo
         ))}
       </ChoiceGroup>
 
-      <div>
+      <div className="mt-8">
         <label htmlFor="check-text" className="mb-1 block text-xl font-bold">
           {copy.label}
         </label>
@@ -85,6 +94,13 @@ export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, fo
           ref={area}
           value={text}
           onChange={(e) => onTextChange(e.target.value)}
+          onPaste={(e) => {
+            const image = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
+            if (image) {
+              e.preventDefault();
+              void shot.start(image);
+            }
+          }}
           aria-describedby={showError ? 'check-error check-hint' : 'check-hint'}
           aria-invalid={showError || undefined}
           rows={9}
@@ -92,14 +108,15 @@ export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, fo
           spellCheck={false}
           className="block min-h-60 w-full resize-y rounded-sheet border-2 border-edge bg-sheet p-3 text-xl text-ink"
         />
-        {/* Bounded place for the screenshot option that will be added later. Nothing shows here yet. */}
-        <div data-slot="screenshot-input" />
+        <div data-slot="screenshot-input">
+          <ScreenshotInput state={shot.state} previewUrl={shot.previewUrl} onFile={(f) => void shot.start(f)} onCancel={shot.cancel} />
+        </div>
         <p className="mt-3 text-ink-soft">
           What you type stays in this browser. It is not sent anywhere and not saved.
         </p>
       </div>
 
-      <Button type="submit" disabled={busy} className="w-full sm:w-auto">
+      <Button type="submit" disabled={busy || reading} className="w-full sm:w-auto">
         {copy.button}
       </Button>
     </form>

@@ -5,17 +5,11 @@ import { PageHeading } from '@/components/PageHeading';
 import { Sheet } from '@/components/Sheet';
 import { rulesDetector } from '@/lib/detector';
 import type { CheckResult, InputKind } from '@/lib/detector';
-import { describeMasked, maskSensitive } from '@/lib/privacy/mask';
-
-interface Outcome {
-  result: CheckResult;
-  maskedNote: string;
-}
 
 export default function Check() {
   const [kind, setKind] = useState<InputKind>('message');
   const [text, setText] = useState('');
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [outcome, setOutcome] = useState<CheckResult | null>(null);
   const [shown, setShown] = useState(0);
   const [focusSignal, setFocusSignal] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -29,10 +23,8 @@ export default function Check() {
   const run = async () => {
     setBusy(true);
     try {
-      // Numbers that look like cards, codes or passwords are hidden before anything reads the text.
-      const masked = maskSensitive(text);
-      const result = await rulesDetector.check({ text: masked.text, kind });
-      setOutcome({ result, maskedNote: describeMasked(masked.masked) });
+      // The person's own words go in unchanged, so every quote is exactly what they wrote.
+      setOutcome(await rulesDetector.check({ text, kind }));
       setShown((n) => n + 1);
     } finally {
       setBusy(false);
@@ -51,8 +43,7 @@ export default function Check() {
       {outcome ? (
         <ResultView
           ref={heading}
-          result={outcome.result}
-          maskedNote={outcome.maskedNote}
+          result={outcome}
           onEdit={() => back(false)}
           onReset={() => back(true)}
         />

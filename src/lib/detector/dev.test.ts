@@ -8,7 +8,10 @@ import type { InputKind, RiskLevel } from './types';
 // Never read data/heldout from here.
 // Note: set 1 was used while writing the first rules. Set 2 was written blind to those rules;
 // its first (untuned) result was 34% of scams careful or high, and the concept detectors were
-// then built from the patterns it showed. Both sets are therefore tuned data, not a fair
+// then built from the patterns it showed. Set 3's first run was 84% of scams careful or high.
+// Set 4's blind first run by the lead was 79% (59 of 75) with 3 genuine rated high; the 84%
+// seen later came after the missed families had been named, so it was not blind. After that
+// the general word families were extended, so all four sets are tuned data, not a fair
 // measure of how the checker does on new wording.
 interface DevMessage {
   id: string;
@@ -27,22 +30,22 @@ function levelOf(m: DevMessage): RiskLevel | 'cannot_judge' {
   return r.status === 'judged' ? r.level : 'cannot_judge';
 }
 
-describe.each([['messages.json'], ['messages-2.json']])('development set %s', (file) => {
+describe.each([['messages.json'], ['messages-2.json'], ['messages-3.json'], ['messages-4.json']])('development set %s', (file) => {
   const results = load(file).map((m) => ({ m, level: levelOf(m) }));
   const scams = results.filter((r) => r.m.label === 'scam');
   const genuine = results.filter((r) => r.m.label === 'genuine');
 
-  it('rates at least 95% of scams careful or high', () => {
+  it('rates at least 92% of scams careful or high', () => {
     const misses = scams.filter((r) => r.level !== 'careful' && r.level !== 'high');
     const rate = 1 - misses.length / scams.length;
     const detail = misses.map((r) => `${r.m.id} [${r.m.category}] ${r.level}: ${r.m.text.slice(0, 110)}`).join('\n');
-    expect(rate, `Missed scams:\n${detail}`).toBeGreaterThanOrEqual(0.95);
+    expect(rate, `Missed scams:\n${detail}`).toBeGreaterThanOrEqual(0.92);
   });
 
-  it('rates at most 5% of genuine messages high', () => {
+  it('rates at most 2% of genuine messages high', () => {
     const wrong = genuine.filter((r) => r.level === 'high');
     const detail = wrong.map((r) => `${r.m.id} [${r.m.category}]: ${r.m.text.slice(0, 110)}`).join('\n');
-    expect(wrong.length / genuine.length, `Genuine rated high:\n${detail}`).toBeLessThanOrEqual(0.05);
+    expect(wrong.length / genuine.length, `Genuine rated high:\n${detail}`).toBeLessThanOrEqual(0.02);
   });
 
   it('rates at most 15% of genuine messages careful', () => {

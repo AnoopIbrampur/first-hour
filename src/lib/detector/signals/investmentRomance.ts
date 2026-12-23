@@ -1,5 +1,5 @@
 import type { Signal } from '../types';
-import { CL, g } from './shared';
+import { g } from './shared';
 
 /**
  * Investment and romance group. These scams build trust over days or weeks and then ask
@@ -34,7 +34,6 @@ export const investmentRomanceSignals: Signal[] = [
     weight: 0.5,
     patterns: g(
       String.raw`\b(?:private|exclusive|special|limited|insider|once[- ]in[- ]a[- ]lifetime)\s+(?:deal|opportunity|investment|tip)\b`,
-      String.raw`\bonly\s+for\s+(?:people|those|select|a few|clients)\b${CL}{0,30}?\b(?:savings|invest\w*|capital|funds)\b|\bsecurities rules\b`,
     ),
   },
   {

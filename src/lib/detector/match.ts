@@ -31,7 +31,7 @@ export function isNegated(text: string, start: number, end: number): boolean {
 // Sentences that warn about scams are about scams, not part of one: "Scam alert: someone is
 // calling residents pretending to be the bank and asking them to take out cash."
 const WARNING =
-  /\b(?:scam alert|scammers?|crooks?|con artists?|fraudsters?|beware|is a fake|going around|crime prevention|warn(?:s|ed|ing)? (?:residents|people|everyone|us|them)|remind(?:s|ed|ing)? (?:residents|people|everyone|him|her|them))\b|\bnever (?:give|let|pay|share|tell)\b/;
+  /\b(?:scam alert|calls all the time|people (?:being |getting |who are )?told to|scammers?|crooks?|con artists?|fraudsters?|beware|is a fake|going around|crime prevention|warn(?:s|ed|ing)? (?:residents|people|everyone|us|them)|remind(?:s|ed|ing)? (?:residents|people|everyone|him|her|them))\b|\bnever (?:give|let|pay|share|tell)\b/;
 // Concepts span whole sentences, so a promise like "we will never ask you to..." also counts.
 const PROMISE = /\bnever\s+ask\w*|\b(?:will|would|we)\s+never\b/;
 

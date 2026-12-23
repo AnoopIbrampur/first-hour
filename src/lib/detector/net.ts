@@ -39,6 +39,7 @@ const OUTSIDER = [
   'the caller', 'caller', 'unknown (?:sender|number|person)', 'online (?:friend|boyfriend|girlfriend|partner)',
   'boyfriend', 'girlfriend', 'sweetheart', 'admirer', 'widow(?:er)?', 'colonel', 'prince', 'banker', 'broker', 'adviser',
   'advisor', 'trader', 'nurse', 'new friend',
+  'gentleman', 'men', 'man', 'woman', 'women', 'guy', 'lady', 'it(?:.s| is) your \\w+', 'this is your \\w+', 'clinic', 'roofing', 'council', 'fbi', 'cyber', 'federal agent', 'finance office', 'secretary', 'telegram', 'surgeon', 'doctor', 'soldier', 'general', 'engineer', 'pilot', 'online (?:contact|acquaintance|match)', '(?:man|woman|person|guy|lady) (?:i|she|he|they) met', 'volunteers?', 'firefighters?', 'handyman', 'paver', 'tree (?:surgeon|man|service)', 'solicitors?', 'the (?:man|woman|guy|lady|people) (?:who|at)', 'telemarketer', 'agency', 'bureau', 'treasury', 'reserve', 'exchange', 'platform', 'broker\\w*', 'auditor', 'hr', 'hiring manager', 'company',
 ].join('|');
 
 /** ASK: what they want done, in every tense. */
@@ -50,7 +51,7 @@ const ASK = [
   'gave', 'provid\\w+', 'confirm', 'confirms', 'confirming', 'verify', 'verifies', 'verifying', 'update', 'updates', 'updating', 'click\\w*', 'tapp?\\w*', 'install\\w*', 'download\\w*',
   'let (?:him|her|them|us) in', 'log(?:ged|ging)? ?in', 'sign(?:ed|ing)? ?in', 'enter\\w*', 'typ(?:e|ed|ing)', 'hand(?:s|ed|ing)? over',
   'collect\\w*', 'pick(?:s|ed|ing)? up', 'deposit\\w*', 'withdr\\w+', 'forward\\w*', 'repl(?:y|ied|ying)', 'respond\\w*',
-  'accept(?:s|ed|ing)?', 'decid\\w+', 'order (?:now|today|yours|online)', 'monitor', 'scan\\w*', 'submit\\w*', 'fill\\w*', 'call(?:s|ed|ing)? (?:back|now|us)', 'contact\\w* (?:us|me)', 'reschedule',
+  'accept(?:s|ed|ing)?', 'decid\\w+', 'order (?:now|today|yours|online)', 'monitor', 'scan\\w*', 'submit\\w*', 'sold', 'help\\w* (?:my|your|his|her|our) \\w+', 'bill(?:s|ed|ing)', 'push\\w*', 'pledg\\w+', 'prov(?:e|ed)', 'due', 'attached', 'invest\\w*', 'mov(?:e|ed|ing)', 'put', 'claim\\w*', 'release', 'sell\\w*', 'trad(?:e|ed|ing)', 'keep', 'must (?:be )?paid', 'owe\\w*', 'get(?:ting)?', 'allow\\w*', 'hold', 'secure', 'protect\\w*', 'donat\\w+', 'give', 'support', 'sponsor\\w*', 'fill\\w*', 'call(?:s|ed|ing)? (?:back|now|us)', 'contact\\w* (?:us|me)', 'reschedule',
 ].join('|');
 
 /** VALUE: money in any form, identity numbers, codes, passwords, access to a device or account. */
@@ -61,7 +62,7 @@ const VALUE = [
   'wallet', 'cheques?', 'refund', 'loans?', 'accounts?', 'routing', 'ssn', 'social security',
   'insurance (?:number|id)', 'date of birth', 'passport', 'licen[sc]e', 'password', 'pin', 'codes?', 'passcode', 'digits',
   '(?:card|account|routing|social security|security|confirmation|verification|pin|phone|cell) numbers?', 'username', 'log ?in', 'credentials', 'screens?', 'computer', 'laptop', 'device', 'remote', 'access',
-  'bank details', 'details', 'information', 'zelle', 'venmo', 'cash ?app', 'western union', 'moneygram', 'money orders?', 'jewel\\w*', 'valuables', 'purse', 'went missing',
+  'bank details', 'details', 'information', 'pledges?', 'monthly', 'vouchers?', 'licen[cs]es?', '(?<![-./:\\d$])(?!(?:19|20)\\d\\d\\b)\\d{1,3},\\d{3}(?![-./:\\d])', '(?<![-./:\\d$])(?!(?:19|20)\\d\\d\\b)\\d{3,6}(?![-./:\\d])', 'insurance', 'processing', 'shipping', 'customs', 'duty', 'duties', 'savings', 'pension', 'retirement', 'nest egg', 'life savings', 'investment', 'portfolio', 'coins?', 'tokens?', 'usdt', 'btc', 'ethereum', 'bitcoin atm', 'kiosk', 'photos?', 'videos?', 'pictures?', 'footage', 'starter kit', 'kit', 'equipment', 'materials', 'supplies', 'training', 'background check', 'membership', 'subscription', 'booking', 'security deposit', 'first month', 'upfront', 'up front', 'in advance', 'deposit', 'medicare (?:number|card|id)', 'member id', 'ssn', 'zelle', 'venmo', 'cash ?app', 'western union', 'moneygram', 'money orders?', 'jewel\\w*', 'valuables', 'purse', 'went missing',
   'title', 'deed', 'mortgage', 'property', '\\d+k', '(?:for|owed?|costs?|only|total|fee of|charge of)\\s+\\$?\\d[\\d,]{1,}', '\\d[\\d,]{2,}\\s+for', '(?:\\w+[- ])?digits?',
 ].join('|');
 
@@ -72,7 +73,7 @@ const STORY = [
   'infected', 'malware', 'suspend\\w*', 'frozen', 'locked', 'blocked', 'expired', 'expiring', 'cancell?ed', 'overdue',
   'unpaid', 'past due', 'owe[sd]?', 'penalt\\w+', 'lien', 'seiz\\w+', 'stuck', 'stranded', 'abroad', 'overseas', 'customs',
   'visa', 'won\\b(?!\')', 'winner', 'lottery', 'inheritance', 'reward', 'rebate', 'selected', 'chosen', 'exclusive', 'guaranteed',
-  'returns', 'profits?', 'doubl\\w+', 'opportunity', 'invest\\w*', 'deadline',
+  'returns', 'profits?', 'safe account', 'secure account', 'protected account', 'new account', 'compromised account', 'blackmail\\w*', 'extort\\w*', 'embarrass\\w*', 'expose', 'leak\\w*', 'post (?:them|it|those)', 'send (?:them|it|those) to', 'recorded', 'webcam', 'second prize', 'awaiting', 'return to sender', 'redeliver\\w*', 'address confirmation', 'avoid (?:return|fees?|penalt\\w+|suspension|closure)', 'missed (?:a |your )?(?:delivery|parcel|package)', 'investigated', 'passports', 'recover\\w*', 'lost (?:my|his|her) phone', 'my number is different', 'dead', 'prize', 'claim\\w*', 'free (?:gift|test|kit|brace|trial|sample)', 'genetic test', 'supplements?', 'cure[sd]?', 'treatment', 'mystery shopper', 'reship\\w*', 'work from home', 'no experience', 'without (?:an )?interview', 'mix-?up', 'overpa\\w+', 'refund', 'cash only', 'noticed (?:your|a|the|some)', 'leftover', 'loose', 'damage', 'renewal', 'new bank details', 'changed (?:our |its |their )?banks?', 'wire', 'viewing', 'sight unseen', 'out of (?:the )?country', 'keys? (?:will be )?(?:mailed|sent|posted)', 'insider', "can't lose", 'cannot lose', 'risk-?free', 'monthly (?:return|income|profit)', 'trading', 'withdrawal', 'withdraw', 'tax(?:es)? (?:to|before|must)', 'something (?:bad |terrible )?(?:might|could|may|will) happen', 'doubl\\w+', 'opportunity', 'invest\\w*', 'deadline',
   'not you', "wasn't you", 'wrong number', 'by mistake', 'stolen', 'kidnap\\w*', 'threat\\w*', 'unauthori[sz]ed',
   'suspicious', 'damaged', 'never ordered', 'press 1', 'new (?:phone|number)', "number i don't know", "didn't sound like", 'stealing', 'risk of', 'sold', 'miracle', 'cure', 'reversed in', 'doctors hate', 'limited stock', 'special discount', 'free trial', "couldn't be delivered", 'could not be delivered', 'undeliverable', 'on hold', 'stopped',
 ].join('|');

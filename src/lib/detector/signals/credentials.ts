@@ -36,7 +36,6 @@ export const credentialsSignals: Signal[] = [
     hard: true,
     patterns: g(
       String.raw`\b(?:read|tell|give|send|share|provide|reply with|respond with|enter|type|submit|confirm|verify|need|needs|want|wants|wanted|needed|require|requires|required|sign in with|sign-in with|log ?in(?: again)? with|login with|use|asks? for|asked for|asking for)\b${CL}{0,40}?\b(?:your|the|my|his|her)\s+(?:[a-z']+\s+){0,3}?(?:password|passcode|pin(?: number)?|login (?:details|info\w*|credentials)|credentials|bank login|log-?in|security answers?)\b`,
-      String.raw`\b(?:submit|send|enter|provide)\s+your\s+bank\s+login\b`,
     ),
   },
   {
@@ -48,7 +47,6 @@ export const credentialsSignals: Signal[] = [
     hard: true,
     patterns: g(
       String.raw`\b(?:give|read|tell|send|provide|need|needs|confirm|enter)\b${CL}{0,50}?\b(?:three|3)\s+digits\b`,
-      String.raw`\b(?:cvv|cvc)\b${CL}{0,25}?\b(?:back|card|number)\b`,
     ),
   },
   {
@@ -59,8 +57,6 @@ export const credentialsSignals: Signal[] = [
     weight: 0.55,
     patterns: g(
       String.raw`\b(?:confirm\w*|send\w*|sent|provid\w+|giv(?:e|es|ing)|gave|reply(?: to this \w+)? with|text\w*|need\w*|verif\w+|updat\w+|submit\w*|ent(?:er|ered|ering)|shar\w+|read\w*|recit\w+|require[sd]?|want\w*|ask\w*)\b${CL}{0,60}?\b(?:insurance (?:number|id|card)|health plan number|plan number|member id|social security(?: number| no\.?)?|ssn|medicare (?:number|card number|id)|(?:bank|checking|savings)\s+account(?: number)?|routing number|account number|full account|date of birth|dob|card number|credit card(?: number)?|debit card(?: number)?|photo of your (?:id|license|passport)|driver's licen[sc]e|bank (?:details|information))`,
-      String.raw`\b(?:with|by)\s+(?:a\s+)?(?:credit |debit )?card number\b`,
-      String.raw`\bmedicare number\b${CL}{0,20}?\b(?:and|or)\b${CL}{0,20}?\b(?:date of birth|bank|account)`,
     ),
   },
   {

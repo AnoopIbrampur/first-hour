@@ -50,7 +50,6 @@ export const impersonationSignals: Signal[] = [
     explanation: 'Social Security does not suspend your number or call to threaten you.',
     weight: 0.55,
     patterns: g(
-      String.raw`\b(?:social security|ssn|ssa)\b${CL}{0,40}?\b(?:suspend\w*|blocked|compromised|cancel\w*|used in|involved in|terminated)\b`,
       String.raw`\byour (?:social security )?number\b${CL}{0,20}?\b(?:suspend\w*|blocked|compromised)\b`,
     ),
   },
@@ -71,7 +70,6 @@ export const impersonationSignals: Signal[] = [
     negatable: false,
     patterns: g(
       String.raw`\b(?:do not|don't|dont|never|not to)\s+hang up\b`,
-      String.raw`\b(?:stay|remain|keep (?:me|him|her|them))\s+on the (?:line|phone)\b`,
     ),
   },
   {
@@ -106,8 +104,6 @@ export const impersonationSignals: Signal[] = [
     explanation: 'A number in the message goes to the sender, not to the real company.',
     weight: 0.3,
     patterns: g(
-      String.raw`\bcall\b${CL}{0,10}?${PHONE}\s+(?:now|immediately|within|right away|at once|today)\b`,
-      String.raw`\bcall\s+(?:us|me|this number|the number)?\s*(?:now|immediately)\b`,
     ),
   },
   {
@@ -118,11 +114,6 @@ export const impersonationSignals: Signal[] = [
     // Alone, a new number is ordinary. The score rises when money is asked for.
     weight: 0.3,
     patterns: g(
-      String.raw`\b(?:this is|it's|its|here is|texting from|writing from|using|got)\s+(?:my\s+)?new\s+(?:phone\s+)?number\b`,
-      String.raw`\bmy\s+(?:new|temporary|other)\s+(?:phone\s+)?number\b`,
-      String.raw`\b(?:lost|broke|broken|cracked|dropped|destroyed)\s+my\s+phone\b`,
-      String.raw`\bmy\s+phone\s+(?:broke|is broken|died|got (?:lost|broken|stolen|wet)|was (?:lost|stolen|broken))\b`,
-      String.raw`\bchanged\s+my\s+number\b|\bsave\s+this\s+number\b`,
     ),
   },
   {
@@ -142,8 +133,6 @@ export const impersonationSignals: Signal[] = [
     explanation: 'Bail, accidents and jail are the stories used in family emergency scams.',
     weight: 0.4,
     patterns: g(
-      String.raw`\bbail(?: money| bond)?\b`,
-      String.raw`\b(?:got )?(?:in|into) (?:a )?(?:car )?(?:accident|wreck|crash)\b|\bhad a (?:wreck|accident|crash)\b|\bin jail\b`,
     ),
   },
   {
@@ -152,7 +141,8 @@ export const impersonationSignals: Signal[] = [
     title: 'Explains why their voice sounds different',
     explanation: 'Scammers say they have a cold so that a different voice does not give them away.',
     weight: 0.4,
-    patterns: g(String.raw`\bvoice (?:is|sounds)\b${CL}{0,20}?\b(?:cold|different|rough|hoarse|funny|weird|sick)\b`),
+    patterns: g(
+    ),
   },
   {
     id: 'boss_favor',
@@ -172,7 +162,6 @@ export const impersonationSignals: Signal[] = [
     weight: 0.3,
     patterns: g(
       String.raw`\b(?:could\s*n[o']t|unable to|failed to|can't|cannot|not able to)\s+(?:be\s+)?deliver\w*\b|\bdelivery\s+(?:attempt\s+)?(?:failed|unsuccessful|problem|issue|exception)\b|\bundeliverable\b|\bincomplete address\b|\baddress is incomplete\b|\bredelivery\b`,
-      String.raw`\b(?:package|parcel|shipment)\b${CL}{0,20}?\b(?:on hold|held|returned|stuck|pending)\b|\bconfirm\s+(?:your\s+)?(?:delivery\s+)?address\b`,
     ),
   },
   {
@@ -192,7 +181,6 @@ export const impersonationSignals: Signal[] = [
     explanation: 'Repair offers out of the blue that ask for cash first are a common scam.',
     weight: 0.35,
     patterns: g(
-      String.raw`\b(?:noticed|saw|spotted)\b${CL}{0,20}?\byour\s+(?:roof|driveway|gutters?|chimney|siding|trees?)\b`,
     ),
   },
   {

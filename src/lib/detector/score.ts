@@ -45,10 +45,23 @@ const MITIGATORS: Array<{ re: RegExp; factor: number }> = [
     factor: 0.6,
   },
   {
+    // Ordinary service talk: you asked for it, it is paid or free, you pay at the desk, nothing is needed from you.
+    re: /\b(?:you (?:signed up|called|asked|requested|booked|ordered|applied)|(?:i|we) (?:called|rang)\b|already paid|at the desk|no (?:cost|charge)|free of charge|no money (?:is )?needed|(?:don't|do not) need (?:access|anything|money)|just wanted you to know|(?:your|the|next) (?:appointment|visit|fitting|check-?up|delivery)|(?:landlord|building|office|school|clinic|pharmacy|library|church) (?:arranged|booked|sent)|arranged it|show you my (?:id|badge)|should have received|has arrived in your mailbox|collect (?:it |them )?from|i signed|i paid|bring your)\b/,
+    factor: 0.7,
+  },
+  {
     re: /\b(?:no action (?:is )?(?:needed|required)|nothing to pay|no payment (?:is )?(?:due|needed|required)|reply stop|stop to opt out|opt out|no further action)\b/,
     factor: 0.75,
   },
 ];
+
+/**
+ * HIGH needs the OTHER party to ask. When the person called, bought or received the thing
+ * themselves, or a known helper (family, staff, a company they phoned) is doing it, the most
+ * this can be is "be careful". A threat of harm is never capped.
+ */
+const OWN_ACTION =
+  /\b(?:i|we)(?:'ve| have)?\s+(?:called|rang|phoned|contacted|requested|ordered|bought|purchased|received|signed up|asked for|got)\b|\bi(?:'m| am| will|'ll)\s+(?:help\w*|key|type|enter|set|send(?:ing)?)\b[^.!?\n]{0,40}\b(?:you|myself|it in)\b|\bhelping you\b|\bmyself\b|\b(?:my|our) (?:daughter|son|grandson|granddaughter|niece|nephew|wife|husband|sister|brother|cleaner|nurse|carer|caregiver|neighbou?r)\b[^.!?\n]{0,60}\b(?:called|is sending|sent|is helping|will help|arranged|already paid)\b|\bsent you (?:an?|the)\b/;
 
 export interface Scored {
   score: number;
@@ -91,9 +104,16 @@ export function scoreHits(hits: Hit[], normalizedText: string): Scored {
   if (hasId('family_new_number') && has('payment')) score = Math.max(score, 0.8);
 
   const hard = unique.some((h) => h.hard);
+  const before = score;
   if (!hard) {
     for (const m of MITIGATORS) if (m.re.test(normalizedText)) score *= m.factor;
   }
+  // Ordinary context can lower a score, but never a request for payment, codes or access
+  // below "be careful".
+  const asks = unique.some((h) => h.group === 'payment' || h.group === 'credentials' || h.group === 'remote_access');
+  if (asks && before >= CAREFUL_AT && score < CAREFUL_AT) score = CAREFUL_AT;
+
+  if (score >= HIGH_AT && !unique.some((h) => h.id.startsWith('harm_') || h.id.startsWith('happened')) && OWN_ACTION.test(normalizedText)) score = Math.min(score, HIGH_AT - 0.01);
 
   const level: RiskLevel = score >= HIGH_AT ? 'high' : score >= CAREFUL_AT ? 'careful' : 'none_found';
   return { score, level };

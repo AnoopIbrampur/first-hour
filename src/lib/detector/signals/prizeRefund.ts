@@ -34,7 +34,6 @@ export const prizeRefundSignals: Signal[] = [
     explanation: 'Medicare does not send texts or calls offering free braces, tests or new cards.',
     weight: 0.55,
     patterns: g(
-      String.raw`\b(?:new|free|202\d)\b${CL}{0,30}?\b(?:medicare|benefits)\s+card\b`,
       String.raw`\bfree\b${CL}{0,30}?\b(?:back brace|knee brace|knee supports?|genetic test|dna (?:test|kit)|cheek swab|medical alert|catheters?|diabetic (?:supplies|testing)|walker)\b`,
     ),
   },
@@ -45,10 +44,6 @@ export const prizeRefundSignals: Signal[] = [
     explanation: 'Having to pay first to receive money or a prize is a classic scam.',
     weight: 0.6,
     patterns: g(
-      String.raw`\b(?:processing|release|claim|customs|clearance|activation|port)\s+(?:fee|fees|tax|taxes|charge|charges)\b`,
-      String.raw`\bpay\w*\b${CL}{0,30}?\b(?:taxes|tax|fee)\b${CL}{0,25}?\b(?:to (?:claim|receive|release|unlock|collect|withdraw)|before you (?:can|receive))\b`,
-      String.raw`\b(?:send|pay)\b${CL}{0,20}?\$\s?\d[\d,]*\s+in\s+taxes\b`,
-      String.raw`\bunlock\s+(?:your\s+)?withdrawals?\b`,
     ),
   },
   {
@@ -86,7 +81,6 @@ export const prizeRefundSignals: Signal[] = [
     weight: 0.45,
     patterns: g(
       String.raw`\bwork from home\b|\bearn\s+\$?\s?\d[\d,]*\s*(?:a|per|/)\s*(?:week|day|hour)\b|\breviewing products\b|\b(?:mystery|secret) shopper\b`,
-      String.raw`\b(?:mail|send)\s+you\s+a\s+(?:cashier's\s+)?(?:check|cheque)\b${CL}{0,40}?\b(?:buy|purchase|equipment|supplies)\b`,
     ),
   },
 ];

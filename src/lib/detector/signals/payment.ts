@@ -18,8 +18,6 @@ export const paymentSignals: Signal[] = [
     exclude: /\b(?:birthday|holiday|christmas|thank you|as a gift|a present|surprise|raffle|prize basket)\b|\b(?:send|give|gave|got|bought|sent)\s+(?:you|him|her|them|us)\s+an?\s+(?:\w+\s+)?gift/,
     patterns: g(
       String.raw`\b(?:buy|buying|bought|purchase|purchasing|get|getting|pay|paying|paid|payment|send|sending|use|using|load|loaded|scratch|read|accept|accepts|accepted|need|needs|want|wants)\b${CL}{0,50}?\b${GIFT_CARD}`,
-      String.raw`\b(?:by|with|in|via|through|using)\s+(?:a\s+|an\s+|the\s+|some\s+)?(?:\w+\s+){0,2}?${GIFT_CARD}`,
-      String.raw`\b${GIFT_CARD}\s+(?:numbers?|codes?|pins?|serial)\b`,
     ),
   },
   {
@@ -98,7 +96,6 @@ export const paymentSignals: Signal[] = [
     weight: 0.5,
     patterns: g(
       String.raw`\b(?:pay\w*|paid|send\w*|sent|wir(?:e|ed|ing)|payment|transfer\w*|settl\w+|cover\w*|deposit\w*)\b${CL}{0,40}?\b(?:by|via|with|through|using|over|on)\s+(?:a\s+|an\s+|the\s+)?(?:\w+[- ]?\w*\s+)?(?:zelle|cash ?app|venmo|wire|money orders?|western union|moneygram|payment app|money[- ]sending service|money transfer|bank transfer|transfer|cashier's check|overnight courier)\b`,
-      String.raw`\bor wire\b`,
     ),
   },
   {
@@ -144,9 +141,7 @@ export const paymentSignals: Signal[] = [
     explanation: 'Being asked for cash, up front or in person, is a warning sign.',
     weight: 0.5,
     patterns: g(
-      String.raw`\b(?:need|needs|want|wants|require|requires)\b${CL}{0,15}?\bcash\b`,
       String.raw`\b(?:cash|payment|money|deposit)\s+up ?front\b|\bhalf (?:up ?front|now)\b`,
-      String.raw`\b(?:take|drive|walk)\s+you\s+to\s+(?:the\s+|your\s+)?bank\b`,
     ),
   },
   {
@@ -156,8 +151,6 @@ export const paymentSignals: Signal[] = [
     explanation: 'Pay-now demands for small fees are a way to collect card details.',
     weight: 0.3,
     patterns: g(
-      String.raw`\bpay\s+(?:it\s+)?(?:now|immediately|today|at once|right away)\b`,
-      String.raw`\bpay\b${CL}{0,10}?\$\s?\d[\d,.]*\s+(?:\w+\s+)?(?:fee|fine|toll|balance)\b`,
     ),
   },
   {

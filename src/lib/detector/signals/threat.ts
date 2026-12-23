@@ -21,6 +21,8 @@ export const threatSignals: Signal[] = [
     patterns: g(
       // "...or I will hurt your daughter", "said he would hurt me"
       String.raw`\b(?:i|we|he|she|they|someone|somebody)(?:'ll|'d)?\s+(?:(?:will|would|can|could|might|may|am going to|are going to|is going to|going to|gonna)\s+)?(?:\w+\s+){0,2}?${HARM}\w*\s+(?:\w+\s+){0,2}?${PERSON}\b`,
+      // "something might happen to your daughter"
+      String.raw`\bsomething\s+(?:bad\s+|terrible\s+|awful\s+|unfortunate\s+)?(?:might|could|may|will|would|can|should)\s+happen\s+to\s+${PERSON}\b|\bwould\s+be\s+a\s+shame\s+if\s+(?:something|anything)\b|\byou(?:'ll|\s+will)\s+regret\b|\b(?:accident|fire)\s+(?:could|might|may|can)\s+happen\b`,
       String.raw`\bthreaten\w*\s+(?:to\s+)?${HARM}\b`,
       // "I know where you live"
       String.raw`\bi\s+know\s+where\s+(?:you|your\s+\w+|she|he|they)\s+(?:live|work|go|lives|works)\b|\bknow\s+where\s+${PERSON}\s+(?:family|kids?|children|\w+)\s+(?:live|lives|go|goes|school)\b`,
@@ -37,9 +39,6 @@ export const threatSignals: Signal[] = [
     weight: 0.9,
     hard: true,
     patterns: g(
-      String.raw`\bstill\s+(?:outside|at\s+(?:the|my|her|his|our)\s+door)\b${CL}{0,80}?\b(?:demand\w*|cash|money|threat\w*|scared|afraid|terrified|won't\s+leave)\b`,
-      String.raw`\b(?:demand\w*|cash|money|threat\w*|scared|afraid|terrified)\b${CL}{0,80}?\bstill\s+(?:outside|at\s+(?:the|my|her|his|our)\s+door)\b`,
-      String.raw`\b(?:won't|will\s+not|refus\w+\s+to)\s+leave\b${CL}{0,60}?\b(?:door|house|home|porch)\b`,
     ),
   },
 ];

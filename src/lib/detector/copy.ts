@@ -39,6 +39,7 @@ export function nextStepFor(level: RiskLevel, strongest: Hit | undefined, hits: 
   const danger = isDanger(level, hits, text);
   const first = danger ? 'If you feel in danger, call 911. ' : '';
   if (level === 'none_found') return `${first}${NO_WARNING_STEP}`;
+  if (hits.some((h) => h.id.startsWith('happened'))) return `${first}Choose "I already clicked, replied or paid" below to see what to do first.`;
   const stop = kind === 'call' ? 'hang up' : 'stop replying';
   const door = AT_DOOR.test(text) ? ' Do not let them in.' : '';
   let body: string;
@@ -68,7 +69,7 @@ export function nextStepFor(level: RiskLevel, strongest: Hit | undefined, hits: 
       case 'prize_refund':
       case 'investment_romance':
       case 'move_app':
-        body = `Do not send money or details, and ${stop} until you have checked with someone you trust.`;
+        body = kind === 'call' ? 'Do not send money or details. Hang up, and talk to someone you trust.' : 'Do not send money or details. Stop replying, and talk to someone you trust.';
         break;
       default:
         body = `Do not reply, pay or click, and talk to someone you trust first.`;

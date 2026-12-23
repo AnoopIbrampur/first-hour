@@ -177,6 +177,11 @@
     white-space: nowrap;
   }
 
+  /* A web address may wrap, but only at its slashes. */
+  .print-phones span.print-url {
+    white-space: normal;
+  }
+
   .print-source {
     font-size: 10pt;
   }

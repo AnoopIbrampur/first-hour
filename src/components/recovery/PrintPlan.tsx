@@ -49,7 +49,9 @@ export function PrintPlan({ plan, doneIds }: { plan: RecoveryPlan; doneIds: Read
                   {phones.length > 0 ? (
                     <p className="print-phones">
                       {phones.map((c, i) => (
-                        <span key={`${c}${i}`}>{c}</span>
+                        <span key={`${c}${i}`} className={c.includes('/') ? 'print-url' : undefined}>
+                          {c.split(/(?<=\/)/).flatMap((part, k) => (k === 0 ? [part] : [<wbr key={k} />, part]))}
+                        </span>
                       ))}
                     </p>
                   ) : null}

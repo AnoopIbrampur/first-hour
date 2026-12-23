@@ -1,5 +1,5 @@
 import type { PlanStep, RecoveryPlan } from '@/lib/recovery/plan';
-import { hostOf, shortSources } from './format';
+import { addressOf, shortSources } from './format';
 
 /** Lines that fit on one Letter or A4 page at about 12 pt with half-inch margins. */
 const PAGE_LINES = 56;
@@ -12,7 +12,7 @@ export function printContacts(step: PlanStep): string[] {
   const out: string[] = [];
   for (const c of step.contacts) {
     if (c.phone) out.push(`${c.label}: ${c.phone}`);
-    if (c.url) out.push(`${c.label}: ${hostOf(c.url)}`);
+    if (c.url) out.push(`${c.label}: ${addressOf(c.url)}`);
   }
   return out;
 }
@@ -28,7 +28,9 @@ function contactRows(step: PlanStep): number {
       rows++;
       used = 0;
     }
-    used += width;
+    // An address longer than a row wraps at its slashes onto more rows.
+    if (width > PHONE_ROW_CHARS) rows += Math.ceil(width / PHONE_ROW_CHARS) - 1;
+    used += Math.min(width, PHONE_ROW_CHARS);
   }
   return rows;
 }

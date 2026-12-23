@@ -32,3 +32,14 @@ export function shortSources(sources: readonly Source[]): string[] {
   }
   return out;
 }
+
+/** Host and path without protocol, such as consumer.ftc.gov/articles/gift-cards. A bare site is the host alone. */
+export function addressOf(url: string): string {
+  try {
+    const u = new URL(url);
+    const path = u.pathname.replace(/\/+$/, '');
+    return u.host.replace(/^www\./, '') + path;
+  } catch {
+    return url;
+  }
+}

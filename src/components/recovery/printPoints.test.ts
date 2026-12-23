@@ -41,4 +41,14 @@ describe('printPoints', () => {
     expect(lines.some((l) => l.includes('annualcreditreport.com'))).toBe(true);
     expect(lines.every((l) => !l.includes('https://'))).toBe(true);
   });
+
+  it('prints the full address of the gift card list, and a bare site as its host', () => {
+    const plan = buildPlan({ ...base, events: ['sent_money'], payments: ['gift_card'] });
+    const lines = plan.steps.flatMap(printContacts);
+    expect(lines).toContain(
+      'Other gift card companies (FTC list): consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams',
+    );
+    const reports = buildPlan({ ...base, events: ['sent_money'] }).steps.flatMap(printContacts);
+    expect(reports).toContain('ReportFraud.ftc.gov: reportfraud.ftc.gov');
+  });
 });

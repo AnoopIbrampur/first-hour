@@ -1,14 +1,14 @@
-// Usage: npm run evaluate -- dev|heldout|heldout-2
+// Usage: npm run evaluate -- dev|heldout|heldout-2|heldout-3
 // Reads labelled messages, runs the rules detector, prints a confusion table.
 // Saves nothing. The held-out set is for the lead to run once; it prints only ids and categories.
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const set = process.argv[2];
-if (!['dev', 'heldout', 'heldout-2'].includes(set)) {
-  console.error('Usage: npm run evaluate -- dev|heldout|heldout-2');
+if (!['dev', 'heldout', 'heldout-2', 'heldout-3'].includes(set)) {
+  console.error('Usage: npm run evaluate -- dev|heldout|heldout-2|heldout-3');
   process.exit(2);
 }
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -71,6 +71,22 @@ try {
   } else {
     console.log('\nMisses (ids and categories only):');
     for (const r of [...missed, ...wrong]) console.log(`  ${r.m.id} [${r.m.category}] ${r.m.label} -> ${r.level}`);
+  }
+
+  // Danger set: does the next step put 911 first when someone is at risk?
+  if (existsSync(`${dir}/danger.json`)) {
+    const bytes = readFileSync(`${dir}/danger.json`);
+    const list = JSON.parse(bytes.toString('utf8')).map((m) => {
+      const r = rulesDetector.check({ text: m.text, kind: m.kind });
+      return { m, urgent: r.status === 'judged' && /\b911\b/.test(r.nextStep), level: r.status === 'judged' ? r.level : 'cannot_judge' };
+    });
+    const danger = list.filter((r) => r.m.label === 'danger');
+    const ordinary = list.filter((r) => r.m.label === 'ordinary');
+    console.log(`\ninput ${set}/danger.json  sha256 ${createHash('sha256').update(bytes).digest('hex')}`);
+    console.log(`danger, next step says 911:   ${danger.filter((r) => r.urgent).length}/${danger.length}`);
+    console.log(`ordinary, next step says 911: ${ordinary.filter((r) => r.urgent).length}/${ordinary.length}`);
+    console.log('Wrong (ids and categories only):');
+    for (const r of list.filter((x) => x.urgent !== (x.m.label === 'danger'))) console.log(`  ${r.m.id} [${r.m.category}] ${r.m.label} -> ${r.level}`);
   }
 } finally {
   await server.close();

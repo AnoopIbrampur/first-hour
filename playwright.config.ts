@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const port = Number(process.env.E2E_PORT ?? 4317);
+// Optional: serve a build made somewhere else (used to test a different BASE_PATH).
+const outDir = process.env.E2E_OUTDIR ? ` --outDir ${process.env.E2E_OUTDIR}` : '';
 
 export default defineConfig({
   testDir: './e2e',
@@ -9,8 +11,8 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://localhost:${port}` },
   webServer: {
-    command: `npx vite preview --port ${port} --strictPort`,
-    url: `http://localhost:${port}`,
+    command: `npx vite preview --port ${port} --strictPort${outDir}`,
+    url: `http://localhost:${port}${process.env.BASE_PATH ?? '/'}`,
     reuseExistingServer: false,
   },
   projects: [

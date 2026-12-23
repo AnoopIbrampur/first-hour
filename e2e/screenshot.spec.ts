@@ -106,3 +106,104 @@ test('pasting ordinary text still works', async ({ page }) => {
   await expect(page.getByRole('textbox')).toHaveValue('pasted words');
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
+
+test('a language file that fails to load gives the load message within 10 seconds, with no stray errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.route('**/ocr/eng.traineddata.gz', (route) => route.abort());
+  await openCheck(page);
+  const png = await messagePng(page, LINES);
+  await page.getByLabel('Add a screenshot').setInputFiles({ name: 'message.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByRole('alert')).toContainText('The picture reader did not start', { timeout: 10_000 });
+  await expect(page.getByRole('img', { name: 'The screenshot you added' })).toHaveCount(0);
+  await expect(page.getByLabel('Add a screenshot')).toBeFocused();
+  await expect(page.getByRole('textbox')).toHaveValue('');
+  await page.waitForTimeout(500);
+  expect(errors).toEqual([]);
+});
+
+test('nothing is sent with a read, and no browser database is made', async ({ page }) => {
+  await openCheck(page);
+  const png = await messagePng(page, LINES);
+  const seen: { search: string; body: string | null; method: string }[] = [];
+  page.on('request', (r) => {
+    if (r.url().startsWith('blob:')) return;
+    seen.push({ search: new URL(r.url()).search, body: r.postData(), method: r.method() });
+  });
+  await page.getByLabel('Add a screenshot').setInputFiles({ name: 'message.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByText('Please read this over.')).toBeVisible({ timeout: 60_000 });
+  expect(seen.length).toBeGreaterThan(0);
+  for (const r of seen) {
+    expect(r.search).toBe('');
+    expect(r.body).toBeNull();
+    expect(r.method).toBe('GET');
+  }
+  expect(await page.evaluate(async () => (await indexedDB.databases()).length)).toBe(0);
+  const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));
+  expect(stored.toLowerCase()).not.toContain('gift cards');
+});
+
+test('a long scrolling screenshot is still read, and the preview scrolls inside a labelled region', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openCheck(page);
+  const lines = ['Your bank account is locked.', ...Array.from({ length: 60 }, (_, i) => `Line ${i + 1} of the notice.`), 'Buy gift cards today and read me the numbers.'];
+  const shot = await page.context().newPage();
+  await shot.setViewportSize({ width: 1170, height: 8000 });
+  await shot.setContent(
+    `<body style="margin:0;background:#fff"><div style="padding:24px;font:34px/1.4 Arial,sans-serif;color:#111;height:7900px">${lines
+      .map((l) => `<p style="margin:0 0 40px">${l}</p>`)
+      .join('')}</div></body>`,
+  );
+  const png = await shot.screenshot();
+  await shot.close();
+  const started = Date.now();
+  await page.getByLabel('Add a screenshot').setInputFiles({ name: 'long.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByText('Please read this over.')).toBeVisible({ timeout: 100_000 });
+  console.log(`long screenshot read in ${Math.round((Date.now() - started) / 1000)} s`);
+  const text = (await page.getByRole('textbox').inputValue()).toLowerCase();
+  expect(text).toContain('bank account is locked');
+  expect(text).toContain('gift cards');
+  const region = page.getByRole('region', { name: /scrolls/ });
+  await expect(region).toBeVisible();
+  await expect(region).toHaveAttribute('tabindex', '0');
+});
+
+test('words pasted from the clipboard are pasted as words', async ({ page, context }, info) => {
+  test.skip(info.project.name !== 'desktop', 'Clipboard access is only granted in desktop Chromium.');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openCheck(page);
+  await page.evaluate(() => navigator.clipboard.writeText('Pasted from the clipboard'));
+  await page.getByRole('textbox').focus();
+  await page.keyboard.press('ControlOrMeta+V');
+  await expect(page.getByRole('textbox')).toHaveValue('Pasted from the clipboard');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: 'The screenshot you added' })).toHaveCount(0);
+});
+
+test('cancel puts focus on the picture button, and typing during a read is kept', async ({ page }) => {
+  await openCheck(page);
+  const png = await messagePng(page, LINES);
+  await page.getByLabel('Add a screenshot').setInputFiles({ name: 'message.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
+  await page.getByRole('textbox').fill('typed while reading');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByLabel('Add a screenshot')).toBeFocused();
+  await expect(page.getByRole('textbox')).toHaveValue('typed while reading');
+  await expect(page.getByRole('img', { name: 'The screenshot you added' })).toHaveCount(0);
+});
+
+test('the words are added below what was typed, with a notice, and the picture shows full width', async ({ page }) => {
+  await openCheck(page);
+  await page.getByRole('textbox').fill('typed first');
+  const png = await messagePng(page, LINES);
+  await page.getByLabel('Add a screenshot').setInputFiles({ name: 'message.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByText('The words from the picture were added below what you had.')).toBeVisible({ timeout: 60_000 });
+  const box = page.getByRole('textbox');
+  await expect(box).toBeFocused();
+  await expect(box).toHaveAccessibleDescription(/The words from the picture were added below/);
+  expect(await box.inputValue()).toMatch(/^typed first\n\n/);
+  const img = page.getByRole('img', { name: 'The screenshot you added' });
+  const [i, b] = await Promise.all([img.boundingBox(), box.boundingBox()]);
+  expect(Math.abs(i!.width - b!.width)).toBeLessThan(4);
+  await expectNoSeriousA11yIssues(page);
+});

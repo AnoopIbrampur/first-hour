@@ -36,7 +36,9 @@ test('the link in a message is shown but cannot be clicked, and phone numbers ar
   await resultHeading(page, 'High risk').waitFor();
   await expect(page.getByText('http://amaz0n-help.example.com/verify', { exact: true })).toBeVisible();
   await expect(page.locator('main a[href*="amaz0n"]')).toHaveCount(0);
-  await expect(page.locator('main a[href^="tel:"]')).toHaveCount(0);
+  // The only phone link is the one for 911. Numbers in the message are never links.
+  const tels = await page.locator('main a[href^="tel:"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+  expect(tels.every((h) => h === 'tel:911')).toBe(true);
   await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
   await expect(page.locator('meta[name="format-detection"]')).toHaveAttribute('content', 'telephone=no');
 });
@@ -118,9 +120,46 @@ test('checking makes no network request and nothing is stored or put in the URL'
   // Only the site's own static files may load after the page is open (such as a lazy chunk).
   for (const r of seen) {
     expect(r.body).toBeNull();
+    expect(new URL(r.url).search).toBe('');
     expect(new URL(r.url).pathname).toMatch(/^\/(assets\/.*|[^/]*\.(js|css|woff2?|svg|ico|png))$/);
   }
   expect(page.url()).not.toContain(marker);
   const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));
   expect(stored).not.toContain(marker);
+});
+
+test('every result shows the 911 line under the heading, before the next step, as a 48px link', async ({ page }) => {
+  for (const text of [SCAM, GENUINE, 'Hola, necesito que me envíes dinero por favor hoy mismo gracias amigo']) {
+    await gotoRoute(page, '/check');
+    await page.reload();
+    await submit(page, text);
+    const heading = page.getByRole('heading', { level: 2 });
+    await expect(heading).toBeVisible();
+    const line = page.getByText('If someone is threatening you or you are in danger,');
+    await expect(line).toBeVisible();
+    const link = line.getByRole('link', { name: 'call 911' });
+    await expect(link).toHaveAttribute('href', 'tel:911');
+    expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(47.5);
+    const [h, l, next] = await Promise.all([
+      heading.boundingBox(),
+      line.boundingBox(),
+      page.locator('section p.text-2xl').boundingBox(),
+    ]);
+    expect(l!.y).toBeGreaterThan(h!.y);
+    expect(next!.y).toBeGreaterThan(l!.y);
+    await expectNoSeriousA11yIssues(page);
+  }
+});
+
+test('a threat message is not left without the 911 line, and 911 is not repeated', async ({ page }) => {
+  await gotoRoute(page, '/check');
+  await submit(page, 'Someone is coming to my door today to take my gold and said he will hurt me if I tell anyone.');
+  await expect(page.getByRole('heading', { level: 2 })).toBeVisible();
+  await expect(page.getByRole('link', { name: /911/ })).toHaveCount(1);
+});
+
+test('a very long message says so', async ({ page }) => {
+  await gotoRoute(page, '/check');
+  await submit(page, `${GENUINE} `.repeat(400));
+  await expect(page.getByText('This is very long, so we may have missed something in it.')).toBeVisible();
 });

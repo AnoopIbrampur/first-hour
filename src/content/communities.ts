@@ -6,7 +6,7 @@ export const COMMUNITIES = {
   problem: {
     heading: 'The problem',
     paragraphs: [
-      'The first hour matters, and most staff have never been trained for it. The right steps depend on what was shared and how the money was sent. The official advice is good, but it is spread over many pages.',
+      'When a resident has just been scammed, it is hard to know what to do first. The right steps depend on what was shared and how the money was sent. The official advice is good, but it is spread over many pages.',
     ],
     stat: {
       text: 'People 60 and older reported losing about $3 billion to fraud in 2025, up from about $600 million in 2020.',
@@ -20,7 +20,7 @@ export const COMMUNITIES = {
     heading: 'How it works',
     items: [
       'If something already happened, staff answer up to five short questions. They get steps in order, from right now to this week.',
-      'Each step names its official source, such as the FTC or the FBI. Staff can print the plan on one page.',
+      'Each step names its official source, such as the FTC or the FBI. The printed plan usually fits on one page.',
       'Call scripts give staff and residents the words to say to a bank, a payment app, or a gift card company.',
       'If a message looks odd, staff can paste it in and see known warning signs, with the exact words that raised them.',
       'A simple list helps a community notice when several residents get the same kind of call.',

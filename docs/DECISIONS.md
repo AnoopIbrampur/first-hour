@@ -21,3 +21,14 @@ demo wording. The HTML title is filled from it at build time.
 
 **D6. The deployed base path comes from the repository name** through the Pages workflow
 (`BASE_PATH`). Local builds use `/`.
+
+**D7. One bank call, not five.** Several events lead to the same call, so `call-bank` is
+one step whose points grow with what happened. Duplicates cannot appear by design.
+
+**D8. Scan before new passwords when someone had remote access.** That is the FTC's order.
+Without remote access, changing the password comes straight away.
+
+**D9. Only a few gift card phone numbers are listed,** copied from the FTC page, with a
+link to the full FTC list. The number on the card itself always comes first.
+
+**D10. ESLint 9, not 10.** The accessibility lint plugin supports ESLint up to 9.

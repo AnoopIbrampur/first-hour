@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildPlan } from '@/lib/recovery/plan';
-import type { Answers } from '@/content/recovery';
+import { RECOVERY_STEPS, type Answers } from '@/content/recovery';
 import { printContacts, printPoints } from './printPoints';
 
 const base: Answers = { safety: 'neither', events: [], payments: [], when: 'today', helper: 'staff' };
@@ -17,6 +17,16 @@ describe('printPoints', () => {
       const plan = buildPlan(answers);
       const { points } = printPoints(plan);
       for (const s of plan.steps) for (const p of s.answerPoints) expect(points.get(s.id)).toContain(p);
+    }
+  });
+
+  it('never drops a warning against calling the scammer or handing over more money', () => {
+    const warnings = RECOVERY_STEPS.flatMap((s) => (s.points ?? []).filter((p) => p.alwaysPrint).map((p) => ({ id: s.id, text: p.text })));
+    expect(warnings.map((w) => w.id).sort()).toEqual(['call-bank', 'call-gift-card-company', 'report-payment-app', 'send-nothing-more']);
+    for (const payment of everything.payments) {
+      const plan = buildPlan({ ...everything, payments: [payment] });
+      const { points } = printPoints(plan);
+      for (const w of warnings) if (plan.steps.some((s) => s.id === w.id)) expect(points.get(w.id)).toContain(w.text);
     }
   });
 

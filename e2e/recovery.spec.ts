@@ -245,6 +245,33 @@ test('print: the typical case fits on one page, with the sheet showing', async (
   expect(a4.toString('latin1').match(/\/Type\s*\/Page(?![s\w])/g)?.length ?? 0).toBe(1);
 });
 
+test('print: plans with three things to fix leave room to spare on Letter', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'paper does not depend on the screen size');
+  await page.goto('/#/');
+  await page.setViewportSize({ width: Math.floor(7.7 * 96), height: 979 });
+  const cases = [
+    { events: ['clicked_link', 'shared_password', 'sent_money'], payments: ['crypto'] },
+    { events: ['shared_password', 'shared_card_bank', 'sent_money'], payments: ['crypto'] },
+    { events: ['shared_password', 'shared_code', 'shared_ssn_medicare'], payments: [] },
+    { events: ['shared_password', 'remote_access', 'sent_money'], payments: ['gift_card'] },
+  ];
+  for (const c of cases) {
+    const answers = { safety: 'neither', when: 'within_hour', helper: 'staff', ...c };
+    await page.emulateMedia({ media: 'screen' });
+    await page.evaluate((a) => {
+      window.location.hash = '#/';
+      sessionStorage.setItem('first-hour:recovery', JSON.stringify({ answers: a, done: [], sigs: {}, facts: {} }));
+    }, answers);
+    await expect(page.getByTestId('print-plan')).toHaveCount(0);
+    await page.evaluate(() => void (window.location.hash = '#/recover?step=plan'));
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.getByTestId('print-plan')).toBeVisible();
+    // Text wraps a little differently on each system, so one page is not enough: ask for two spare lines.
+    const height = await page.getByTestId('print-plan').evaluate((e) => e.getBoundingClientRect().height);
+    expect(10.2 * 96 - height, JSON.stringify(c)).toBeGreaterThan(36);
+  }
+});
+
 test('print: a big case flows to more pages without clipping a step', async ({ page }) => {
   await answerAll(page, {
     safety: 'Someone is in danger or being threatened',

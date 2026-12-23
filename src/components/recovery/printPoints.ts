@@ -1,8 +1,8 @@
 import type { PlanStep, RecoveryPlan } from '@/lib/recovery/plan';
 import { addressOf, shortSources } from './format';
 
-/** Lines that fit on one Letter or A4 page at about 12 pt with half-inch margins. */
-const PAGE_LINES = 56;
+/** Lines that fit on one Letter page at about 12 pt, less two spare: text wraps differently on each system. */
+const PAGE_LINES = 55;
 const CHARS_PER_LINE = 90;
 /** Bold 12 pt text on the content width of Letter or A4, with margin to spare. */
 const PHONE_ROW_CHARS = 70;
@@ -44,8 +44,8 @@ export interface PrintChoice {
 }
 
 /**
- * Chooses which points go on paper. Every point that depends on the person's answers always
- * prints. Generic points are added one round at a time (first of each step first) while the
+ * Chooses which points go on paper. Every point that depends on the person's answers, or is marked
+ * `alwaysPrint`, always prints. Generic points are added one round at a time (first of each step first) while the
  * sheet still fits on one page, so they are the first to go. Nothing that depends on an answer is ever dropped.
  * `reservedLines` keeps room for anything else the sheet prints, such as the mark on the tour's example.
  */

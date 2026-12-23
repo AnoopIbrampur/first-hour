@@ -42,6 +42,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     points: [
       {
         text: 'Do not hand cash, gold, or a card to anyone who comes to collect it.',
+        alwaysPrint: true,
         source: SOURCES.ic3Couriers,
       },
     ],
@@ -71,7 +72,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     action: 'Call your bank or card company.',
     reason: 'Tell them what happened as soon as you can. They can protect the account and look into payments.',
     points: [
-      { text: 'Use the number on the back of the card or on a statement. Do not use a number from the message or caller.' },
+      { text: 'Use the number on the back of the card or on a statement. Do not use a number from the message or caller.', alwaysPrint: true },
       {
         text: 'Say a scammer tricked you into paying. Ask them to reverse the payment and refund the money.',
         condition: { anyOf: { payments: ['card', 'bank_transfer'], unknownPayment: true } },
@@ -164,7 +165,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     action: 'Report the payment to the payment app.',
     reason: 'Ask them to reverse the payment and refund the money. It is always worth asking.',
     points: [
-      { text: 'Open the app yourself and look for its help section. Do not search for a phone number in an ad.', source: SOURCES.ic3TechSupport },
+      { text: 'Open the app yourself and look for its help section. Do not search for a phone number in an ad.', alwaysPrint: true, source: SOURCES.ic3TechSupport },
       { text: 'If you used Zelle, report it to your bank or credit union instead.' },
     ],
     condition: { anyOf: { payments: ['payment_app'] } },
@@ -179,7 +180,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     action: 'Call the gift card company.',
     reason: 'Report it no matter how long ago it happened. Some companies may give the money back.',
     points: [
-      { text: 'Use the number on the back of the card.' },
+      { text: 'Use the number on the back of the card.', alwaysPrint: true },
       { text: 'Keep the card and the store receipt. They may ask for them.' },
       { text: 'Ask if there is still money on the card, and if they can freeze it.' },
     ],

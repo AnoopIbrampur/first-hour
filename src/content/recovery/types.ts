@@ -79,6 +79,8 @@ export interface StepCondition {
 export interface StepPoint {
   text: string;
   condition?: StepCondition;
+  /** Never left off the paper plan. For warnings that stop a call to the scammer or another payment. */
+  alwaysPrint?: true;
   /** Needed when the point relies on a page the step does not already cite. */
   source?: Source;
 }

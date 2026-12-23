@@ -22,8 +22,7 @@ function sourceList(plan: RecoveryPlan): string {
  * Short on purpose: action, key points, phone numbers and short sources. No reasons or scripts.
  */
 export function PrintPlan({ plan, doneIds, mark }: { plan: RecoveryPlan; doneIds: ReadonlySet<string>; mark?: string }) {
-  // Room for the mark, and to spare: text can wrap a little differently on another computer.
-  const { points, omitted } = printPoints(plan, mark ? 3 : 0);
+  const { points, omitted } = printPoints(plan, mark ? 2 : 0);
   const sources = sourceList(plan);
   return (
     <div className="print-sheet hidden print:block" aria-hidden="true" data-testid="print-plan">
@@ -68,8 +67,10 @@ export function PrintPlan({ plan, doneIds, mark }: { plan: RecoveryPlan; doneIds
         </div>
       ))}
       <p className="print-source">Sources: {sources}.</p>
-      {omitted ? <p className="print-foot">Some tips are left out here. See the full plan on screen.</p> : null}
-      <p className="print-foot">Acting quickly can help. No one can promise money will come back.</p>
+      <p className="print-foot">
+        Acting quickly can help. No one can promise money will come back.
+        {omitted ? ' More tips are in the plan on screen.' : ''}
+      </p>
       <p className="print-foot">{config.demoNotice}</p>
     </div>
   );

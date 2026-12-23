@@ -18,7 +18,7 @@ export interface PlanStep {
   action: string;
   reason: string;
   points: string[];
-  /** Points that only appear for some answers. Paper keeps these; generic points may be dropped. */
+  /** Points that only appear for some answers, and `alwaysPrint` ones. Paper keeps these; generic points may be dropped. */
   answerPoints: string[];
   contacts: OfficialContact[];
   scriptId?: ScriptId;
@@ -86,7 +86,7 @@ function toPlanStep(step: RecoveryStep, answers: Answers): PlanStep {
   for (const point of step.points ?? []) {
     if (!matches(point.condition, answers)) continue;
     if (!points.includes(point.text)) points.push(point.text);
-    if (point.condition && !answerPoints.includes(point.text)) answerPoints.push(point.text);
+    if ((point.condition || point.alwaysPrint) && !answerPoints.includes(point.text)) answerPoints.push(point.text);
     if (point.source) addSources(sources, [point.source]);
   }
   const planStep: PlanStep = {

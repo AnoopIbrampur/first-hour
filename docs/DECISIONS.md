@@ -89,3 +89,11 @@ working page with a made-up example, so the demo cannot drift from the product. 
 never reads or writes the saved plan or the staff records, and a browser test compares both before and
 after the whole tour. Every stop, printout and copied plan says it is an example. The front-desk sheet
 is the exception: it holds no story, so a copy printed from the tour is a real one.
+
+**D25. The printed plan keeps two spare lines, and four warnings always print.** GitHub's Linux
+machines wrapped one line differently and pushed the tour's example onto a second page. Real plans had
+the same thin margin. The paper plan now aims for 55 lines, so most lose one general tip, which stays on
+screen. Tips marked `alwaysPrint` in `src/content/recovery/steps.ts` are never left off: use the number
+on the card, not one from the message or an ad, and do not hand anything to a person who comes to
+collect it. Of 173 plans with one to three problems, 165 now leave two lines or more on Letter (28
+before). Two still need a second page, because the steps that must print do not fit on one.

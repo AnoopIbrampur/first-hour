@@ -35,10 +35,10 @@ hold real resident records.
 
 ## Limits
 
-- The checker uses written rules and **misses some scams**. In a one-time test on 76 invented
-  messages it flagged 34 of 39 scams, short of the 90% goal, and wrongly rated 2 of 37 genuine
-  messages High risk. This says little about real messages. See
-  [the evaluation](docs/EVALUATION.md).
+- The checker uses written rules and **misses some scams**. In a one-time test on 120 invented
+  messages it flagged 51 of 60 scams (85%), short of the 90% goal, and wrongly rated 2 of 60
+  genuine messages High risk. An earlier test gave similar numbers. This says little about real
+  messages. See [the evaluation](docs/EVALUATION.md).
 - English only, and written for the United States.
 - It has not been tested with older adults, or with a screen reader by a person who uses one.
 - State rules on reporting financial abuse are not covered.

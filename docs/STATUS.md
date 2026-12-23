@@ -1,12 +1,11 @@
 # Status
 
-- **Done:** M0, M1, M2 (recovery flow, reviewed, fixes in). M4 reader library.
-- **In progress:** M3 (rules engine in; being made more general; check page being built),
-  M5 staff view, communities page and evaluation script
-- **Next:** join the screenshot reader to the check page, then M6 hardening and the single
-  held-out run, then M7
-- **Known problems:** the first rules fit the development wording too closely. Fourteen new
-  scam messages were tried and five were missed. A second development set is being used to
-  fix that.
-- **Test data:** the held-out set was committed before any detection rule existed. Do not
-  open it or tune on it. It is run once, at M6.
+**V1 is complete.** All milestones, M0 to M7, are built, reviewed and live at
+https://anoopibrampur.github.io/first-hour/
+
+- **Rules are frozen** at `d424710`. The second held-out set has been run. Any change to
+  `src/lib/detector` that alters results needs a new held-out set. See `EVALUATION.md`.
+- **Missed target:** the checker flagged 85% of held-out scams. The goal was 90%.
+- **Work for people:** see `NEEDS_HUMAN.md`.
+- **To resume:** read `CLAUDE.md`, `SAFETY.md` and this file, then run `npm install` and
+  `npm run check`.

@@ -3,32 +3,57 @@
 **Every message used here is invented. These numbers do not measure accuracy on real
 messages.** No accuracy figure appears on the website.
 
-## Held-out result
+## Results on held-out messages
 
-Run once, on December 22, 2026, against commit `8e8f8e7`. The set was written and committed
-(`4ec0d50`) before any rule existed, and neither the lead nor the rule builder opened it.
-Its SHA-256 is `e3498c2230f662318b7563c2b6920c1086b20da9c80432f49fed145d32aed37e`.
+There are two results because the rules changed after the first. The final review found safety
+problems, such as "If you do not pay, I will hurt your daughter" getting no warning. Fixing them
+used up the first set, so a new one was written. **The second result describes the current
+rules.**
+
+| | First run | Second run (current rules) | Target |
+| --- | --- | --- | --- |
+| Messages | 76 | 120 | at least 60 |
+| Scams rated Be careful or High risk | 34 of 39 (87%) | **51 of 60 (85%)** | 90%: **missed both times** |
+| Genuine messages rated High risk | 2 of 37 (5%) | **2 of 60 (3%)** | at most 10%: met both times |
+| Genuine messages rated Be careful | 3 of 37 (8%) | 11 of 60 (18%) | none set |
+
+The safety fixes did not raise the overall score. The two sets are different and small, so the gap
+between 87% and 85% means nothing. By chance alone, the current rate for messages like these could be
+anywhere from about 74% to 92% for scams, and 1% to 11% for genuine messages rated High risk (95%
+intervals).
+
+### Second run in detail
+
+| 120 messages | High risk | Be careful | No warning signs found |
+| --- | --- | --- | --- |
+| 60 scams | 31 | 20 | 9 |
+| 60 genuine | 2 | 11 | 47 |
+
+- **Missed scams:** two charity, and one each of tech support, romance, PayPal, social media,
+  Medicare card, inheritance and neighbor.
+- **Genuine messages rated High risk:** one pharmacy and one church.
+
+### First run in detail
 
 | 76 messages | High risk | Be careful | No warning signs found |
 | --- | --- | --- | --- |
 | 39 scams | 17 | 17 | 5 |
 | 37 genuine | 2 | 3 | 32 |
 
-| Target | Result | Met? |
+- **Missed scams:** one each of romance, subscription, wrong number, utility and sweepstakes.
+- **Genuine messages rated High risk:** one utility bill and one one-time code.
+
+### How it was kept fair
+
+| | First run | Second run |
 | --- | --- | --- |
-| At least 90% of scams rated Be careful or High risk | 34 of 39 (87%) | **No** |
-| At most 10% of genuine messages rated High risk | 2 of 37 (5%) | Yes |
+| Set committed | `4ec0d50`, before any rule existed | `595bbfd`, before the rule fixes were merged |
+| Rules tested | `8e8f8e7` | `d424710` |
+| SHA-256 of the set | `e3498c22…2aed37e` | `2c8a3184…9e56c9` |
 
-The set is small. By chance alone, the true rates for messages like these could be anywhere
-from about 73% to 94% for scams, and 2% to 18% for genuine messages (95% intervals).
-
-**Missed scams:** one each of romance, subscription, wrong number, utility and sweepstakes.
-
-**Genuine messages rated High risk:** a utility bill and a one-time code. Both are common in
-real life, so these matter more than two misses out of 37 suggests.
-
-The rules were not changed after this run. If they are, this set can no longer be used, and a
-new one must be written and both results reported.
+Each set was written by someone who had not seen the rules, and was run once. Neither the lead nor
+the rule builder read the messages. The rules have not changed since the second run. If they do,
+another new set is needed.
 
 ## How the rules got here
 
@@ -40,17 +65,20 @@ Each blind set was scored before the rules were adjusted to it.
 | Who asks for what | 40 messages by the lead | 10 of 20 (50%) | 1 of 20 |
 | Wide "Be careful" net | Set 3, 140 messages | 63 of 75 (84%) | 1 of 65 |
 | Net, adjusted to set 3 | Set 4, 140 messages | 59 of 75 (79%) | 3 of 65 |
-| Final rules | Held-out, 76 messages | 34 of 39 (87%) | 2 of 37 |
+| After four development sets | First held-out set, 76 messages | 34 of 39 (87%) | 2 of 37 |
+| After the safety fixes | Second held-out set, 120 messages | 51 of 60 (85%) | 2 of 60 |
 
 The first version scored 100% on the messages it was written against and 34% on new ones. The
 development sets now score 98% to 100%, and that says nothing about new messages.
 
 ## Known limits
 
-- **It misses scams**, about one in eight here. That is why the lowest result is "No warning
+- **It misses scams**, about one in seven here. That is why the lowest result is "No warning
   signs found", with steps to check independently, and why every result shows the 911 line.
-- **Half of the flagged scams are only "Be careful".** That level casts a wide net, so it will
-  also appear on some honest messages.
+- **Four in ten flagged scams are only "Be careful".** That level casts a wide net, so it also
+  appeared on about one in five genuine messages.
+- **It misses some threats.** Threats can be worded in endless ways. The 911 line does not depend on
+  the rules.
 - **English only.** Other languages get "We could not judge this" when they are recognized.
   Short text in another language may slip through.
 - **Word lists age.** New scams with new vocabulary will be missed until the lists are updated.
@@ -65,5 +93,5 @@ then, treat the checker as a prompt to slow down, not as a judge.
 
 ## Run it
 
-`npm run evaluate -- dev` scores the development sets. Do not run `heldout` again to guide
-changes.
+`npm run evaluate -- dev` scores the development sets. Do not run `heldout` or
+`heldout-2` again to guide changes.

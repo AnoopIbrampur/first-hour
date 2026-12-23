@@ -41,3 +41,17 @@ shared password and for payment apps, because either can reach a bank account.
 
 **D12. Masking hides receiving account numbers too.** IC3 asks for them, but the tool cannot
 tell a scammer's account from the resident's. The page says to type it into the official form.
+
+**D13. The site publishes only after CI passes.** Before this, a push that broke a safety
+test would still have gone live. Publishing takes a few minutes longer as a result.
+
+**D14. The check page does not mask text before checking it.** It neither saves nor exports
+the text, and masking would change the exact words it quotes. Masking applies to saved
+incidents, reports, print and CSV.
+
+**D15. Every check result shows the 911 line.** Rules will always miss some threats, so the
+line cannot depend on the rules finding one.
+
+**D16. "Be careful" is a wide net.** Rules that matched exact phrases caught every scam they
+were written against and about half of new ones. "Be careful" now needs only an outsider
+asking for something of value. "High risk" still needs a clear combination.

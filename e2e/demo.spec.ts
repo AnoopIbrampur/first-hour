@@ -140,7 +140,13 @@ test('print: the example plan starts with the mark and fits one page; the real p
   expect(Number(bold)).toBeGreaterThanOrEqual(700);
   expect(pagesOf(await page.pdf({ format: 'Letter', printBackground: true }))).toBe(1);
   expect(pagesOf(await page.pdf({ format: 'A4', printBackground: true }))).toBe(1);
+  // Text wraps a little differently on each system, so ask for two spare lines and not just one page.
+  // Letter is the shorter paper: 11 in high and 8.5 in wide, less 0.4 in margins, at 96 px an inch.
+  await page.setViewportSize({ width: Math.floor(7.7 * 96), height: 979 });
+  const height = await page.getByTestId('print-plan').evaluate((e) => e.getBoundingClientRect().height);
+  expect(10.2 * 96 - height).toBeGreaterThan(36);
 
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ media: 'screen' });
   await reachPlan(page);
   await page.emulateMedia({ media: 'print' });

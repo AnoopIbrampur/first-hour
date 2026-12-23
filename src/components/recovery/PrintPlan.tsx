@@ -22,7 +22,8 @@ function sourceList(plan: RecoveryPlan): string {
  * Short on purpose: action, key points, phone numbers and short sources. No reasons or scripts.
  */
 export function PrintPlan({ plan, doneIds, mark }: { plan: RecoveryPlan; doneIds: ReadonlySet<string>; mark?: string }) {
-  const { points, omitted } = printPoints(plan);
+  // Room for the mark, and to spare: text can wrap a little differently on another computer.
+  const { points, omitted } = printPoints(plan, mark ? 3 : 0);
   const sources = sourceList(plan);
   return (
     <div className="print-sheet hidden print:block" aria-hidden="true" data-testid="print-plan">

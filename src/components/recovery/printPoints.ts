@@ -47,14 +47,15 @@ export interface PrintChoice {
  * Chooses which points go on paper. Every point that depends on the person's answers always
  * prints. Generic points are added one round at a time (first of each step first) while the
  * sheet still fits on one page, so they are the first to go. Nothing that depends on an answer is ever dropped.
+ * `reservedLines` keeps room for anything else the sheet prints, such as the mark on the tour's example.
  */
-export function printPoints(plan: RecoveryPlan): PrintChoice {
+export function printPoints(plan: RecoveryPlan, reservedLines = 0): PrintChoice {
   const contactLines = plan.steps.reduce((n, s) => n + contactRows(s), 0);
   const sourceLines = Math.ceil(shortSources(plan.steps.flatMap((s) => s.sources)).join('; ').length / CHARS_PER_LINE) + 1;
   const fixed = 3 + plan.groups.length * 1.6 + plan.steps.length + contactLines + sourceLines + 3;
 
   const keep = new Map<string, Set<string>>(plan.steps.map((s) => [s.id, new Set(s.answerPoints)]));
-  let budget = PAGE_LINES - fixed;
+  let budget = PAGE_LINES - fixed - reservedLines;
   for (const s of plan.steps) for (const p of keep.get(s.id) ?? []) budget -= pointLines(p);
 
   const generic = (s: PlanStep) => s.points.filter((p) => !s.answerPoints.includes(p));

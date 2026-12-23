@@ -8,12 +8,15 @@ For a senior living manager. Use a laptop or tablet. Everything here is invented
 2. Go to **Staff**. If old records are there, choose **Delete all data**. Then choose
    **Load sample data**.
 3. Go to **Something already happened**. If an old plan is there, choose **Start a new plan**.
-4. Put the sample text below on your clipboard.
+4. Open **Check** and **Communities** once, so they work if the internet drops. After that, do
+   not reload the site.
+5. Put the sample text below on your clipboard.
 
 ## 0:00 The moment (30 seconds)
 
 Say: "It's 4 p.m. Mrs. K. comes to the front desk, upset. Someone who said they were from
-Microsoft was on her computer for an hour, and she read them two gift card numbers. What does
+Microsoft was on her computer for an hour. She gave them a password and read them two gift card
+numbers. What does
 the person at your desk do first?"
 
 Let them answer. This is the most useful minute of the call.

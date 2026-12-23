@@ -34,3 +34,15 @@ licence file. Both gaps are stated in `public/licenses.txt`. Before selling the 
 
 1. Copy each notice from that project's official repository into `public/licenses/`.
 2. Have whoever handles your legal work confirm the list.
+
+## Decide what the site should say to someone who may hurt themselves
+
+Losing savings to a scam can put a person at risk. The allowed sources for this project do not
+include a crisis service, so the site only says to call 911 and stay with someone they trust.
+Before a pilot, ask a clinician or your community's care lead what to show, which crisis line to
+list, and read that service's own page before adding its number.
+
+## Try it with real people and a real screen reader
+
+Automated accessibility checks pass. No one has yet used the site with VoiceOver, NVDA or
+TalkBack, and no older adult or staff member has tried it. Do both before a pilot.

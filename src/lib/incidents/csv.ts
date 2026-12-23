@@ -1,6 +1,7 @@
 import type { Incident } from './types';
 import { CHANNEL_LABELS, STATUS_LABELS, TYPE_LABELS } from './types';
-import { stepsText, inMonth } from './summary';
+import { maskSensitive } from '@/lib/privacy/mask';
+import { reportsFor, stepsText } from './summary';
 
 const BOM = '\uFEFF';
 // After whitespace and control characters, a cell must not start with a formula character.
@@ -16,11 +17,14 @@ export function csvCell(value: string): string {
 
 export const CSV_HEADERS = ['Date', 'Type', 'Channel', 'Status', 'Steps done', 'Resident label', 'Notes', 'Sample'] as const;
 
-export const SAMPLE_NOTE = 'Includes sample data';
+const hide = (text: string | undefined) => (text ? maskSensitive(text).text : '');
 
-/** CSV text for the reports in one month. UTF-8 with a byte order mark, CRLF line ends. */
+/**
+ * CSV text for the reports in one month. UTF-8 with a byte order mark, CRLF line ends.
+ * Sample reports are left out when the month has real ones. Text is masked again on the way out.
+ */
 export function toCsv(incidents: readonly Incident[], month: string): string {
-  const rows = incidents.filter((i) => inMonth(i, month)).sort((a, b) => a.date.localeCompare(b.date));
+  const rows = [...reportsFor(incidents, month).rows].sort((a, b) => a.date.localeCompare(b.date));
   const lines = [CSV_HEADERS.map(csvCell).join(',')];
   for (const i of rows) {
     lines.push(
@@ -30,18 +34,18 @@ export function toCsv(incidents: readonly Incident[], month: string): string {
         CHANNEL_LABELS[i.channel],
         STATUS_LABELS[i.status],
         stepsText(i),
-        i.residentLabel ?? '',
-        i.notes ?? '',
+        hide(i.residentLabel),
+        hide(i.notes),
         i.isSample ? 'Sample' : '',
       ]
         .map(csvCell)
         .join(','),
     );
   }
-  if (rows.some((i) => i.isSample)) lines.push([SAMPLE_NOTE, ...Array<string>(CSV_HEADERS.length - 1).fill('')].map(csvCell).join(','));
   return BOM + lines.join('\r\n') + '\r\n';
 }
 
-export function csvFileName(month: string): string {
-  return `incidents-${month}.csv`;
+/** The file name says so when the rows are samples. */
+export function csvFileName(month: string, includesSample = false): string {
+  return `incidents-${month}${includesSample ? '-includes-sample' : ''}.csv`;
 }

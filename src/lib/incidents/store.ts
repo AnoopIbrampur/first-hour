@@ -24,25 +24,41 @@ export interface IncidentStore {
   /** 'local' saves in this browser. 'memory' keeps records only until the page closes. */
   readonly kind: 'local' | 'memory';
   list(): Promise<Incident[]>;
+  /** The records, and how many saved entries could not be read. Those are kept, never dropped. */
+  load(): Promise<{ incidents: Incident[]; unreadable: number }>;
   get(id: string): Promise<Incident | undefined>;
   create(input: NewIncident): Promise<Incident>;
+  /** Saves several reports in one write. */
+  createMany(inputs: readonly NewIncident[]): Promise<Incident[]>;
   update(id: string, patch: IncidentPatch): Promise<Incident>;
   remove(id: string): Promise<void>;
+  /** Removes several reports in one write. */
+  removeMany(ids: readonly string[]): Promise<void>;
+  /** Removes everything saved here, including entries that could not be read. */
   clear(): Promise<void>;
+}
+
+/** What a backend found: the usable reports, and saved entries that could not be read as reports. */
+export interface ReadResult {
+  incidents: Incident[];
+  unreadable: unknown[];
 }
 
 /** Where the records live. Reads throw StoreError when the saved data cannot be used. */
 export interface Backend {
-  read(): Incident[];
-  write(list: Incident[]): void;
+  read(): ReadResult;
+  /** Writes the reports and gives back the unreadable entries it was holding, unchanged. */
+  write(list: Incident[], unreadable: unknown[]): void;
+  /** Throws unless the saved records are really gone. */
   clear(): void;
 }
 
 export const STORAGE_KEY = 'first-hour:staff-incidents';
 export const PAYLOAD_VERSION = 1;
 
-const MAX_TEXT = 2000;
-const MAX_LABEL = 60;
+/** Limits for typing in the form. Saved text is never cut, so hidden-number markers stay whole. */
+export const MAX_LABEL = 60;
+export const MAX_NOTES = 2000;
 const MAX_STEPS = 200;
 
 /** Hides likely card, account, Social Security and similar numbers. Tells which kinds were hidden. */
@@ -54,7 +70,7 @@ export function maskIncidentText<T extends { residentLabel?: string; notes?: str
   for (const key of ['residentLabel', 'notes'] as const) {
     const value = out[key];
     if (typeof value !== 'string') continue;
-    const r = maskSensitive(value.slice(0, key === 'notes' ? MAX_TEXT : MAX_LABEL));
+    const r = maskSensitive(value);
     r.masked.forEach((k) => masked.add(k));
     const trimmed = r.text.trim();
     if (trimmed) out[key] = trimmed as T[typeof key];
@@ -91,8 +107,8 @@ export function normalizeIncident(raw: unknown): Incident | undefined {
 }
 
 /** Reads the saved text. Throws StoreError('corrupt') or ('newer') when it cannot be used. */
-export function parsePayload(raw: string | null): Incident[] {
-  if (raw === null || raw === '') return [];
+export function parsePayload(raw: string | null): ReadResult {
+  if (raw === null || raw === '') return { incidents: [], unreadable: [] };
   let data: unknown;
   try {
     data = JSON.parse(raw);
@@ -109,11 +125,19 @@ export function parsePayload(raw: string | null): Incident[] {
   if (d.version > PAYLOAD_VERSION) {
     throw new StoreError('newer', 'The saved records were made by a newer version of this page.');
   }
-  return d.incidents.map(normalizeIncident).filter((i): i is Incident => i !== undefined);
+  const incidents: Incident[] = [];
+  const unreadable: unknown[] = [];
+  for (const entry of d.incidents) {
+    const i = normalizeIncident(entry);
+    if (i) incidents.push(i);
+    else unreadable.push(entry);
+  }
+  return { incidents, unreadable };
 }
 
-export function serializePayload(list: readonly Incident[]): string {
-  return JSON.stringify({ version: PAYLOAD_VERSION, incidents: list });
+/** Unreadable entries are written back as they were, so nothing is lost by saving. */
+export function serializePayload(list: readonly Incident[], unreadable: readonly unknown[] = []): string {
+  return JSON.stringify({ version: PAYLOAD_VERSION, incidents: [...list, ...unreadable] });
 }
 
 function newId(): string {
@@ -124,25 +148,38 @@ function newId(): string {
 
 /** Builds the store on top of a backend. Notes and labels are always masked before saving. */
 export function createStore(kind: 'local' | 'memory', backend: Backend): IncidentStore {
-  const save = (list: Incident[]) => backend.write(list);
+  const build = (input: NewIncident): Incident => {
+    const { fields } = maskIncidentText(input);
+    const incident = normalizeIncident({ ...fields, id: newId(), createdAt: new Date().toISOString() });
+    if (!incident) throw new StoreError('corrupt', 'This report is missing a date, type or channel.');
+    return incident;
+  };
   return {
     kind,
     async list() {
-      return backend.read();
+      return backend.read().incidents;
+    },
+    async load() {
+      const r = backend.read();
+      return { incidents: r.incidents, unreadable: r.unreadable.length };
     },
     async get(id) {
-      return backend.read().find((i) => i.id === id);
+      return backend.read().incidents.find((i) => i.id === id);
     },
     async create(input) {
-      const list = backend.read();
-      const { fields } = maskIncidentText(input);
-      const incident = normalizeIncident({ ...fields, id: newId(), createdAt: new Date().toISOString() });
-      if (!incident) throw new StoreError('corrupt', 'This report is missing a date, type or channel.');
-      save([...list, incident]);
+      const { incidents, unreadable } = backend.read();
+      const incident = build(input);
+      backend.write([...incidents, incident], unreadable);
       return incident;
     },
+    async createMany(inputs) {
+      const { incidents, unreadable } = backend.read();
+      const made = inputs.map(build);
+      backend.write([...incidents, ...made], unreadable);
+      return made;
+    },
     async update(id, patch) {
-      const list = backend.read();
+      const { incidents: list, unreadable } = backend.read();
       const index = list.findIndex((i) => i.id === id);
       if (index === -1) throw new StoreError('not_found', 'That report is no longer here.');
       const { fields } = maskIncidentText(patch);
@@ -155,12 +192,23 @@ export function createStore(kind: 'local' | 'memory', backend: Backend): Inciden
       if (!incident) throw new StoreError('corrupt', 'This report is missing a date, type or channel.');
       const next = [...list];
       next[index] = incident;
-      save(next);
+      backend.write(next, unreadable);
       return incident;
     },
     async remove(id) {
-      const list = backend.read();
-      save(list.filter((i) => i.id !== id));
+      const { incidents, unreadable } = backend.read();
+      backend.write(
+        incidents.filter((i) => i.id !== id),
+        unreadable,
+      );
+    },
+    async removeMany(ids) {
+      const gone = new Set(ids);
+      const { incidents, unreadable } = backend.read();
+      backend.write(
+        incidents.filter((i) => !gone.has(i.id)),
+        unreadable,
+      );
     },
     async clear() {
       backend.clear();

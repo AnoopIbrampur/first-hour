@@ -97,6 +97,11 @@ export function localDateString(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/** Today's local calendar date, read from the clock each time. */
+export function localToday(): string {
+  return localDateString(new Date());
+}
+
 function ymd(date: string): [number, number, number] {
   const [y = 0, m = 1, d = 1] = date.split('-').map(Number);
   return [y, m, d];

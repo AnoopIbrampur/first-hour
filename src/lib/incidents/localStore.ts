@@ -1,13 +1,14 @@
 import { STORAGE_KEY, StoreError, parsePayload, serializePayload } from './store';
 import type { Backend } from './store';
 
-/** The browser's localStorage, or undefined when it is blocked or full of nothing we can use. */
+/**
+ * The browser's localStorage, or undefined when the browser will not even let us read it.
+ * A full browser can still be read, so it keeps this backend and reports write errors.
+ */
 function storage(): Storage | undefined {
   try {
     const s = window.localStorage;
-    const probe = `${STORAGE_KEY}:probe`;
-    s.setItem(probe, '1');
-    s.removeItem(probe);
+    s.getItem(STORAGE_KEY);
     return s;
   } catch {
     return undefined;
@@ -21,7 +22,7 @@ function isQuota(e: unknown): boolean {
   );
 }
 
-/** Saves in localStorage as one versioned payload. Returns undefined when saving is not possible. */
+/** Saves in localStorage as one versioned payload. Returns undefined when the browser blocks access. */
 export function createLocalBackend(): Backend | undefined {
   const s = storage();
   if (!s) return undefined;
@@ -35,9 +36,9 @@ export function createLocalBackend(): Backend | undefined {
       }
       return parsePayload(raw);
     },
-    write(list) {
+    write(list, unreadable) {
       try {
-        s.setItem(STORAGE_KEY, serializePayload(list));
+        s.setItem(STORAGE_KEY, serializePayload(list, unreadable));
       } catch (e) {
         if (isQuota(e)) {
           throw new StoreError('quota', 'This browser has no room left to save. Nothing new was saved.');
@@ -48,8 +49,9 @@ export function createLocalBackend(): Backend | undefined {
     clear() {
       try {
         s.removeItem(STORAGE_KEY);
+        if (s.getItem(STORAGE_KEY) !== null) throw new Error('still there');
       } catch {
-        throw new StoreError('unavailable', 'This browser would not clear the saved records.');
+        throw new StoreError('unavailable', 'This browser would not delete the saved records. They are still here.');
       }
     },
   };

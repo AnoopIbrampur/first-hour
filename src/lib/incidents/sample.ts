@@ -12,20 +12,21 @@ interface Row {
   done: number;
 }
 
+/** Real recovery step ids from src/content/recovery, so a sample report shows real step text. */
 const STEP_POOL = [
   'call-bank',
+  'change-passwords',
+  'trusted-person',
+  'keep-evidence',
   'freeze-credit',
   'report-ftc',
-  'change-passwords',
   'report-ic3',
-  'tell-trusted-person',
-  'check-statements',
-  'update-security',
-  'save-evidence',
+  'watch-accounts',
+  'check-credit-reports',
 ];
 
 const ROWS: Row[] = [
-  { ago: 0, type: 'tech_support', channel: 'phone', status: 'open', label: 'Room 12', notes: 'Caller said the computer had a virus. No access was given.', steps: 6, done: 2 },
+  { ago: 0, type: 'tech_support', channel: 'phone', status: 'open', label: 'Room 12', notes: 'Caller said the computer had a virus. A password was shared.', steps: 6, done: 2 },
   { ago: 2, type: 'tech_support', channel: 'phone', status: 'open', label: 'B.T.', notes: 'Same story about a virus. Hung up.', steps: 5, done: 1 },
   { ago: 4, type: 'tech_support', channel: 'phone', status: 'closed', label: 'Garden wing', notes: 'Caller asked to connect to the computer.', steps: 7, done: 7 },
   { ago: 1, type: 'prize', channel: 'text', status: 'open', label: 'M.K.', notes: 'Text said a prize was waiting. A link was not opened.', steps: 4, done: 0 },

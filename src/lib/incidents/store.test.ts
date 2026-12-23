@@ -203,17 +203,141 @@ describe('blocked storage', () => {
     expect(await store.list()).toHaveLength(1);
   });
 
-  it('falls back to memory when every write throws', () => {
+  it('keeps the local store when only writing fails, and reports each write error', async () => {
+    const data = new Map<string, string>();
+    data.set(STORAGE_KEY, JSON.stringify({ version: 1, incidents: [{ ...base, id: 'old', createdAt: '2026-12-20T10:00:00.000Z' }] }));
     useFakeStorage(
       () =>
         ({
-          getItem: () => null,
-          removeItem: () => {},
+          getItem: (k: string) => data.get(k) ?? null,
+          removeItem: (k: string) => void data.delete(k),
           setItem: () => {
             throw new DOMException('full', 'QuotaExceededError');
           },
         }) as unknown as Storage,
     );
+    const store = createIncidentStore();
+    expect(store.kind).toBe('local');
+    expect(await store.list()).toHaveLength(1);
+    await expect(store.create(base)).rejects.toMatchObject({ code: 'quota' });
+    await expect(store.update('old', { status: 'closed' })).rejects.toMatchObject({ code: 'quota' });
+    expect(await store.list()).toHaveLength(1);
+  });
+
+  it('uses memory only when reading is not allowed at all', () => {
+    useFakeStorage(
+      () =>
+        ({
+          getItem: () => {
+            throw new DOMException('blocked', 'SecurityError');
+          },
+          removeItem: () => {},
+          setItem: () => {},
+        }) as unknown as Storage,
+    );
     expect(createIncidentStore().kind).toBe('memory');
+  });
+});
+
+describe('clearing', () => {
+  it('says it worked only when the saved records are really gone', async () => {
+    const data = new Map<string, string>([[STORAGE_KEY, JSON.stringify({ version: 1, incidents: [] })]]);
+    useFakeStorage(
+      () =>
+        ({
+          getItem: (k: string) => data.get(k) ?? null,
+          // Pretends to remove, but the key stays.
+          removeItem: () => {},
+          setItem: (k: string, v: string) => void data.set(k, v),
+        }) as unknown as Storage,
+    );
+    await expect(createIncidentStore().clear()).rejects.toMatchObject({ code: 'unavailable' });
+    expect(data.has(STORAGE_KEY)).toBe(true);
+  });
+
+  it('reports a failed removal', async () => {
+    useFakeStorage(
+      () =>
+        ({
+          getItem: () => null,
+          removeItem: () => {
+            throw new DOMException('no', 'SecurityError');
+          },
+          setItem: () => {},
+        }) as unknown as Storage,
+    );
+    await expect(createIncidentStore().clear()).rejects.toMatchObject({ code: 'unavailable' });
+  });
+});
+
+describe('entries that cannot be read', () => {
+  const stored = (extra: unknown[]) =>
+    JSON.stringify({
+      version: 1,
+      incidents: [{ ...base, id: 'ok', createdAt: '2026-12-20T10:00:00.000Z' }, ...extra],
+    });
+
+  it('counts them, keeps them on every save, and removes them only with Delete all', async () => {
+    const odd = { id: 'odd', date: 'nonsense', note: 'keep me' };
+    window.localStorage.setItem(STORAGE_KEY, stored([odd, 'junk']));
+    const store = createIncidentStore();
+    expect((await store.load()).unreadable).toBe(2);
+    expect((await store.load()).incidents).toHaveLength(1);
+
+    await store.create(base);
+    await store.update('ok', { status: 'closed' });
+    const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '');
+    expect(saved.incidents).toHaveLength(4);
+    expect(saved.incidents).toContainEqual(odd);
+    expect(saved.incidents).toContain('junk');
+
+    await store.remove('ok');
+    await store.removeMany((await store.list()).map((i) => i.id));
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '').incidents).toHaveLength(2);
+
+    await store.clear();
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect((await store.load()).unreadable).toBe(0);
+  });
+});
+
+describe('several at once and long text', () => {
+  it('saves many reports in one write', async () => {
+    const calls: string[] = [];
+    const real = window.localStorage;
+    useFakeStorage(
+      () =>
+        ({
+          getItem: (k: string) => real.getItem(k),
+          removeItem: (k: string) => real.removeItem(k),
+          setItem: (k: string, v: string) => {
+            calls.push(k);
+            real.setItem(k, v);
+          },
+        }) as unknown as Storage,
+    );
+    const store = createIncidentStore();
+    const made = await store.createMany([base, { ...base, type: 'bank' }, { ...base, type: 'prize' }]);
+    expect(made).toHaveLength(3);
+    expect(calls).toEqual([STORAGE_KEY]);
+    calls.length = 0;
+    await store.removeMany(made.map((m) => m.id));
+    expect(calls).toEqual([STORAGE_KEY]);
+    expect(await store.list()).toEqual([]);
+  });
+
+  it('never cuts saved text, so a hidden-number marker stays whole', async () => {
+    const store = createStore('memory', createMemoryBackend());
+    const long = `${'a '.repeat(1100)}card 4111 1111 1111 1111 end`;
+    const saved = await store.create({ ...base, notes: long });
+    expect(saved.notes?.endsWith('card [card number hidden] end')).toBe(true);
+    const again = await store.update(saved.id, { notes: saved.notes });
+    expect(again.notes).toBe(saved.notes);
+  });
+
+  it('hides numbers in labels as saved', async () => {
+    const store = createStore('memory', createMemoryBackend());
+    const saved = await store.create({ ...base, residentLabel: 'Card 4111 1111 1111 1111' });
+    expect(saved.residentLabel).toBe('Card [card number hidden]');
   });
 });

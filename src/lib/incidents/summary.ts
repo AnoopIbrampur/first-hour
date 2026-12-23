@@ -12,8 +12,31 @@ export interface MonthSummary {
   /** Reports where every planned step is done. Only reports with at least one step count. */
   allDone: number;
   withSteps: number;
+  /** Sample reports counted here. Only when the month has no real reports. */
   sampleCount: number;
   includesSample: boolean;
+  /** Sample reports left out because the month has real reports. */
+  leftOutSamples: number;
+}
+
+export const SAMPLE_NOTE = 'Includes sample data';
+
+export function leftOutNote(n: number): string {
+  return `${n} sample ${n === 1 ? 'report is' : 'reports are'} left out.`;
+}
+
+/**
+ * The reports a month's summary and spreadsheet count. When the month has real reports,
+ * samples are left out. When it has only samples, they are counted and marked.
+ */
+export function reportsFor(
+  incidents: readonly Incident[],
+  month: string,
+): { rows: Incident[]; includesSample: boolean; leftOutSamples: number } {
+  const inThisMonth = incidents.filter((i) => inMonth(i, month));
+  const real = inThisMonth.filter((i) => !i.isSample);
+  if (real.length > 0) return { rows: real, includesSample: false, leftOutSamples: inThisMonth.length - real.length };
+  return { rows: inThisMonth, includesSample: inThisMonth.length > 0, leftOutSamples: 0 };
 }
 
 export const currentMonth = (today: string) => today.slice(0, 7);
@@ -34,7 +57,7 @@ function zero<K extends string>(keys: readonly K[]): Record<K, number> {
 }
 
 export function summarize(incidents: readonly Incident[], month: string): MonthSummary {
-  const rows = incidents.filter((i) => inMonth(i, month));
+  const { rows, includesSample, leftOutSamples } = reportsFor(incidents, month);
   const s: MonthSummary = {
     month,
     total: rows.length,
@@ -46,7 +69,8 @@ export function summarize(incidents: readonly Incident[], month: string): MonthS
     allDone: 0,
     withSteps: 0,
     sampleCount: 0,
-    includesSample: false,
+    includesSample,
+    leftOutSamples,
   };
   for (const i of rows) {
     s.byType[i.type]++;
@@ -62,12 +86,14 @@ export function summarize(incidents: readonly Incident[], month: string): MonthS
     }
     if (i.isSample) s.sampleCount++;
   }
-  s.includesSample = s.sampleCount > 0;
   return s;
 }
 
-/** Steps done as "3 of 9". Only planned steps that were ticked count. */
+export const NO_STEPS = 'No steps saved';
+
+/** Steps done as "3 of 9". Only planned steps that were ticked count. A report with no steps says so. */
 export function stepsText(i: Incident): string {
+  if (i.stepIds.length === 0) return NO_STEPS;
   const done = i.doneStepIds.filter((d) => i.stepIds.includes(d)).length;
   return `${done} of ${i.stepIds.length}`;
 }

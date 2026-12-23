@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { csvCell, toCsv } from './csv';
+import { csvCell, csvFileName, toCsv } from './csv';
 import type { Incident } from './types';
 
 function inc(over: Partial<Incident> = {}): Incident {
@@ -67,13 +67,35 @@ describe('toCsv', () => {
     expect(text).toContain(`"'+1 555"`);
   });
 
-  it('marks samples and says so', () => {
-    const text = toCsv([inc({ isSample: true }), inc({ id: 'b', date: '2026-12-06' })], '2026-12');
+  it('marks sample rows when a month has only samples, with no note row', () => {
+    const text = toCsv([inc({ isSample: true }), inc({ id: 'b', date: '2026-12-06', isSample: true })], '2026-12');
     const lines = text.slice(1).split('\r\n');
     expect(lines[1]?.endsWith('"Sample"')).toBe(true);
-    expect(lines[2]?.endsWith('""')).toBe(true);
-    expect(lines[3]?.startsWith('"Includes sample data"')).toBe(true);
-    expect(lines[3]?.split(',')).toHaveLength(8);
+    expect(lines[2]?.endsWith('"Sample"')).toBe(true);
+    expect(lines[3]).toBe('');
+    expect(text).not.toContain('Includes sample data');
+  });
+
+  it('leaves samples out when the month has real reports', () => {
+    const text = toCsv([inc({ isSample: true, residentLabel: 'SAMPLE-ROW' }), inc({ id: 'b', date: '2026-12-06' })], '2026-12');
+    expect(text).not.toContain('SAMPLE-ROW');
+    expect(text.slice(1).trim().split('\r\n')).toHaveLength(2);
+  });
+
+  it('masks private numbers again on the way out', () => {
+    const text = toCsv([inc({ notes: 'card 4111 1111 1111 1111', residentLabel: 'SSN 123-45-6789' })], '2026-12');
+    expect(text).not.toContain('4111');
+    expect(text).not.toContain('123-45-6789');
+    expect(text).toContain('[card number hidden]');
+  });
+
+  it('writes "No steps saved" for a report with no steps', () => {
+    expect(toCsv([inc({ stepIds: [], doneStepIds: [] })], '2026-12')).toContain('"No steps saved"');
+  });
+
+  it('puts "includes-sample" in the file name only for sample rows', () => {
+    expect(csvFileName('2026-12')).toBe('incidents-2026-12.csv');
+    expect(csvFileName('2026-12', true)).toBe('incidents-2026-12-includes-sample.csv');
   });
 
   it('only includes the chosen month, oldest first', () => {

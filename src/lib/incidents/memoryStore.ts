@@ -7,7 +7,7 @@ export function createMemoryBackend(): Backend {
   const copy = (items: Incident[]) =>
     items.map((i) => ({ ...i, stepIds: [...i.stepIds], doneStepIds: [...i.doneStepIds] }));
   return {
-    read: () => copy(list),
+    read: () => ({ incidents: copy(list), unreadable: [] }),
     write: (next) => {
       list = copy(next);
     },

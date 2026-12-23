@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { config } from '../src/config';
 import { expectNoSeriousA11yIssues, gotoRoute } from './helpers';
 
 const next = (page: Page) => page.getByRole('button', { name: 'Continue' }).click();
@@ -17,7 +18,7 @@ async function answerAll(page: Page, c: Case) {
   await page.getByRole('radio', { name: c.safety ?? 'Neither' }).check();
   await next(page);
   for (const e of c.events) await page.getByRole('checkbox', { name: e }).check();
-  if (c.events.length === 0) await page.getByRole('checkbox', { name: 'None of these, or not sure' }).check();
+  if (c.events.length === 0) await page.getByRole('checkbox', { name: 'None of these' }).check();
   await next(page);
   if (c.payments) {
     for (const p of c.payments) await page.getByRole('checkbox', { name: p }).check();
@@ -31,7 +32,7 @@ async function answerAll(page: Page, c: Case) {
 }
 
 const typical: Case = {
-  events: ['Gave someone access to a computer or phone', 'Shared a password', 'Sent money'],
+  events: ['Gave someone access to a computer or phone', 'Shared a password', 'Sent money, or money was taken'],
   payments: ['Gift card'],
 };
 
@@ -40,7 +41,7 @@ const big: Case = {
     'Gave someone access to a computer or phone',
     'Shared a password',
     'Shared a Social Security or Medicare number',
-    'Sent money',
+    'Sent money, or money was taken',
   ],
   payments: ['Gift card', 'Bank transfer, Zelle, or wire'],
 };
@@ -68,8 +69,15 @@ test('several events make one plan with a single bank call, and ticks survive a 
   await expect(page.getByText(/^1 of \d+ steps done$/)).toBeVisible();
 
   // Every step shows an official source line with a checked date.
-  const sources = page.locator('li[data-step]').first().getByText(/^Source: /);
+  const sources = page.locator('li[data-step]').first().getByText(/^Sources?: /);
   await expect(sources.first()).toContainText('Checked December 22, 2026');
+  const link = sources.first().getByRole('link').first();
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAccessibleName(/^[A-Za-z .]+: .+ \(opens a new tab\)$/);
+  // One line per step.
+  for (const li of await page.locator('li[data-step]').all()) {
+    await expect(li.getByText(/^Sources?: /)).toHaveCount(1);
+  }
 
   // A script opens and shows its blanks.
   await page.getByText('Show what to say').first().click();
@@ -84,7 +92,7 @@ test('the danger path shows Call 911 first, and the plan starts with it', async 
   await expect(alert.getByRole('link', { name: 'Call 911' })).toHaveAttribute('href', 'tel:911');
   await expect(alert).toContainText('Come back to this page when everyone is safe.');
   await next(page);
-  await page.getByRole('checkbox', { name: 'None of these, or not sure' }).check();
+  await page.getByRole('checkbox', { name: 'None of these' }).check();
   await next(page);
   await page.getByRole('radio', { name: 'Within the last hour' }).check();
   await next(page);
@@ -185,13 +193,36 @@ test('start over asks first when something is ticked, then clears', async ({ pag
   await page.getByRole('checkbox', { name: /^Done: / }).first().check();
   await page.getByRole('button', { name: 'Start over' }).click();
   await expect(page.getByRole('button', { name: 'No, keep my plan' })).toBeVisible();
+  await expect(page.getByText(/This clears your answers/)).toBeFocused();
   await page.getByRole('button', { name: 'No, keep my plan' }).click();
+  await expect(page.getByRole('button', { name: 'Start over' })).toBeFocused();
   await expect(page.getByRole('heading', { level: 1, name: 'What to do now' })).toBeVisible();
   await page.getByRole('button', { name: 'Start over' }).click();
   await page.getByRole('button', { name: 'Yes, start over' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: /Is anyone in danger/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Is anyone in danger/ })).toBeFocused();
   await page.goto('/#/recover');
   await expect(page.getByRole('radio', { name: 'Neither' })).not.toBeChecked();
+});
+
+test('a tick is lost, with a note, when the step gains new details', async ({ page }) => {
+  await answerAll(page, { events: ['Shared a password'] });
+  const done = page.getByRole('checkbox', { name: /^Done: Call your bank or card company/ });
+  await done.check();
+  await expect(done).toBeChecked();
+  await page.getByRole('button', { name: 'Change answers' }).click();
+  await page.getByRole('radio', { name: 'Neither' }).check();
+  await next(page);
+  await page.getByRole('checkbox', { name: 'Shared card or bank details' }).check();
+  await next(page);
+  await page.getByRole('radio', { name: 'Earlier today' }).check();
+  await next(page);
+  await page.getByRole('radio', { name: 'Staff' }).check();
+  await next(page);
+  const bank = page.locator('li[data-step="call-bank"]');
+  await expect(bank.getByText(/New details added/)).toBeVisible();
+  await expect(bank.getByRole('checkbox')).not.toBeChecked();
+  await bank.getByRole('checkbox').check();
+  await expect(bank.getByText(/New details added/)).toHaveCount(0);
 });
 
 test('print: the typical case fits on one page, with the sheet showing', async ({ page }) => {
@@ -223,7 +254,7 @@ test('print: a big case flows to more pages without clipping a step', async ({ p
       'Gave someone access to a computer or phone',
       'Shared a Social Security or Medicare number',
       'Shared card or bank details',
-      'Sent money',
+      'Sent money, or money was taken',
     ],
     payments: [
       'Credit or debit card',
@@ -231,7 +262,7 @@ test('print: a big case flows to more pages without clipping a step', async ({ p
       'Payment app, such as Venmo, Cash App, or PayPal',
       'Gift card',
       'Crypto',
-      'Cash or check',
+      'Cash, gold, or check',
     ],
   });
   await page.emulateMedia({ media: 'print' });
@@ -241,6 +272,67 @@ test('print: a big case flows to more pages without clipping a step', async ({ p
   expect(pages).toBeLessThanOrEqual(3);
   const clipped = await page.locator('.print-step').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().width === 0).length);
   expect(clipped).toBe(0);
+});
+
+/** Every print element and every phone number must sit inside the page width. */
+async function expectPrintInsidePage(page: Page, width: number, phones: string[]) {
+  await page.setViewportSize({ width, height: 1056 });
+  await page.emulateMedia({ media: 'print' });
+  const result = await page.getByTestId('print-plan').evaluate((sheet) => {
+    const limit = document.documentElement.clientWidth;
+    const outside: string[] = [];
+    for (const el of [sheet, ...sheet.querySelectorAll('*')]) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && (r.right > limit + 0.5 || r.left < -0.5)) outside.push(`${el.className || el.tagName}: ${Math.round(r.right)}`);
+    }
+    return { outside, scroll: document.documentElement.scrollWidth, limit, text: sheet.textContent ?? '' };
+  });
+  expect(result.outside).toEqual([]);
+  expect(result.scroll).toBeLessThanOrEqual(result.limit);
+  for (const phone of phones) expect(result.text).toContain(phone);
+  // Every phone number is a whole word inside the page, never split across lines.
+  const split = await page.locator('.print-phones span').evaluateAll((spans) =>
+    spans.filter((s) => s.getClientRects().length > 1).length,
+  );
+  expect(split).toBe(0);
+}
+
+const everything: Case = {
+  events: [
+    'Gave someone access to a computer or phone',
+    'Shared a password',
+    'Shared a Social Security or Medicare number',
+    'Shared card or bank details',
+    'Sent money, or money was taken',
+  ],
+  payments: ['Credit or debit card', 'Gift card', 'Bank transfer, Zelle, or wire'],
+};
+
+for (const width of [816, 794]) {
+  for (const [name, c] of [['typical', typical], ['everything', everything]] as const) {
+    test(`print: nothing runs off the page at ${width}px, ${name} case`, async ({ page }) => {
+      await answerAll(page, c);
+      await expectPrintInsidePage(page, width, ['1-800-847-2911', '1-888-537-5503']);
+    });
+  }
+}
+
+test('opening Something already happened with a finished plan says it is from earlier', async ({ page }) => {
+  await answerAll(page, typical);
+  // Right after finishing: no notice.
+  await expect(page.getByText('This plan was started earlier on this device.')).toHaveCount(0);
+  await page.getByRole('banner').getByRole('link', { name: config.appName }).click();
+  await page.getByRole('main').getByRole('link', { name: /something already happened/i }).click();
+  await expect(page.getByText('This plan was started earlier on this device.')).toBeVisible();
+  // A reload drops the notice.
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1, name: 'What to do now' })).toBeVisible();
+  await expect(page.getByText('This plan was started earlier on this device.')).toHaveCount(0);
+  // From the header too, and the button starts a new plan.
+  await page.getByRole('banner').getByRole('link', { name: 'Something already happened' }).click();
+  await expect(page.getByText('This plan was started earlier on this device.')).toBeVisible();
+  await page.getByRole('button', { name: 'Start a new plan' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /Is anyone in danger/ })).toBeVisible();
 });
 
 test('the report draft masks a card number and says so', async ({ page }) => {
@@ -280,7 +372,7 @@ test('no serious accessibility issues on each question and the plan', async ({ p
   await expectNoSeriousA11yIssues(page);
   await next(page); // error state
   await expectNoSeriousA11yIssues(page);
-  await page.getByRole('checkbox', { name: 'Sent money' }).check();
+  await page.getByRole('checkbox', { name: 'Sent money, or money was taken' }).check();
   await next(page);
   await expectNoSeriousA11yIssues(page);
   await page.getByRole('checkbox', { name: 'Gift card' }).check();

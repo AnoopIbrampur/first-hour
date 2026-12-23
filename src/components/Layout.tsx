@@ -74,6 +74,11 @@ export function Layout({ children }: { children: ReactNode }) {
                 Communities
               </NavLink>
             </li>
+            <li>
+              <NavLink to="/demo" className={navClass}>
+                Demo
+              </NavLink>
+            </li>
           </ul>
         </nav>
       </header>

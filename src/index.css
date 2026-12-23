@@ -117,6 +117,11 @@
     max-width: none;
   }
 
+  .print-mark {
+    font-weight: 700;
+    margin-bottom: 4pt !important;
+  }
+
   .print-title {
     font-size: 15pt;
     font-weight: 700;

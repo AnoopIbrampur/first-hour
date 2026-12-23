@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
+import { usePaths } from '@/lib/demoMode';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
 import { RECOVERY_STEPS } from '@/content/recovery';
@@ -20,6 +21,7 @@ export function IncidentDetail() {
   const { id = '' } = useParams();
   const { store, incidents, loaded, loadError, run, say, focusTitle } = useStaff();
   const navigate = useNavigate();
+  const paths = usePaths();
   const [editing, setEditing] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -41,7 +43,7 @@ export function IncidentDetail() {
       <div>
         <PageHeading>Report</PageHeading>
         <LoadProblem error={loadError} />
-        <Button to="/staff" variant="secondary">Back to the list</Button>
+        <Button to={paths('/staff')} variant="secondary">Back to the list</Button>
       </div>
     );
   }
@@ -58,7 +60,7 @@ export function IncidentDetail() {
       <div>
         <PageHeading>Report not found</PageHeading>
         <p className="mb-4">This report is not in this browser. It may have been deleted.</p>
-        <Button to="/staff" variant="secondary">Back to the list</Button>
+        <Button to={paths('/staff')} variant="secondary">Back to the list</Button>
       </div>
     );
   }
@@ -173,7 +175,7 @@ export function IncidentDetail() {
         <Button variant="secondary" onClick={() => setConfirmDelete(true)}>
           Delete report
         </Button>
-        <Button to="/staff" variant="quiet">
+        <Button to={paths('/staff')} variant="quiet">
           Back to the list
         </Button>
       </div>
@@ -186,8 +188,8 @@ export function IncidentDetail() {
           setConfirmDelete(false);
           void run(() => store.remove(incident.id)).then((ok) => {
             if (!ok) return;
-            say('Report deleted.', '/staff');
-            navigate('/staff');
+            say('Report deleted.', paths('/staff'));
+            navigate(paths('/staff'));
           });
         }}
         onCancel={() => setConfirmDelete(false)}

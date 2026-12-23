@@ -28,6 +28,15 @@ const states: Record<string, (page: Page) => Promise<void>> = {
   'not found': (p) => gotoRoute(p, '/not-a-page'),
   communities: (p) => gotoRoute(p, '/communities'),
   'front desk': (p) => gotoRoute(p, '/front-desk'),
+  'demo start': (p) => gotoRoute(p, '/demo'),
+  'demo plan': (p) => gotoRoute(p, '/demo/plan'),
+  'demo check result': async (p) => {
+    await gotoRoute(p, '/demo/check');
+    await p.getByRole('button', { name: 'No, go to the check' }).click();
+    await p.getByRole('button', { name: 'Check this message' }).click();
+    await p.getByRole('heading', { level: 2, name: 'High risk' }).waitFor();
+  },
+  'demo staff': (p) => gotoRoute(p, '/demo/staff'),
 
   'check danger question': (p) => gotoRoute(p, '/check'),
   'check danger yes': async (p) => {
@@ -248,7 +257,7 @@ async function smallTargets(page: Page): Promise<string[]> {
   });
 }
 
-const pageStates = ['home', 'check danger question', 'check danger yes', 'check form', 'check high', 'recover question 1', 'recover plan', 'recover report draft', 'staff empty', 'staff sample data', 'staff new form', 'staff summary', 'communities', 'front desk', 'not found'];
+const pageStates = ['demo start', 'demo plan', 'demo check result', 'demo staff', 'home', 'check danger question', 'check danger yes', 'check form', 'check high', 'recover question 1', 'recover plan', 'recover report draft', 'staff empty', 'staff sample data', 'staff new form', 'staff summary', 'communities', 'front desk', 'not found'];
 
 test.describe('touch targets, focus and zoom', () => {
   for (const name of pageStates) {

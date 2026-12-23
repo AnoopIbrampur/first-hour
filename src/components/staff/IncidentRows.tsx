@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { usePaths } from '@/lib/demoMode';
 import type { Incident } from '@/lib/incidents/types';
 import { CHANNEL_LABELS, TYPE_LABELS, formatDate } from '@/lib/incidents/types';
 import { stepsText } from '@/lib/incidents/summary';
@@ -8,6 +9,7 @@ const linkClass = 'inline-flex min-h-12 items-center font-bold text-action under
 
 /** A table on wide screens and stacked cards on phones. */
 export function IncidentRows({ incidents }: { incidents: Incident[] }) {
+  const paths = usePaths();
   return (
     <>
       <table data-testid="report-list" className="hidden w-full border-collapse text-left text-lg md:table">
@@ -26,7 +28,7 @@ export function IncidentRows({ incidents }: { incidents: Incident[] }) {
           {incidents.map((i) => (
             <tr key={i.id} className="border-b border-rule align-top">
               <td className="py-1 pr-3">
-                <Link to={`/staff/${i.id}`} className={linkClass}>
+                <Link to={paths(`/staff/${i.id}`)} className={linkClass}>
                   {formatDate(i.date)}
                   <span className="sr-only">, {TYPE_LABELS[i.type]}</span>
                 </Link>
@@ -46,7 +48,7 @@ export function IncidentRows({ incidents }: { incidents: Incident[] }) {
         {incidents.map((i) => (
           <li key={i.id} className="min-w-0 rounded-sheet border-2 border-rule p-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <Link to={`/staff/${i.id}`} className={linkClass}>
+              <Link to={paths(`/staff/${i.id}`)} className={linkClass}>
                 {formatDate(i.date)}
                 <span className="sr-only">, {TYPE_LABELS[i.type]}</span>
               </Link>

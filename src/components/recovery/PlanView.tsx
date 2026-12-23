@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import type { Answers } from '@/content/recovery';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
+import { DEMO } from '@/content/demo';
+import { useDemo, usePaths } from '@/lib/demoMode';
 import { buildPlan, stepSignature } from '@/lib/recovery/plan';
 import { planToText } from '@/lib/recovery/planText';
 import type { ReportFacts } from '@/lib/recovery/reportDraft';
@@ -24,6 +26,9 @@ interface Props {
 }
 
 export function PlanView({ answers, done, sigs, facts, needsConfirm, onToggle, onFacts, onChange, onStartOver }: Props) {
+  const paths = usePaths();
+  // In the tour, whatever is printed or copied says that the story is made up.
+  const mark = useDemo() ? DEMO.printMark : undefined;
   const plan = useMemo(() => buildPlan(answers), [answers]);
   // A tick only counts while the step still says what it said when it was ticked.
   const { doneIds, changedIds } = useMemo(() => {
@@ -112,14 +117,14 @@ export function PlanView({ answers, done, sigs, facts, needsConfirm, onToggle, o
         <section aria-label="Plan actions" className="mt-10 space-y-4 border-t border-rule pt-6">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
             <Button onClick={() => window.print()}>Print this plan</Button>
-            <Button variant="secondary" onClick={() => copy(planToText(plan, doneIds), 'Copying did not work here. Use Print this plan instead.')}>
+            <Button variant="secondary" onClick={() => copy(planToText(plan, doneIds, mark), 'Copying did not work here. Use Print this plan instead.')}>
               Copy this plan
             </Button>
             <Button variant="secondary" onClick={onChange}>
               Change answers
             </Button>
             <Link
-              to="/staff/new"
+              to={paths('/staff/new')}
               state={{ stepIds: plan.steps.map((s) => s.id), doneStepIds: plan.steps.filter((s) => doneIds.has(s.id)).map((s) => s.id) }}
               className="inline-flex min-h-12 items-center justify-center rounded-sheet bg-transparent px-6 text-xl font-bold text-action underline hover:bg-action-tint"
             >
@@ -155,7 +160,7 @@ export function PlanView({ answers, done, sigs, facts, needsConfirm, onToggle, o
           ) : null}
         </section>
       </div>
-      <PrintPlan plan={plan} doneIds={doneIds} />
+      <PrintPlan plan={plan} doneIds={doneIds} mark={mark} />
     </div>
   );
 }

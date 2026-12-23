@@ -1,6 +1,7 @@
 import { forwardRef, type ReactNode } from 'react';
 import type { CheckResult, Limit, LinkFinding, Reason, RiskLevel } from '@/lib/detector';
 import { Button } from '@/components/Button';
+import { usePaths } from '@/lib/demoMode';
 import { CarefulIcon, HighRiskIcon, InfoCircleIcon } from './icons';
 import { Call911, DangerLine, DangerNotice, type DangerAnswer } from './Emergency';
 
@@ -57,6 +58,7 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
   { result, onEdit, onReset, danger },
   headingRef,
 ) {
+  const paths = usePaths();
   const judged = result.status === 'judged';
   const look = judged ? LOOK[result.level] : CANNOT_JUDGE;
   const nextStep = judged ? result.nextStep : result.message;
@@ -119,7 +121,7 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
       </div>
 
       <div className="space-y-4">
-        <Button to="/recover" className="h-auto w-full py-3 text-center leading-snug sm:w-auto">
+        <Button to={paths('/recover')} className="h-auto w-full py-3 text-center leading-snug sm:w-auto">
           I already clicked, replied or paid
         </Button>
         <div className="flex flex-col gap-3 sm:flex-row">

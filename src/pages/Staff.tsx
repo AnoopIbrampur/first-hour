@@ -5,6 +5,7 @@ import { NewIncident } from '@/components/staff/NewIncident';
 import { StaffProvider, useStaff } from '@/components/staff/StaffContext';
 import { SummaryView } from '@/components/staff/SummaryView';
 import { Sheet } from '@/components/Sheet';
+import { useDemo } from '@/lib/demoMode';
 import { NOT_SAVING_NOTICE, createIncidentStore, type IncidentStore } from '@/lib/incidents/store';
 
 let shared: IncidentStore | undefined;
@@ -16,14 +17,15 @@ function sharedStore(): IncidentStore {
 
 function Notices() {
   const { store, message, problem, unreadable } = useStaff();
+  const demo = useDemo();
   return (
     <>
       <section aria-label="Demo notice" className="mb-4 rounded-sheet border-l-4 border-caution bg-caution-tint p-4 print:hidden">
         <p className="font-bold">
-          Records stay only in this browser. This is a demo. Do not enter real resident records.
+          {demo ? '' : 'Records stay only in this browser. '}This is a demo. Do not enter real resident records.
         </p>
       </section>
-      {store.kind === 'memory' ? (
+      {store.kind === 'memory' && !demo ? (
         <p role="status" className="mb-4 rounded-sheet border-l-4 border-caution bg-caution-tint p-4 font-bold print:hidden">
           {NOT_SAVING_NOTICE}
         </p>

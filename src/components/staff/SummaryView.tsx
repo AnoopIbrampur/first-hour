@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
+import { usePaths } from '@/lib/demoMode';
 import { csvFileName, toCsv } from '@/lib/incidents/csv';
 import { SAMPLE_NOTE, currentMonth, leftOutNote, monthsWithData, reportsFor, summarize } from '@/lib/incidents/summary';
 import { formatMonth } from '@/lib/incidents/types';
@@ -22,6 +23,7 @@ function download(text: string, name: string) {
 
 export function SummaryView() {
   const { incidents, loaded, loadError, today, say, refresh } = useStaff();
+  const paths = usePaths();
   const [month, setMonth] = useState(currentMonth(today));
   const months = monthsWithData(incidents, today);
   const shown = months.includes(month) ? month : currentMonth(today);
@@ -49,7 +51,7 @@ export function SummaryView() {
       <div>
         <PageHeading>Monthly summary</PageHeading>
         <LoadProblem error={loadError} />
-        <Button to="/staff" variant="secondary">Back to the list</Button>
+        <Button to={paths('/staff')} variant="secondary">Back to the list</Button>
       </div>
     );
   }
@@ -120,7 +122,7 @@ export function SummaryView() {
               <Button variant="secondary" disabled={summary.total === 0} onClick={() => void exportFresh()}>
                 Download spreadsheet (CSV)
               </Button>
-              <Button to="/staff" variant="quiet">
+              <Button to={paths('/staff')} variant="quiet">
                 Back to the list
               </Button>
             </div>

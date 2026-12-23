@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDemo, usePaths } from '@/lib/demoMode';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
 import { findPatterns } from '@/lib/incidents/patterns';
@@ -11,6 +12,8 @@ import { useStaff } from './StaffContext';
 
 export function IncidentList() {
   const { store, incidents, loaded, loadError, unreadable, today, run } = useStaff();
+  const demo = useDemo();
+  const paths = usePaths();
   const [confirmAll, setConfirmAll] = useState(false);
 
   const sorted = [...incidents].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
@@ -71,11 +74,11 @@ export function IncidentList() {
     <div>
       <PageHeading>Incident list</PageHeading>
       <div className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
-        <Button to="/staff/new">Add a report</Button>
-        <Button to="/staff/summary" variant="secondary">
+        <Button to={paths('/staff/new')}>Add a report</Button>
+        <Button to={paths('/staff/summary')} variant="secondary">
           Monthly summary
         </Button>
-        <Button to="/front-desk" variant="secondary">
+        <Button to={paths('/front-desk')} variant="secondary">
           Front-desk sheet
         </Button>
       </div>
@@ -104,7 +107,7 @@ export function IncidentList() {
           </h2>
           <p className="mb-4">Add a report, or load sample data to see how this page works.</p>
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-stretch">
-            <Button to="/staff/new" variant="secondary">
+            <Button to={paths('/staff/new')} variant="secondary">
               Add a report
             </Button>
             <Button variant="secondary" onClick={loadSamples}>
@@ -127,9 +130,11 @@ export function IncidentList() {
               Remove sample data
             </Button>
           )}
-          <Button variant="quiet" onClick={() => setConfirmAll(true)}>
-            Delete all data
-          </Button>
+          {demo ? null : (
+            <Button variant="quiet" onClick={() => setConfirmAll(true)}>
+              Delete all data
+            </Button>
+          )}
         </section>
       ) : null}
       {dialog}

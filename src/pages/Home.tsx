@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { PageHeading } from '@/components/PageHeading';
 import { Sheet } from '@/components/Sheet';
 import { config } from '@/config';
+import { DEMO } from '@/content/demo';
 
 const choiceClass =
   'block rounded-sheet border-2 p-5 no-underline transition-colors sm:p-6';
@@ -36,6 +37,14 @@ export function Home() {
           </Link>
         </li>
       </ul>
+      <p className="mt-6">
+        <Link
+          to="/demo"
+          className="inline-flex min-h-12 items-center text-lg text-action underline underline-offset-4"
+        >
+          {DEMO.homeLink}
+        </Link>
+      </p>
     </Sheet>
   );
 }

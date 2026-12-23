@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { Answers } from '@/content/recovery';
 import { Button } from '@/components/Button';
+import { DEMO } from '@/content/demo';
+import { useDemo } from '@/lib/demoMode';
 import { describeMasked } from '@/lib/privacy/mask';
 import { buildReportDraft } from '@/lib/recovery/reportDraft';
 import type { ReportFacts } from '@/lib/recovery/reportDraft';
@@ -36,6 +38,7 @@ export function ReportDraftSection({
   facts: Partial<ReportFacts>;
   onFacts: (facts: Partial<ReportFacts>) => void;
 }) {
+  const demo = useDemo();
   const [open, setOpen] = useState(false);
   const { message, copy } = useCopy();
   const draft = useMemo(() => buildReportDraft(answers, facts), [answers, facts]);
@@ -123,7 +126,7 @@ export function ReportDraftSection({
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
         <Button
           variant="secondary"
-          onClick={() => copy(draft.text, 'Copying did not work here. Select the draft above and copy it yourself.')}
+          onClick={() => copy(demo ? `${DEMO.printMark}\n\n${draft.text}` : draft.text, 'Copying did not work here. Select the draft above and copy it yourself.')}
         >
           Copy report draft
         </Button>

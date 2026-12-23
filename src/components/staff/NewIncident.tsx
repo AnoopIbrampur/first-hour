@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
+import { usePaths } from '@/lib/demoMode';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
 import { maskIncidentText } from '@/lib/incidents/store';
@@ -15,6 +16,7 @@ const ids = (v: unknown): string[] =>
 export function NewIncident() {
   const { store, run, say, loaded, loadError, refreshToday } = useStaff();
   const navigate = useNavigate();
+  const paths = usePaths();
   const location = useLocation();
   const [saving, setSaving] = useState(false);
   // Read when the form opens, so a page left open overnight still offers the right day.
@@ -43,7 +45,7 @@ export function NewIncident() {
     setSaving(false);
     if (!ok) return;
     const hidden = describeMasked(masked);
-    const path = `/staff/${created}`;
+    const path = paths(`/staff/${created}`);
     say(hidden ? `Report saved. ${hidden}` : 'Report saved.', path);
     navigate(path, { replace: true });
   };
@@ -55,7 +57,7 @@ export function NewIncident() {
         <LoadProblem error={loadError}>
           <p className="mt-2">Nothing can be saved until this is fixed.</p>
         </LoadProblem>
-        <Button to="/staff" variant="secondary">
+        <Button to={paths('/staff')} variant="secondary">
           Back to the list
         </Button>
       </div>
@@ -71,7 +73,7 @@ export function NewIncident() {
           carried={carried}
           saving={saving}
           onSave={(v) => void save(v)}
-          onCancel={() => navigate('/staff')}
+          onCancel={() => navigate(paths('/staff'))}
         />
       ) : (
         <p>Loading…</p>

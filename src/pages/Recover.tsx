@@ -3,6 +3,8 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import { Button } from '@/components/Button';
 import { Sheet } from '@/components/Sheet';
 import { PlanView } from '@/components/recovery/PlanView';
+import { DEMO_ANSWERS } from '@/content/demo';
+import { useDemo, usePaths } from '@/lib/demoMode';
 import { QuestionScreen } from '@/components/recovery/QuestionScreen';
 import { pageTitle } from '@/lib/pageTitle';
 import {
@@ -23,8 +25,14 @@ type View = QuestionId | 'plan';
 const VIEWS: View[] = ['safety', 'events', 'payments', 'when', 'helper', 'plan'];
 const isView = (v: string | null): v is View => v !== null && (VIEWS as string[]).includes(v);
 
+/** The tour starts from the example answers and keeps everything in memory. */
+const exampleSession = (): RecoverySession => ({ ...emptySession(), answers: { ...DEMO_ANSWERS } });
+
 export default function Recover() {
-  const [session, setSession] = useState<RecoverySession>(loadSession);
+  // In the tour nothing is read from or written to the browser's storage.
+  const demo = useDemo();
+  const paths = usePaths();
+  const [session, setSession] = useState<RecoverySession>(() => (demo ? exampleSession() : loadSession()));
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -32,6 +40,7 @@ export default function Recover() {
   // the plan drops the mark from history, so a reload or finishing the questions never shows it.
   const [cameFromEntry, setCameFromEntry] = useState(
     () =>
+      !demo &&
       (location.state as { fromEntry?: boolean } | null)?.fromEntry === true &&
       toAnswers(loadSession().answers) !== null,
   );
@@ -40,15 +49,15 @@ export default function Recover() {
   if (seenKey !== location.key) {
     setSeenKey(location.key);
     const mark = (location.state as { fromEntry?: boolean } | null)?.fromEntry === true;
-    if (mark && toAnswers(session.answers) !== null) setCameFromEntry(true);
+    if (mark && !demo && toAnswers(session.answers) !== null) setCameFromEntry(true);
   }
   const step = params.get('step');
   const rootRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
 
   useEffect(() => {
-    saveSession(session);
-  }, [session]);
+    if (!demo) saveSession(session);
+  }, [session, demo]);
 
   const { answers } = session;
   const order = questionOrder(answers);
@@ -74,7 +83,7 @@ export default function Recover() {
     }
   }, [view, step]);
 
-  const go = useCallback((to: View) => navigate(`/recover?step=${to}`), [navigate]);
+  const go = useCallback((to: View) => navigate(paths(`/recover?step=${to}`)), [navigate, paths]);
 
   const patchAnswers = (patch: PartialAnswers) => {
     const merged: PartialAnswers = { ...session.answers, ...patch };
@@ -84,17 +93,17 @@ export default function Recover() {
   };
 
   // A link to a step that cannot be reached yet goes to the right place.
-  if (!allowed && step !== null) return <Navigate to={`/recover?step=${next}`} replace />;
-  if (step === null && view === 'plan') return <Navigate to="/recover?step=plan" replace />;
+  if (!allowed && step !== null) return <Navigate to={paths(`/recover?step=${next}`)} replace />;
+  if (step === null && view === 'plan') return <Navigate to={paths('/recover?step=plan')} replace />;
 
   const complete = toAnswers(answers);
 
   if (view === 'plan' && complete) {
     const startNew = () => {
-      clearSession();
+      if (!demo) clearSession();
       setSession(emptySession());
       setCameFromEntry(false);
-      navigate('/recover?step=safety');
+      navigate(paths('/recover?step=safety'));
     };
     return (
       <Sheet>
@@ -155,7 +164,11 @@ export default function Recover() {
           onBack={() => {
             const prev = order[order.indexOf(question) - 1];
             if (prev) go(prev);
-            else navigate('/');
+            else if (demo) {
+              // Back from the first question returns to the example plan.
+              if (toAnswers(answers) === null) setSession(exampleSession());
+              go('plan');
+            } else navigate('/');
           }}
           onContinue={(patch) => {
             const merged = patchAnswers(patch);

@@ -9,11 +9,14 @@ const Recover = lazy(() => import('@/pages/Recover'));
 const Staff = lazy(() => import('@/pages/Staff'));
 const FrontDesk = lazy(() => import('@/pages/FrontDesk'));
 const Communities = lazy(() => import('@/pages/Communities'));
+const Demo = lazy(() => import('@/pages/Demo'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
 export function App() {
   // One start per page (the first part of the address), so moving inside /staff keeps its state.
-  const page = useLocation().pathname.split('/')[1] ?? '';
+  // Each stop of the tour is its own page, so one that fails does not spoil the others.
+  const parts = useLocation().pathname.split('/');
+  const page = parts[1] === 'demo' ? `demo/${parts[2] ?? ''}` : (parts[1] ?? '');
   return (
     <ErrorBoundary>
       <Layout>
@@ -27,6 +30,7 @@ export function App() {
               <Route path="/staff/*" element={<Staff />} />
               <Route path="/front-desk" element={<FrontDesk />} />
               <Route path="/communities" element={<Communities />} />
+              <Route path="/demo/*" element={<Demo />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

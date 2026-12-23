@@ -8,9 +8,26 @@ import { Sheet } from '@/components/Sheet';
 import { rulesDetector } from '@/lib/detector';
 import type { CheckResult, InputKind } from '@/lib/detector';
 
-export default function Check() {
-  const [kind, setKind] = useState<InputKind>('message');
-  const [text, setText] = useState('');
+/** In the tour: the example to put in the form, and a way to learn what the form holds. */
+export interface ExampleText {
+  kind: InputKind;
+  text: string;
+}
+
+interface CheckProps {
+  /** A new object each time the visitor picks an example, so picking the same one again starts it over. */
+  example?: ExampleText;
+  /** Called when the visitor changes the text themselves, or clears it. */
+  onText?: (text: string) => void;
+}
+
+export default function Check({ example, onText }: CheckProps) {
+  const [kind, setKind] = useState<InputKind>(example?.kind ?? 'message');
+  const [text, setTextState] = useState(example?.text ?? '');
+  const setText = (value: string) => {
+    setTextState(value);
+    onText?.(value);
+  };
   const [outcome, setOutcome] = useState<CheckResult | null>(null);
   const [shown, setShown] = useState(0);
   const [focusSignal, setFocusSignal] = useState(0);
@@ -36,6 +53,20 @@ export default function Check() {
   useEffect(() => {
     if (stage === 'alert') panelHeading.current?.focus();
   }, [stage]);
+
+  // Picking another example fills the form and drops the old result. The danger question still comes
+  // first, unless the visitor has already been past it.
+  const [seenExample, setSeenExample] = useState(example);
+  if (example !== seenExample) {
+    setSeenExample(example);
+    if (example) {
+      setKind(example.kind);
+      setTextState(example.text);
+      setOutcome(null);
+      setFailed(false);
+      if (stage === 'form' || outcome) setStage('form');
+    }
+  }
 
   const answer = (a: DangerAnswer) => {
     setDanger(a);

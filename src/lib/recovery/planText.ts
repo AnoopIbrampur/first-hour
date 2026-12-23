@@ -2,8 +2,9 @@ import { config } from '@/config';
 import type { RecoveryPlan } from './plan';
 
 /** Plain text of the whole plan, for the copy button. */
-export function planToText(plan: RecoveryPlan, doneIds: ReadonlySet<string>): string {
-  const lines: string[] = [`${config.appName}: recovery plan`, ''];
+export function planToText(plan: RecoveryPlan, doneIds: ReadonlySet<string>, mark?: string): string {
+  const lines: string[] = mark ? [mark, ''] : [];
+  lines.push(`${config.appName}: recovery plan`, '');
   let n = 0;
   for (const group of plan.groups) {
     lines.push(group.label.toUpperCase());

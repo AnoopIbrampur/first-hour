@@ -21,11 +21,16 @@ function sourceList(plan: RecoveryPlan): string {
  * The paper version. It is hidden on screen and hides the screen version when printing.
  * Short on purpose: action, key points, phone numbers and short sources. No reasons or scripts.
  */
-export function PrintPlan({ plan, doneIds }: { plan: RecoveryPlan; doneIds: ReadonlySet<string> }) {
+export function PrintPlan({ plan, doneIds, mark }: { plan: RecoveryPlan; doneIds: ReadonlySet<string>; mark?: string }) {
   const { points, omitted } = printPoints(plan);
   const sources = sourceList(plan);
   return (
     <div className="print-sheet hidden print:block" aria-hidden="true" data-testid="print-plan">
+      {mark ? (
+        <p className="print-mark">
+          <strong>{mark}</strong>
+        </p>
+      ) : null}
       <p className="print-title">{config.appName}: what to do now</p>
       {plan.groups.map((group) => (
         <div key={group.phase} className="print-group">

@@ -32,7 +32,8 @@ async function firstLoad(page: import('@playwright/test').Page, route: string) {
 
 test('first load of every route stays small (gzip, OCR excluded)', async ({ browser }) => {
   const rows: string[] = [];
-  for (const route of routes) {
+  // The tour's stops load the real pages, so each is held to the same limit.
+  for (const route of [...routes, '/demo/plan', '/demo/check', '/demo/staff', '/demo/front-desk']) {
     const context = await browser.newContext();
     const { js, css } = await firstLoad(await context.newPage(), route);
     await context.close();

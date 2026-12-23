@@ -5,6 +5,7 @@ import { PageHeading } from '@/components/PageHeading';
 import { Sheet } from '@/components/Sheet';
 import { config } from '@/config';
 import { COMMUNITIES as t } from '@/content/communities';
+import { DEMO } from '@/content/demo';
 
 function Section({ heading, children }: { heading: string; children: ReactNode }) {
   return (
@@ -35,7 +36,12 @@ export default function Communities() {
   return (
     <Sheet>
       <PageHeading>{t.title}</PageHeading>
-      <p className="mb-10 text-ink-soft">{t.intro}</p>
+      <p className="mb-6 text-ink-soft">{t.intro}</p>
+      <div className="mb-10 flex">
+        <Button to="/demo" variant="secondary">
+          {DEMO.communitiesLink}
+        </Button>
+      </div>
 
       <Section heading={t.problem.heading}>
         {t.problem.paragraphs.map((p) => (

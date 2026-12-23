@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
+import { usePaths } from '@/lib/demoMode';
 import { QrCode } from '@/components/QrCode';
 import { Sheet } from '@/components/Sheet';
 import { config } from '@/config';
@@ -56,6 +57,7 @@ function Address({ text }: { text: string }) {
 }
 
 export default function FrontDesk() {
+  const paths = usePaths();
   // Group the steps by phase, keeping order. Numbers run on through the groups.
   const groups: { phase: Phase; first: number; steps: (typeof t.steps)[number][] }[] = [];
   t.steps.forEach((step, i) => {
@@ -109,7 +111,7 @@ export default function FrontDesk() {
                 <Address text={address} />
               </p>
               <p className="desk-screen-link print:hidden">
-                <Link to="/recover" state={{ fromEntry: true }}>
+                <Link to={paths('/recover')} state={{ fromEntry: true }}>
                   Open the plan here
                 </Link>
               </p>

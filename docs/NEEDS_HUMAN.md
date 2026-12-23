@@ -33,6 +33,22 @@ Nothing blocks the demo. The items below matter before real use.
 - Have someone reread each source page and update `checkedOn` in
   `src/content/recovery/sources.ts`. Phone numbers and pages change.
 
+## When the weekly source check opens an issue
+
+Every Monday, GitHub visits the official pages and opens an issue if a phone number is missing or a page
+changed. It cannot tell whether our wording is still right, so read the page yourself.
+
+1. Open the page named in the issue and compare it with our step.
+2. If something is wrong, correct it in `src/content/recovery/` and reprint the front-desk sheet.
+3. Update `checkedOn` for the pages you reread.
+4. Run `npm run sources:accept`, then commit `data/source-pages.json`. The issue closes at the next run.
+
+Two things it cannot do:
+
+- **Read ReportFraud.ftc.gov or IdentityTheft.gov.** Open those two yourself every three months.
+- **Keep running in a quiet project.** GitHub pauses scheduled checks in a public repository after 60
+  days without activity. To restart it: GitHub > `first-hour` > Actions > Source check > Enable workflow.
+
 ## Complete the open source notices before a commercial release
 
 The screenshot reader contains Leptonica, libpng, libjpeg, libtiff and zlib. Its package does

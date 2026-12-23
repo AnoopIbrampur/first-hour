@@ -97,3 +97,11 @@ screen. Tips marked `alwaysPrint` in `src/content/recovery/steps.ts` are never l
 on the card, not one from the message or an ad, and do not hand anything to a person who comes to
 collect it. Of 173 plans with one to three problems, 165 now leave two lines or more on Letter (28
 before). Two still need a second page, because the steps that must print do not fit on one.
+
+**D26. A weekly check watches the official pages, and a person decides.** `npm run sources` visits every
+source page and official website, looks for each phone number we print, and compares the words with the
+last time a person accepted them. It keeps short fingerprints in `data/source-pages.json`, not page text.
+When something changes it opens one GitHub issue. It never edits a step or a number, because a changed
+page needs reading. It names itself honestly and does not work around sites that refuse automatic
+visits. ReportFraud.ftc.gov and IdentityTheft.gov build their pages in the browser, so a person has to
+check those two.

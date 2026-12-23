@@ -12,6 +12,9 @@ https://anoopibrampur.github.io/first-hour/
   measures the same height. Firefox and a real printer have not been tried.
 - **Demo tour:** at `/demo`. Four stops on the real pages with a made-up story. Browser tests confirm
   that it leaves a saved plan and saved reports unchanged. No one outside the project has tried it.
+- **Source check:** every Monday, GitHub looks for our 14 phone numbers on the official pages and for
+  changed words. It opens an issue when a person should look. ReportFraud.ftc.gov and IdentityTheft.gov
+  cannot be read this way and need checking by hand.
 - **Work for people:** see `NEEDS_HUMAN.md`.
 - **To resume:** read `CLAUDE.md`, `SAFETY.md` and this file, then run `npm install` and
   `npm run check`.

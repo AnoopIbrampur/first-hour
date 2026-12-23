@@ -65,6 +65,8 @@ npm run dev
 | `npm run check` | Lint, types, unit tests and build |
 | `npm run e2e` | Browser tests, including accessibility (first: `npx playwright install chromium`) |
 | `npm run evaluate -- dev` | Scores the checker on the development messages |
+| `npm run sources` | Visits the official pages and looks for phone numbers or words that changed |
+| `npm run sources:accept` | Records the pages as they are now, after a person has reread them |
 
 ## Where things are
 
@@ -77,6 +79,7 @@ npm run dev
 | `src/lib/detector` | Warning-sign rules, behind a `Detector` interface |
 | `src/lib/incidents` | Browser storage for staff records, behind an `IncidentStore` interface |
 | `src/lib/privacy` | Hides card, Social Security and account numbers, codes and passwords |
+| `scripts/sources` | The weekly check of official pages and phone numbers |
 | `docs/SAFETY.md` | The rules that outrank every feature |
 | `docs/DECISIONS.md` | Choices made, and why |
 | `docs/NEEDS_HUMAN.md` | What a person still has to do |

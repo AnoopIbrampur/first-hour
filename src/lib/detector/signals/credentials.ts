@@ -1,0 +1,75 @@
+import type { Signal } from '../types';
+import { CL, g } from './shared';
+
+const CODE_NOUN = String.raw`(?:code|codes|passcode|passcodes|pin|otp|one[- ]time (?:code|pass\w*|pin|password)|verification (?:code|number)|security code|confirmation (?:code|number)|auth\w* code)`;
+
+/**
+ * Credentials group. A code that is DELIVERED ("Your code is 123456") is normal. A REQUEST
+ * to read, send or enter a code, password or PIN is what scammers need to take over an
+ * account. Negated requests ("we will never ask for your code") are dropped by the matcher.
+ */
+export const credentialsSignals: Signal[] = [
+  {
+    id: 'code_request',
+    group: 'credentials',
+    title: 'Asks you to read out or send a code',
+    explanation: 'Real companies never ask you to read a code back to them. A code lets someone into your account.',
+    weight: 0.9,
+    hard: true,
+    patterns: g(
+      String.raw`\b(?:read|tell|give|send|share|provide|forward|repeat|say|spell|relay)(?:ing)?\s+(?:me|us|him|her|them|that|this|those|these|the|your|any|it|over)\b${CL}{0,35}?\b${CODE_NOUN}\b`,
+      String.raw`\btext\s+(?:me|us|him|her|them|it)\b${CL}{0,35}?\b${CODE_NOUN}\b`,
+      String.raw`\b(?:reply|respond)\s+with\b${CL}{0,35}?\b${CODE_NOUN}\b`,
+      String.raw`\b(?:enter|confirm|verify|need|needs|want|wants|wanted|needed)\b${CL}{0,35}?\b(?:the|your|that|this|those|these|a)\s+(?:\w+[- ]digit\s+)?${CODE_NOUN}\b`,
+      String.raw`\bask(?:s|ed|ing)?\b(?:\s+\w+)?\s+for\b${CL}{0,25}?\b${CODE_NOUN}\b`,
+      String.raw`\b(?:read|tell|give|send)\s+(?:me|him|her|them)\s+(?:the\s+)?(?:\w+[- ]digit\s+)?${CODE_NOUN}\b`,
+    ),
+  },
+  {
+    id: 'password_request',
+    group: 'credentials',
+    title: 'Asks for a password, PIN or bank login',
+    explanation: 'No real company asks you to send or type your password or PIN into a message or a link.',
+    weight: 0.9,
+    hard: true,
+    patterns: g(
+      String.raw`\b(?:read|tell|give|send|share|provide|reply with|respond with|enter|type|submit|confirm|verify|need|needs|want|wants|wanted|needed|require|requires|required|sign in with|sign-in with|log ?in(?: again)? with|login with|use|asks? for|asked for|asking for)\b${CL}{0,40}?\b(?:your|the|my|his|her)\s+(?:[a-z']+\s+){0,3}?(?:password|passcode|pin(?: number)?|login (?:details|info\w*|credentials)|credentials|bank login|log-?in|security answers?)\b`,
+      String.raw`\b(?:submit|send|enter|provide)\s+your\s+bank\s+login\b`,
+    ),
+  },
+  {
+    id: 'card_digits_request',
+    group: 'credentials',
+    title: 'Asks for the numbers on your card',
+    explanation: 'No one who really works for your card company needs the code on the back of your card.',
+    weight: 0.9,
+    hard: true,
+    patterns: g(
+      String.raw`\b(?:give|read|tell|send|provide|need|needs|confirm|enter)\b${CL}{0,50}?\b(?:three|3)\s+digits\b`,
+      String.raw`\b(?:cvv|cvc)\b${CL}{0,25}?\b(?:back|card|number)\b`,
+    ),
+  },
+  {
+    id: 'id_details_request',
+    group: 'credentials',
+    title: 'Asks for personal or bank details',
+    explanation: 'Asking for a Social Security, Medicare or bank number by message or phone is a warning sign.',
+    weight: 0.55,
+    patterns: g(
+      String.raw`\b(?:confirm|send|provide|give|reply(?: to this \w+)? with|text|need|needs|verify|update|submit|enter|share|read|require[sd]?|wanted|wants|asked? for|asks for)\b${CL}{0,60}?\b(?:social security(?: number| no\.?)?|ssn|medicare (?:number|card number|id)|(?:bank|checking|savings)\s+account(?: number)?|routing number|account number|full account|date of birth|dob|card number|credit card(?: number)?|debit card(?: number)?|photo of your (?:id|license|passport)|driver's licen[sc]e|bank (?:details|information))`,
+      String.raw`\b(?:with|by)\s+(?:a\s+)?(?:credit |debit )?card number\b`,
+      String.raw`\bmedicare number\b${CL}{0,20}?\b(?:and|or)\b${CL}{0,20}?\b(?:date of birth|bank|account)`,
+    ),
+  },
+  {
+    id: 'personal_info_call',
+    group: 'credentials',
+    kind: 'call',
+    title: 'Asks for personal details about residents',
+    explanation: 'A caller asking for phone numbers or details of other people is a warning sign.',
+    weight: 0.45,
+    patterns: g(
+      String.raw`\b(?:asked|asks|asking|wanted|wants|needed|needs|requested)\b${CL}{0,12}?\bfor\b${CL}{0,30}?\b(?:phone numbers?|cell(?: ?phone)? numbers?|home addresses|addresses|emergency contacts?|personal (?:information|details)|full names?)\b`,
+    ),
+  },
+];

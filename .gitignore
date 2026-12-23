@@ -13,3 +13,4 @@ blob-report
 .claude/launch.json
 .playwright-mcp
 public/ocr
+public/licenses

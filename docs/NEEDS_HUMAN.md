@@ -25,3 +25,12 @@ Nothing blocks the demo. The items below matter before real use.
 
 - Have someone reread each source page and update `checkedOn` in
   `src/content/recovery/sources.ts`. Phone numbers and pages change.
+
+## Complete the open source notices before a commercial release
+
+The screenshot reader contains Leptonica, libpng, libjpeg, libtiff and zlib. Its package does
+not include their notice texts, and the English language data package names MIT without a
+licence file. Both gaps are stated in `public/licenses.txt`. Before selling the product:
+
+1. Copy each notice from that project's official repository into `public/licenses/`.
+2. Have whoever handles your legal work confirm the list.

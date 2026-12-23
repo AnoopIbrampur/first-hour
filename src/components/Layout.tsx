@@ -84,6 +84,16 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-[65rem] text-lg text-ink-soft">
           <p>{config.demoNotice}</p>
           <p>{config.privacyNotice}</p>
+          <p>
+            <a
+              href={`${import.meta.env.BASE_URL}licenses.txt`}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex min-h-12 items-center text-action underline underline-offset-4"
+            >
+              Open source notices<span className="sr-only"> (opens a new tab)</span>
+            </a>
+          </p>
         </div>
       </footer>
     </div>

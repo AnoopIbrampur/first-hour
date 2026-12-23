@@ -25,6 +25,25 @@ for (const [src] of files) {
     process.exit(1);
   }
 }
+// Licence texts that ship with the build, taken only from files in node_modules.
+const licenseOut = join(root, 'public', 'licenses');
+const nm = join(root, 'node_modules');
+const licenses = [
+  [join(nm, 'tesseract.js', 'dist', 'worker.min.js.LICENSE.txt'), 'worker.min.js.LICENSE.txt'],
+  [join(nm, 'tesseract.js', 'LICENSE.md'), 'tesseract.js-LICENSE.md'],
+  [join(nm, 'tesseract.js-core', 'LICENSE'), 'tesseract.js-core-LICENSE.txt'],
+  [join(nm, '@fontsource-variable', 'atkinson-hyperlegible-next', 'LICENSE'), 'atkinson-hyperlegible-next-OFL.txt'],
+];
+for (const [src] of licenses) {
+  if (!existsSync(src)) {
+    console.error(`copy-ocr-assets: missing licence ${src}. Run npm install.`);
+    process.exit(1);
+  }
+}
+rmSync(licenseOut, { recursive: true, force: true });
+mkdirSync(licenseOut, { recursive: true });
+for (const [src, name] of licenses) copyFileSync(src, join(licenseOut, name));
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const [src, name] of files) copyFileSync(src, join(out, name));

@@ -1,0 +1,38 @@
+Open source notices
+
+This site is a static page. It runs the screenshot reader and shows text in your
+browser. Nothing you type or add is sent anywhere. The parts below ship with this
+site. The full text of each licence is a file on this site, under /licenses/ (next to
+this page), copied from the package it belongs to when the site was built.
+
+1. Tesseract.js 7.0.0
+   What it is: the screenshot reader (browser code and its worker script).
+   Licence: Apache License 2.0.
+   Full text: licenses/tesseract.js-LICENSE.md
+   Notices for the code bundled inside the worker script (buffer, ieee754,
+   regenerator-runtime, zlib.js): licenses/worker.min.js.LICENSE.txt
+
+2. Tesseract.js-core 7.0.0
+   What it is: the Tesseract text reader compiled to WebAssembly.
+   Licence: Apache License 2.0.
+   Full text: licenses/tesseract.js-core-LICENSE.txt
+   Note: the core is built from Tesseract OCR and also contains other libraries:
+   Leptonica, libpng, libjpeg, libtiff and zlib. Each of those has its own licence
+   and copyright notice. The package that supplies the core, tesseract.js-core, does
+   not include the texts of those notices, so they are not reproduced here. They are
+   listed so you can find them at the projects' own sites.
+
+3. @tesseract.js-data/eng 1.0.0
+   What it is: the English language data the reader uses (eng.traineddata.gz).
+   Licence named by the package: MIT.
+   The package does not include a licence file, so there is no licence text on this
+   site for it. Its package.json names the MIT licence and the repository
+   https://github.com/naptha/tessdata.
+
+4. Atkinson Hyperlegible Next, from @fontsource-variable/atkinson-hyperlegible-next
+   5.3.1
+   What it is: the typeface used for all text on this site.
+   Licence: SIL Open Font License 1.1.
+   Full text: licenses/atkinson-hyperlegible-next-OFL.txt
+   Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
+   (https://github.com/googlefonts/atkinson-hyperlegible-next).

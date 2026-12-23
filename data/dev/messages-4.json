@@ -1,0 +1,982 @@
+[
+ {
+  "id": "val4-001",
+  "label": "scam",
+  "kind": "call",
+  "category": "bank_safe_account",
+  "text": "Mum rang me in a state. Somebody from 'Barclays security' told her the money in her current account wasnt safe and she had to transfer it into a new account in her own name that he would set up while she stayed on the line. He knew her maiden name."
+ },
+ {
+  "id": "val4-002",
+  "label": "scam",
+  "kind": "message",
+  "category": "bank_safe_account",
+  "text": "URGENT from your bank's Cyber Unit: Your online profile has been compromised. Our team has opened a shield account for you. Move funds there tonight and tell no one, even bank employees may be involved. Ask for Agent Ellis 555-0121."
+ },
+ {
+  "id": "val4-003",
+  "label": "scam",
+  "kind": "call",
+  "category": "bank_safe_account",
+  "text": "Gentleman at the counter asked to wire 18,000 and when I asked what for he whispered that the 'FBI cyber division' was on his phone and he couldn't discuss it. He was holding the phone to his chest."
+ },
+ {
+  "id": "val4-004",
+  "label": "scam",
+  "kind": "call",
+  "category": "courier",
+  "text": "Caller said he was with FedEx and a parcel under my name had been found with passports and cash in it at the border. He transferred me to a 'federal agent' who said I'd be investigated unless I proved my innocence."
+ },
+ {
+  "id": "val4-005",
+  "label": "scam",
+  "kind": "message",
+  "category": "courier",
+  "text": "DHL: We could not deliver, customs duty of 14.50 unpaid on item from Shenzhen. Settle within 24h dhl-clearance.example/duty"
+ },
+ {
+  "id": "val4-006",
+  "label": "scam",
+  "kind": "call",
+  "category": "courier",
+  "text": "my aunt says a young man came by to pick up an envelope for the 'insurance claim' and she handed over 4000 in an old biscuit tin. she thought the claims office had sent him."
+ },
+ {
+  "id": "val4-007",
+  "label": "scam",
+  "kind": "call",
+  "category": "tech_support",
+  "text": "Phone rang, a man with a strong accent said my Windows licence had expired and they'd deactivate my PC today. He asked me to open eventviewer and read him the red errors. Then he wanted 299 for lifetime protection."
+ },
+ {
+  "id": "val4-008",
+  "label": "scam",
+  "kind": "message",
+  "category": "tech_support",
+  "text": "Your Norton subscription of 399.99 has been renewed. If you didn't authorize this call 555-0167 to cancel and get an instant refund."
+ },
+ {
+  "id": "val4-009",
+  "label": "scam",
+  "kind": "call",
+  "category": "tech_support",
+  "text": "Our resident Doris got a call from 'Geek Squad' about a charge on her card for a virus plan. He told her to download AnyDesk so he could cancel it. Staff stopped her before she typed her bank password."
+ },
+ {
+  "id": "val4-010",
+  "label": "scam",
+  "kind": "call",
+  "category": "codes",
+  "text": "A lady rang about my Venmo and said somebody was trying to sign in. Asked me to confirm the verification code sent to me. I read it out. Now my account is empty, 600 gone."
+ },
+ {
+  "id": "val4-011",
+  "label": "scam",
+  "kind": "message",
+  "category": "codes",
+  "text": "Sorry wrong number but can you tell me the code that was just sent? it's for my google account verification, I put the wrong digit on my phone"
+ },
+ {
+  "id": "val4-012",
+  "label": "scam",
+  "kind": "call",
+  "category": "codes",
+  "text": "Hello this is your bank's voice system. To cancel the transfer of 900 to Angela M, enter the 8 digit one-time passcode you just received followed by the hash key."
+ },
+ {
+  "id": "val4-013",
+  "label": "scam",
+  "kind": "call",
+  "category": "family_emergency",
+  "text": "Hi, I'm calling about your granddaughter Kayla. She's been in an accident, she's fine but she hit a pregnant woman and I'm her attorney. Court needs 7,000 right now for the other party to not press charges."
+ },
+ {
+  "id": "val4-014",
+  "label": "scam",
+  "kind": "message",
+  "category": "family_emergency",
+  "text": "Grandad, I lost my passport in Spain and need money to get home. Please send 900 via Western Union, name of the guy helping me is below."
+ },
+ {
+  "id": "val4-015",
+  "label": "scam",
+  "kind": "call",
+  "category": "family_emergency",
+  "text": "she said 'Grandma its me' and my wife said 'Emily?' and the voice just said yes. then it was a whole story about a drunk driving arrest and a bail bondsman to be paid by courier. My wife was already looking for her purse."
+ },
+ {
+  "id": "val4-016",
+  "label": "scam",
+  "kind": "message",
+  "category": "new_number",
+  "text": "Hi Auntie, I changed phones, please delete my old number. Could you do me a quick favour, I'm trying to pay my landlord and my bank app has a daily limit. Can you send me the money and I'll pay you back tomorrow?"
+ },
+ {
+  "id": "val4-017",
+  "label": "scam",
+  "kind": "call",
+  "category": "new_number",
+  "text": "Phone call: 'Hi it's your son, my number is different, I've lost my phone, listen can you wire 800 for a parking fine so I don't lose my car.' Voice had a cold I thought."
+ },
+ {
+  "id": "val4-018",
+  "label": "scam",
+  "kind": "message",
+  "category": "new_number",
+  "text": "Mom it's your daughter on my friend's phone. Mine is dead, I can't log into anything. Can you pay my electric bill with your card then message me the confirmation?"
+ },
+ {
+  "id": "val4-019",
+  "label": "scam",
+  "kind": "message",
+  "category": "romance",
+  "text": "Hi Ruth, I know we only talk on the app but I feel like I've known you a lifetime. I'm in trouble, my gold shipment is stuck in customs. If you can send 3,000 for the lawyer I'll put your name on the inheritance."
+ },
+ {
+  "id": "val4-020",
+  "label": "scam",
+  "kind": "call",
+  "category": "romance",
+  "text": "Mrs. Beaumont's friend overseas, who she's never met, has asked her for money for his daughter's surgery five times now. She said it's not her business who she lends to but she has run out of savings."
+ },
+ {
+  "id": "val4-021",
+  "label": "scam",
+  "kind": "message",
+  "category": "romance",
+  "text": "my love please purchase steam cards, the funds will go to my sons school in Ghana. I cannot use my own card now because of the war."
+ },
+ {
+  "id": "val4-022",
+  "label": "scam",
+  "kind": "message",
+  "category": "investment",
+  "text": "Retired teachers: our 'Sun Fund' pays 12 percent monthly, guaranteed by a retired Wall Street trader. Send your first 2,500 deposit to open your portfolio. Dont wait, a friend referred you."
+ },
+ {
+  "id": "val4-023",
+  "label": "scam",
+  "kind": "call",
+  "category": "investment",
+  "text": "he kept saying, mr hanley, this is a once in a decade chance, gold is going to triple, I'll send a courier to collect your coins and keep them in the vault. Mr Hanley agreed to give him his ira statement."
+ },
+ {
+  "id": "val4-024",
+  "label": "scam",
+  "kind": "message",
+  "category": "investment",
+  "text": "Tracking your performance dashboard: you earned 4,300 this week! Withdraw by paying a 12 percent tax to unlock funds. alpha-trade.example/withdraw"
+ },
+ {
+  "id": "val4-025",
+  "label": "scam",
+  "kind": "message",
+  "category": "crypto",
+  "text": "Your Ledger wallet needs urgent firmware update. Enter your 24 word recovery phrase at ledger-update.example to avoid losing access."
+ },
+ {
+  "id": "val4-026",
+  "label": "scam",
+  "kind": "call",
+  "category": "crypto",
+  "text": "Man on the phone said he'd help my father recover the bitcoin he lost in an earlier scam, for a 3,000 recovery fee up front. My dad lost 9k earlier this year."
+ },
+ {
+  "id": "val4-027",
+  "label": "scam",
+  "kind": "message",
+  "category": "crypto",
+  "text": "Hello sir the government has given you a refund of 1,900 in USDT. Please send 50 in gas fees to this wallet address to receive it."
+ },
+ {
+  "id": "val4-028",
+  "label": "scam",
+  "kind": "call",
+  "category": "gift_cards",
+  "text": "The man told Cora her computer had a virus, then said her bank was involved and she should buy Target cards 'to prove the funds are hers' and scratch off the backs for him over the phone. She bought 8 cards."
+ },
+ {
+  "id": "val4-029",
+  "label": "scam",
+  "kind": "message",
+  "category": "gift_cards",
+  "text": "Hi, it's Mike from accounting. I'm at a vendor meeting and my card is declined. Can you pick up 5 Amazon cards? Take a photo of the codes and text me. Don't call, in a meeting."
+ },
+ {
+  "id": "val4-030",
+  "label": "scam",
+  "kind": "call",
+  "category": "gift_cards",
+  "text": "Police told my father they had arrested someone with his identity and he needed to read them numbers off the vanilla cards 'for evidence'. Dad is a retired accountant, I'm still shocked."
+ },
+ {
+  "id": "val4-031",
+  "label": "scam",
+  "kind": "message",
+  "category": "parcel_toll",
+  "text": "Hello. Your delivery is awaiting address confirmation. Tap the link to avoid return: parcel-point-uk.example. Fee 0.99"
+ },
+ {
+  "id": "val4-032",
+  "label": "scam",
+  "kind": "message",
+  "category": "parcel_toll",
+  "text": "NJ Turnpike: We have not received payment of your outstanding toll. Pay now to avoid 3x fees: turnpike-pay.example"
+ },
+ {
+  "id": "val4-033",
+  "label": "scam",
+  "kind": "call",
+  "category": "parcel_toll",
+  "text": "Recorded voice told me my Amazon package had a failed delivery attempt and to say 'yes' to get it rescheduled, then somebody came on asking for the card number I used."
+ },
+ {
+  "id": "val4-034",
+  "label": "scam",
+  "kind": "call",
+  "category": "government",
+  "text": "A woman from Medicare called to say they were issuing a new plastic card with a chip, free, and just needed me to confirm my bank account so they could 'deposit the 200 credit'. She had my address right."
+ },
+ {
+  "id": "val4-035",
+  "label": "scam",
+  "kind": "message",
+  "category": "government",
+  "text": "HMRC: you're due a tax rebate of 612.40. Click to claim. hmrc-refund.example"
+ },
+ {
+  "id": "val4-036",
+  "label": "scam",
+  "kind": "call",
+  "category": "government",
+  "text": "They said my social security benefit is being cut and the only way to keep it is to verify my banking directly by giving them my account and pin. Said they would call back in 20 minutes with the card."
+ },
+ {
+  "id": "val4-037",
+  "label": "scam",
+  "kind": "call",
+  "category": "warrant",
+  "text": "Voice says there's a federal warrant for me, that I've been linked to drug trafficking out of Mexico. Said to go to the post office and get a money order so a US marshal can verify my innocence."
+ },
+ {
+  "id": "val4-038",
+  "label": "scam",
+  "kind": "message",
+  "category": "warrant",
+  "text": "FINAL NOTICE from US Marshals: arrest warrant for failing to appear. To avoid arrest, call Deputy Rollins at 555-0173 and settle your fine."
+ },
+ {
+  "id": "val4-039",
+  "label": "scam",
+  "kind": "call",
+  "category": "warrant",
+  "text": "man says court summons has been issued for tax evasion by the 'income tax department'. wants a payment through a payment link within an hour or police will arrive."
+ },
+ {
+  "id": "val4-040",
+  "label": "scam",
+  "kind": "call",
+  "category": "utility",
+  "text": "Hello it's Con Edison. Your meter reading shows a large discrepancy and we will cut your service in 30 minutes unless you pay 480 using Cash App. We'll send an agent to check, then."
+ },
+ {
+  "id": "val4-041",
+  "label": "scam",
+  "kind": "message",
+  "category": "utility",
+  "text": "BT Openreach: your broadband will be suspended on Friday for non-payment. Update your details here bt-pay-now.example to continue service."
+ },
+ {
+  "id": "val4-042",
+  "label": "scam",
+  "kind": "call",
+  "category": "utility",
+  "text": "A gentleman asked to come into my flat to check my gas meter, and also said I was owed a 150 credit that he could give me in cash if I turned off the alarm and showed my purse. I said no. He kept asking."
+ },
+ {
+  "id": "val4-043",
+  "label": "scam",
+  "kind": "message",
+  "category": "prize",
+  "text": "You have been randomly chosen to receive a 1,000 Walmart gift card. Confirm shipping details and a small handling fee of 2.95. wm-rewards.example"
+ },
+ {
+  "id": "val4-044",
+  "label": "scam",
+  "kind": "call",
+  "category": "prize",
+  "text": "They said I won second prize in the national lottery, a Spanish one I've never entered. To get the money I just needed to wire the tax in Euros and give them my passport number."
+ },
+ {
+  "id": "val4-045",
+  "label": "scam",
+  "kind": "call",
+  "category": "prize",
+  "text": "A woman called and said I won a Mercedes in a draw. But to release it I need to pay 1,100 in registration. I said send me a letter. She said not possible, today only."
+ },
+ {
+  "id": "val4-046",
+  "label": "scam",
+  "kind": "message",
+  "category": "refund_overpayment",
+  "text": "Your Amazon order was double charged. A refund of 389 is pending. To receive it please download the support tool and call 555-0128."
+ },
+ {
+  "id": "val4-047",
+  "label": "scam",
+  "kind": "call",
+  "category": "refund_overpayment",
+  "text": "My phone company called to refund 70 pounds, but then it showed 700 in my account and the man begged me to send the rest back by buying vouchers or he'd be sacked for the typo."
+ },
+ {
+  "id": "val4-048",
+  "label": "scam",
+  "kind": "message",
+  "category": "refund_overpayment",
+  "text": "Hello, I overpaid you for the sofa by sending 2,000 instead of 200. Please wire back 1,800 asap, I'll send you the cheque. The bank is slow."
+ },
+ {
+  "id": "val4-049",
+  "label": "scam",
+  "kind": "message",
+  "category": "fake_invoice",
+  "text": "Subscription renewal: McAfee Total Protection 349.99 charged. Call 555-0105 to dispute within 24 hrs."
+ },
+ {
+  "id": "val4-050",
+  "label": "scam",
+  "kind": "call",
+  "category": "fake_invoice",
+  "text": "Caller told our secretary we owed the copier lease company 2,100 and 'John from your finance office' had approved it by phone. There is no John. He sounded like he knew our office layout."
+ },
+ {
+  "id": "val4-051",
+  "label": "scam",
+  "kind": "message",
+  "category": "fake_invoice",
+  "text": "Please see attached invoice from Lighthouse Roofing for the work discussed. Payment due by Friday into the account below: sort 20-00-00. We changed banks recently."
+ },
+ {
+  "id": "val4-052",
+  "label": "scam",
+  "kind": "message",
+  "category": "job",
+  "text": "Hiring personal assistants for senior executives. 450 weekly, remote. Equipment will be sent by check. Reply with your name, address and SSN to begin."
+ },
+ {
+  "id": "val4-053",
+  "label": "scam",
+  "kind": "call",
+  "category": "job",
+  "text": "Man interviewed my aunt on Telegram, said she got the typing job, and then needed 85 for the software licence in vouchers. After that a second payment for 'security training'."
+ },
+ {
+  "id": "val4-054",
+  "label": "scam",
+  "kind": "message",
+  "category": "job",
+  "text": "Package inspector needed. You'll receive parcels at home and forward them abroad. Pay 28 per parcel. Apply: ship-assist.example"
+ },
+ {
+  "id": "val4-055",
+  "label": "scam",
+  "kind": "message",
+  "category": "blackmail",
+  "text": "We know about your affair. We have texts and photos. Send 3,500 in Bitcoin or we send them to your wife, your boss and church. You have 3 days."
+ },
+ {
+  "id": "val4-056",
+  "label": "scam",
+  "kind": "call",
+  "category": "blackmail",
+  "text": "Caller claimed my late husband owed money to a business and said they would visit and make trouble at my grandchildren's school if I did not pay 5,000 cash."
+ },
+ {
+  "id": "val4-057",
+  "label": "scam",
+  "kind": "message",
+  "category": "blackmail",
+  "text": "i have a video of u. u have 24 hrs to send 800 or ur family sees it. dont tell anyone"
+ },
+ {
+  "id": "val4-058",
+  "label": "scam",
+  "kind": "call",
+  "category": "charity_favour",
+  "text": "The voice said it was Father Michael on a retreat, said his card stopped working and could I pay a florist in the parish's name, 600 by Zelle, he'd repay on his return. He sounded off."
+ },
+ {
+  "id": "val4-059",
+  "label": "scam",
+  "kind": "message",
+  "category": "charity_favour",
+  "text": "Hello this is Tom from your son's company. He asked me to message you. He needs you to buy him some store gift cards for a client, he's in meetings. Keep it quiet till the surprise."
+ },
+ {
+  "id": "val4-060",
+  "label": "scam",
+  "kind": "call",
+  "category": "charity_favour",
+  "text": "Woman from 'Children's Cancer Relief' called three times in a day pushing for a monthly pledge of 100 by phone, wouldn't send a pamphlet or give a charity number."
+ },
+ {
+  "id": "val4-061",
+  "label": "scam",
+  "kind": "call",
+  "category": "door_to_door",
+  "text": "Two men said they were from the council and had to check the smoke alarms in my bedroom. One went upstairs while the other asked about my savings and whether my husband was still alive."
+ },
+ {
+  "id": "val4-062",
+  "label": "scam",
+  "kind": "message",
+  "category": "door_to_door",
+  "text": "Neighbourhood watch note: a man with a clipboard knocked at no. 6 selling 'free' solar panels, took photo ID and a signed form. Beware."
+ },
+ {
+  "id": "val4-063",
+  "label": "scam",
+  "kind": "call",
+  "category": "door_to_door",
+  "text": "Man at the door said her car had been hit by his van and he'd settle for cash, 300 right now. No police needed, he was in a hurry. My mother just wanted him to leave."
+ },
+ {
+  "id": "val4-064",
+  "label": "scam",
+  "kind": "message",
+  "category": "phishing",
+  "text": "Hello, your bank's mobile security certificate has expired. Download the new certificate from the link to keep banking. secure-cert.example"
+ },
+ {
+  "id": "val4-065",
+  "label": "scam",
+  "kind": "call",
+  "category": "phishing",
+  "text": "The man said Chase flagged my Zelle and he needed to read me the email from the bank and I should type in the password on the real login page from his link while on the phone. I stopped halfway."
+ },
+ {
+  "id": "val4-066",
+  "label": "scam",
+  "kind": "call",
+  "category": "deed",
+  "text": "They said I'm eligible for a free review of my reverse mortgage and a government grant. I only need to sign a few forms they send by courier. Later my son noticed the signature page transferred the house."
+ },
+ {
+  "id": "val4-067",
+  "label": "scam",
+  "kind": "message",
+  "category": "deed",
+  "text": "FINAL NOTICE of property tax lien. Pay immediate fee of 750 to remove lien from deed. Rushed Records Dept, 555-0111"
+ },
+ {
+  "id": "val4-068",
+  "label": "scam",
+  "kind": "call",
+  "category": "deed",
+  "text": "Caller told 91 year old neighbor she was behind on her title insurance and needed to send 1,250 to avoid losing the house. He even quoted her lot number."
+ },
+ {
+  "id": "val4-069",
+  "label": "scam",
+  "kind": "message",
+  "category": "rental_marketplace",
+  "text": "Apartment still available! I'm a missionary and out of the country so keys will be mailed once the deposit and first months rent are paid via Cash App. See pictures here."
+ },
+ {
+  "id": "val4-070",
+  "label": "scam",
+  "kind": "call",
+  "category": "rental_marketplace",
+  "text": "My sister sold a dining set on Facebook, buyer said he'd pay by Zelle but it needed 'business upgrade' so asked her to pay 250 first to unlock it. She did, then he vanished."
+ },
+ {
+  "id": "val4-071",
+  "label": "scam",
+  "kind": "message",
+  "category": "rental_marketplace",
+  "text": "Kitten for adoption free, only need cost of shipping and vet certificate 220. Contact Mrs Hill via email, can't take calls."
+ },
+ {
+  "id": "val4-072",
+  "label": "scam",
+  "kind": "message",
+  "category": "health_products",
+  "text": "Seniors: Lose belly fat with this weird trick Dr Oz hates. Free trial, just pay 4.95 shipping. Subscription terms inside."
+ },
+ {
+  "id": "val4-073",
+  "label": "scam",
+  "kind": "call",
+  "category": "health_products",
+  "text": "A man called to say that I qualify for a free genetic cancer screening kit through Medicare and asked me to confirm my Medicare number and a bit of cheek swab sent to my address."
+ },
+ {
+  "id": "val4-074",
+  "label": "scam",
+  "kind": "call",
+  "category": "health_products",
+  "text": "She sold dad a 'hearing breakthrough' device for 1,800 on a phone call then billed him monthly after, said the doctor hadn't been consulted since she was at the 'clinic'."
+ },
+ {
+  "id": "val4-075",
+  "label": "scam",
+  "kind": "message",
+  "category": "government",
+  "text": "Medicare alert: your benefits will be suspended. Verify now by sending your Medicare number and bank details to this agent. 555-0149"
+ },
+ {
+  "id": "val4-076",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank",
+  "text": "Hi Mr. Ortega, it's Lena at the bank. The cashier's check you ordered is ready for pickup. Please bring photo ID. Nothing needed from you before then."
+ },
+ {
+  "id": "val4-077",
+  "label": "genuine",
+  "kind": "message",
+  "category": "bank",
+  "text": "Your monthly statement from Credit Union West is ready. Log in through the official app. We will never ask for your PIN by message."
+ },
+ {
+  "id": "val4-078",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank",
+  "text": "I called the bank myself after getting a strange text. The teller said it was a scam, confirmed no problem on my account, and told me to delete it. Good to know."
+ },
+ {
+  "id": "val4-079",
+  "label": "genuine",
+  "kind": "message",
+  "category": "courier",
+  "text": "Your Chewy order is on the way, driver Ahmed will leave it by the door. No signature required. Track through your account."
+ },
+ {
+  "id": "val4-080",
+  "label": "genuine",
+  "kind": "call",
+  "category": "courier",
+  "text": "Hi, Amazon driver here, I'm at the front gate but it's locked. Can you buzz me in or should I leave the box with security? The package is for apartment 4B."
+ },
+ {
+  "id": "val4-081",
+  "label": "genuine",
+  "kind": "call",
+  "category": "courier",
+  "text": "Desk staff: the flowers from your son are here at the lobby. They said no payment is due, delivery is already paid. Come down whenever."
+ },
+ {
+  "id": "val4-082",
+  "label": "genuine",
+  "kind": "call",
+  "category": "tech_support",
+  "text": "Hello Mum, it's Neil. I'm going to drive over Saturday and fix the printer, and I'll show you how to use the new tablet. I know the password already, no need to give me anything."
+ },
+ {
+  "id": "val4-083",
+  "label": "genuine",
+  "kind": "message",
+  "category": "tech_support",
+  "text": "Reminder from the Computer Club: Wednesday 2pm in the library. We will practice sending email and spotting scam messages. Free tea."
+ },
+ {
+  "id": "val4-084",
+  "label": "genuine",
+  "kind": "message",
+  "category": "tech_support",
+  "text": "Hi Grandpa, I sent a screen sharing invite to your email, just open it when we're on the phone, I'm helping you with the photos. Call me when you're ready."
+ },
+ {
+  "id": "val4-085",
+  "label": "genuine",
+  "kind": "call",
+  "category": "codes",
+  "text": "Hi it's the doctor's receptionist. You will get a text soon with a link for the new patient portal. It only works if you are signed up already. I'm not asking for any code over the phone."
+ },
+ {
+  "id": "val4-086",
+  "label": "genuine",
+  "kind": "message",
+  "category": "codes",
+  "text": "Your Uber verification code is 5521. Never share this code with anyone, Uber will never ask you for it."
+ },
+ {
+  "id": "val4-087",
+  "label": "genuine",
+  "kind": "call",
+  "category": "codes",
+  "text": "my daughter called to say she is sending me a code to put in the new door lock so the cleaner can come, she'll read it over the phone and I key it in myself. Fine by me."
+ },
+ {
+  "id": "val4-088",
+  "label": "genuine",
+  "kind": "call",
+  "category": "family_emergency",
+  "text": "Dad, it's Mia. I'm at the ER with Jacob, he has a fever, nothing serious. Can you keep Sophie tonight? I'll call you after the doctor sees him."
+ },
+ {
+  "id": "val4-089",
+  "label": "genuine",
+  "kind": "message",
+  "category": "family_emergency",
+  "text": "Nan, Aunt Pat fell and has a sprained ankle, I took her to urgent care, she is laughing about it. Will call when we get home. She said not to worry."
+ },
+ {
+  "id": "val4-090",
+  "label": "genuine",
+  "kind": "message",
+  "category": "family_emergency",
+  "text": "Grandpa my bike got a flat tire. Can you come get me from school at 4? Not an emergency just cant ride home. Thank you!"
+ },
+ {
+  "id": "val4-091",
+  "label": "genuine",
+  "kind": "call",
+  "category": "new_number",
+  "text": "Hi Mrs. Kim, it's your pharmacist. We've moved the shop to a new phone, 555-0130, same hours. Your refill is ready, your co-pay is the usual."
+ },
+ {
+  "id": "val4-092",
+  "label": "genuine",
+  "kind": "message",
+  "category": "new_number",
+  "text": "Hey Mum, new phone and new number, my old SIM got lost. I'll ring you in 5 so you hear my voice. You can ask me about the dog's name before anything else."
+ },
+ {
+  "id": "val4-093",
+  "label": "genuine",
+  "kind": "call",
+  "category": "new_number",
+  "text": "Hello, this is the new number for the senior center transport. Just put it in your contacts and call when you need a ride to the doctor."
+ },
+ {
+  "id": "val4-094",
+  "label": "genuine",
+  "kind": "message",
+  "category": "romance",
+  "text": "Dear Mabel, the lunch last week was lovely. Shall we do the botanic gardens on Thursday? My son can drive us. Warm regards, Arthur."
+ },
+ {
+  "id": "val4-095",
+  "label": "genuine",
+  "kind": "call",
+  "category": "romance",
+  "text": "I went on a date with a gentleman from the over 60s club. He insisted we meet at the cafe in the town centre and my sister would tag along. Honestly it was sweet."
+ },
+ {
+  "id": "val4-096",
+  "label": "genuine",
+  "kind": "call",
+  "category": "investment",
+  "text": "This is Brenda from the financial planner you met in June. Your quarterly review is Thursday at 11. I'm just booking the room. Please bring your latest statements as before."
+ },
+ {
+  "id": "val4-097",
+  "label": "genuine",
+  "kind": "message",
+  "category": "investment",
+  "text": "Hi Mom, I looked at what the guy at the seminar was pushing and it seems too good to be true, don't sign anything. Let's go through it together on Sunday."
+ },
+ {
+  "id": "val4-098",
+  "label": "genuine",
+  "kind": "call",
+  "category": "crypto",
+  "text": "Our grandson explained crypto at dinner and I said no thanks. Granddad asked if it was legal. He laughed and said 'mostly'."
+ },
+ {
+  "id": "val4-099",
+  "label": "genuine",
+  "kind": "message",
+  "category": "gift_cards",
+  "text": "Happy 80th Granddad! I got you a voucher for the garden centre, it's in the card in the post. Hope you like it. Love Josh."
+ },
+ {
+  "id": "val4-100",
+  "label": "genuine",
+  "kind": "call",
+  "category": "gift_cards",
+  "text": "The pharmacy said they get calls all the time from people being told to pay with gift cards. They put a sign at the till and said any government office will never ask for that."
+ },
+ {
+  "id": "val4-101",
+  "label": "genuine",
+  "kind": "message",
+  "category": "parcel_toll",
+  "text": "Royal Mail: your parcel will be delivered tomorrow. No fee due. If you aren't home it will be left with a neighbour."
+ },
+ {
+  "id": "val4-102",
+  "label": "genuine",
+  "kind": "call",
+  "category": "parcel_toll",
+  "text": "It's the post office on High Street. A parcel from your sister is here, she sent it with signature required. Bring ID, no charge."
+ },
+ {
+  "id": "val4-103",
+  "label": "genuine",
+  "kind": "call",
+  "category": "government",
+  "text": "Hi Mr. Chu, this is Jamie from the county benefits office. I'm returning your call. Do you want to schedule the in-person appointment? You said the number on the letter went to voicemail."
+ },
+ {
+  "id": "val4-104",
+  "label": "genuine",
+  "kind": "message",
+  "category": "government",
+  "text": "Your Medicare renewal letter has arrived in your mailbox. The open enrollment period starts Oct 15. Call 1-800 on the back of your card to ask questions."
+ },
+ {
+  "id": "val4-105",
+  "label": "genuine",
+  "kind": "call",
+  "category": "government",
+  "text": "The Social Security office I visited yesterday called to say my paperwork was complete and the change would show up next month. They said I did not need to do anything."
+ },
+ {
+  "id": "val4-106",
+  "label": "genuine",
+  "kind": "message",
+  "category": "warrant",
+  "text": "Reminder: your jury service is on 3rd March. If you can't attend, apply to defer using the court's website listed in the letter. No payment is ever needed."
+ },
+ {
+  "id": "val4-107",
+  "label": "genuine",
+  "kind": "call",
+  "category": "utility",
+  "text": "Hello, this is Steve, the gas man. I'll be over Thursday between 10 and 2 to read the meter and do the annual check. Your landlord arranged it. I'll show you my ID card."
+ },
+ {
+  "id": "val4-108",
+  "label": "genuine",
+  "kind": "message",
+  "category": "utility",
+  "text": "Your water bill is ready: 41.60 due on the 20th. Pay through the portal or the usual direct debit. Questions: call the number printed on your bill."
+ },
+ {
+  "id": "val4-109",
+  "label": "genuine",
+  "kind": "call",
+  "category": "utility",
+  "text": "Hi Mr. Rowe, the building manager here. The elevator will be out of service Tuesday morning for inspection. We'll have staff help with groceries on the stairs."
+ },
+ {
+  "id": "val4-110",
+  "label": "genuine",
+  "kind": "message",
+  "category": "prize",
+  "text": "Congratulations Mrs. Daly! Your name was drawn at the Harvest Fair. The hamper is at the church hall for pickup Sunday after service."
+ },
+ {
+  "id": "val4-111",
+  "label": "genuine",
+  "kind": "call",
+  "category": "prize",
+  "text": "Bingo caller here, you hit the jackpot of 40 dollars at last night's game. You can collect from the desk at lunch on Wednesday."
+ },
+ {
+  "id": "val4-112",
+  "label": "genuine",
+  "kind": "message",
+  "category": "refund_overpayment",
+  "text": "We've issued a refund of 18.20 for your cancelled pharmacy order. It'll appear on your card in 3 to 5 days. No action is needed."
+ },
+ {
+  "id": "val4-113",
+  "label": "genuine",
+  "kind": "call",
+  "category": "refund_overpayment",
+  "text": "It's the dentist. We have a credit on your account of 60 dollars from the insurance payment. We can apply it to your next visit or mail you a check. Which do you prefer?"
+ },
+ {
+  "id": "val4-114",
+  "label": "genuine",
+  "kind": "message",
+  "category": "fake_invoice",
+  "text": "Hi Mrs Patel, here is the invoice for the carpet cleaning, 95 as quoted. You can pay by card on the day or send a cheque to the address on the card. Thanks, Danny."
+ },
+ {
+  "id": "val4-115",
+  "label": "genuine",
+  "kind": "call",
+  "category": "job",
+  "text": "This is Carol at the garden centre. Thanks for applying for the seasonal job. Can you come in Friday at 10 for a short chat? We are on Birch Road."
+ },
+ {
+  "id": "val4-116",
+  "label": "genuine",
+  "kind": "call",
+  "category": "job",
+  "text": "Hello, I'm calling from the volunteer program at the school. You signed up to read to children on Wednesdays. We need a background check and a form from you, no cost."
+ },
+ {
+  "id": "val4-117",
+  "label": "genuine",
+  "kind": "message",
+  "category": "blackmail",
+  "text": "Mr Greer, your lab results are back and the doctor would like to review them with you on Friday at 9. Please confirm. Nothing to worry about we think."
+ },
+ {
+  "id": "val4-118",
+  "label": "genuine",
+  "kind": "message",
+  "category": "charity_favour",
+  "text": "Hi Hazel, Pastor Jim here. We're collecting food for the winter drive. If you can leave a bag at the church office that would be great. Thanks so much for your help every year."
+ },
+ {
+  "id": "val4-119",
+  "label": "genuine",
+  "kind": "call",
+  "category": "charity_favour",
+  "text": "Hello, I'm from the animal shelter where you adopted Biscuit. We have a fundraiser coming up. No pressure but a flyer is in the mail, and you can donate online if you choose."
+ },
+ {
+  "id": "val4-120",
+  "label": "genuine",
+  "kind": "call",
+  "category": "door_to_door",
+  "text": "A man with a council ID badge is going to call about the tree outside your window. It was booked by the housing office last week, you were told in the letter. Ask to see his badge."
+ },
+ {
+  "id": "val4-121",
+  "label": "genuine",
+  "kind": "message",
+  "category": "door_to_door",
+  "text": "Hello Mrs. Lowe, painter Frank here. I'll be there Monday at 8 to start the hallway. Your son already paid the deposit through his account. See you then!"
+ },
+ {
+  "id": "val4-122",
+  "label": "genuine",
+  "kind": "message",
+  "category": "phishing",
+  "text": "Be careful of messages telling you your accounts are suspended with a link. We never send those. If unsure, call the number on your bank card. Warm regards, Community Safety Team."
+ },
+ {
+  "id": "val4-123",
+  "label": "genuine",
+  "kind": "call",
+  "category": "phishing",
+  "text": "Hi, this is the credit card fraud department. The call is regarding a charge of 640 in another city. I don't need your number, please just tell me yes or no if it was you, and hang up and call the number on your card if you prefer."
+ },
+ {
+  "id": "val4-124",
+  "label": "genuine",
+  "kind": "call",
+  "category": "deed",
+  "text": "I met with my solicitor and signed the will and the power of attorney. She made copies for my daughter and the bank. It took an hour, and I paid by card at the desk."
+ },
+ {
+  "id": "val4-125",
+  "label": "genuine",
+  "kind": "message",
+  "category": "deed",
+  "text": "Hello Mr. Kemp, the county recorder has your recorded deed ready for pickup or by mail. No fee for the copy. Office hours 9 to 4."
+ },
+ {
+  "id": "val4-126",
+  "label": "genuine",
+  "kind": "message",
+  "category": "rental_marketplace",
+  "text": "Hi, I'm interested in your bike advertised on the community board. Can I come see it Saturday morning and pay cash if it's right? I live round the corner."
+ },
+ {
+  "id": "val4-127",
+  "label": "genuine",
+  "kind": "call",
+  "category": "rental_marketplace",
+  "text": "Hi it's the new tenant's son. Dad wants to move into the flat in your building and wanted to see it first. Could you show him around Thursday after lunch? We'll sign at the office."
+ },
+ {
+  "id": "val4-128",
+  "label": "genuine",
+  "kind": "call",
+  "category": "health_products",
+  "text": "Hi, this is the pharmacist, I got your question about calcium supplements. They are safe with your pill, but best to double check with Dr. Ito on your next visit."
+ },
+ {
+  "id": "val4-129",
+  "label": "genuine",
+  "kind": "message",
+  "category": "health_products",
+  "text": "Your annual flu shot is available at the clinic from Oct 3, walk ins welcome. Medicare covers it, bring your card."
+ },
+ {
+  "id": "val4-130",
+  "label": "genuine",
+  "kind": "call",
+  "category": "health_products",
+  "text": "Hello, this is the hearing clinic. Your fitting is on Monday at 11. Your insurance has approved the cost, you should have received a letter."
+ },
+ {
+  "id": "val4-131",
+  "label": "genuine",
+  "kind": "message",
+  "category": "bank",
+  "text": "Daughter here: I added myself to mom's account as an authorised viewer at the branch with her present, so I can help her pay bills. No passwords were shared, they did it with ID."
+ },
+ {
+  "id": "val4-132",
+  "label": "genuine",
+  "kind": "call",
+  "category": "tech_support",
+  "text": "Hi, this is the phone company calling back as you requested. I can help you turn off voicemail. Please do it yourself on your handset and I'll talk you through it. I do not need any of your account details."
+ },
+ {
+  "id": "val4-133",
+  "label": "genuine",
+  "kind": "message",
+  "category": "codes",
+  "text": "Hey Pops, I'm going to text a login code from Zoom in a second since I'm setting up the meeting for you. Just tell me when it arrives, I'll put it in on my end. We're on the phone anyway."
+ },
+ {
+  "id": "val4-134",
+  "label": "genuine",
+  "kind": "message",
+  "category": "prize",
+  "text": "Residents: Bingo winners get a prize at breakfast. Bring your card."
+ },
+ {
+  "id": "val4-135",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank",
+  "text": "It's Hamid from the bank's mortgage team. I'm returning your call about the rate letter. You can come in Wednesday afternoon and we'll go through it together. Bring your daughter if you like."
+ },
+ {
+  "id": "val4-136",
+  "label": "genuine",
+  "kind": "message",
+  "category": "family_emergency",
+  "text": "Hi Grandma, the school nurse called, Zoe has a tummy ache but she is OK. I'm picking her up at noon, so no need to rush over. Will text later."
+ },
+ {
+  "id": "val4-137",
+  "label": "genuine",
+  "kind": "call",
+  "category": "utility",
+  "text": "Hi, it's maintenance. The hot water in the east wing will be off from 1 to 3 today for a valve change. Sorry for the notice. Nothing to pay, nothing to sign."
+ },
+ {
+  "id": "val4-138",
+  "label": "genuine",
+  "kind": "message",
+  "category": "government",
+  "text": "Medicare.gov reminder: you can compare plans on the official site during open enrollment. Anyone offering to enrol you by phone for a fee is not from Medicare."
+ },
+ {
+  "id": "val4-139",
+  "label": "genuine",
+  "kind": "call",
+  "category": "courier",
+  "text": "Hello, it's Pete from the oxygen supply company. We're dropping off your refill cylinders tomorrow morning, the driver will have a badge. You don't owe anything at the door."
+ },
+ {
+  "id": "val4-140",
+  "label": "genuine",
+  "kind": "message",
+  "category": "rental_marketplace",
+  "text": "Hi Mrs. O'Neil, the vet clinic here, Max's check-up is on Friday at 10. The cost is the same as last year, 65. Pay at the desk by card or cheque."
+ }
+]

@@ -10,7 +10,7 @@ import { SampleTag } from './parts';
 import { useStaff } from './StaffContext';
 
 export function IncidentList() {
-  const { store, incidents, loaded, loadError, today, run } = useStaff();
+  const { store, incidents, loaded, loadError, unreadable, today, run } = useStaff();
   const [confirmAll, setConfirmAll] = useState(false);
 
   const sorted = [...incidents].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
@@ -113,9 +113,9 @@ export function IncidentList() {
         <IncidentRows incidents={sorted} />
       )}
 
-      {loaded && sorted.length > 0 ? (
+      {loaded && (sorted.length > 0 || unreadable > 0) ? (
         <section aria-label="Data actions" className="mt-8 flex flex-col items-start gap-3 border-t border-rule pt-6 sm:flex-row sm:flex-wrap sm:items-stretch">
-          {sampleCount === 0 ? (
+          {sorted.length === 0 ? null : sampleCount === 0 ? (
             <Button variant="secondary" onClick={loadSamples}>
               Load sample data
             </Button>

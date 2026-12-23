@@ -80,6 +80,11 @@ test('a blank image says no words were found', async ({ page }) => {
 });
 
 test('cancel stops reading and leaves the box as it was', async ({ page }) => {
+  // Slow the reader's language file down so the reading is still going when Cancel is pressed.
+  await page.route('**/ocr/eng.traineddata.gz', async (route) => {
+    await new Promise((r) => setTimeout(r, 3000));
+    await route.continue().catch(() => undefined);
+  });
   await openCheck(page);
   const png = await messagePng(page, LINES);
   await page.getByRole('textbox').fill('typed first');

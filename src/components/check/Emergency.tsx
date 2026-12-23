@@ -25,3 +25,31 @@ export function DangerLine() {
     </p>
   );
 }
+
+/** What the person answered before the check. "no" and no answer look the same: today's page. */
+export type DangerAnswer = 'yes' | 'unsure' | 'no';
+
+/** The strong line under the result box, and on the failure message, after "Yes" or "I am not sure". */
+export function DangerNotice({ answer }: { answer: 'yes' | 'unsure' }) {
+  return (
+    <p
+      data-testid="danger-notice"
+      className="flex max-w-none items-center gap-3 rounded-sheet border-l-4 border-urgent bg-urgent-tint p-4 text-xl font-bold text-ink"
+    >
+      <span className="text-urgent">
+        <PhoneIcon />
+      </span>
+      <span>
+        {answer === 'yes' ? (
+          <>
+            You said someone is in danger. <Call911 label="Call 911" /> first.
+          </>
+        ) : (
+          <>
+            You were not sure if someone is in danger. If you think someone could be hurt, <Call911 />.
+          </>
+        )}
+      </span>
+    </p>
+  );
+}

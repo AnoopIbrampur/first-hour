@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectWcagClean, gotoRoute, reachPlan, routes } from './helpers';
+import { expectWcagClean, gotoRoute, reachPlan, routes, startCheck } from './helpers';
 
 const SCAM =
   'Your Amazon account is locked. Buy gift cards and read me the numbers today. Do not tell your bank. http://amaz0n-help.example.com/verify';
@@ -28,33 +28,39 @@ const states: Record<string, (page: Page) => Promise<void>> = {
   'not found': (p) => gotoRoute(p, '/not-a-page'),
   communities: (p) => gotoRoute(p, '/communities'),
 
-  'check form': (p) => gotoRoute(p, '/check'),
-  'check call form': async (p) => {
+  'check danger question': (p) => gotoRoute(p, '/check'),
+  'check danger yes': async (p) => {
     await gotoRoute(p, '/check');
+    await p.getByRole('button', { name: 'Yes', exact: true }).click();
+    await p.getByRole('heading', { level: 2, name: 'Call 911 now.' }).waitFor();
+  },
+  'check form': (p) => startCheck(p),
+  'check call form': async (p) => {
+    await startCheck(p);
     await p.getByRole('radio', { name: 'A phone call or visit' }).check();
   },
   'check empty error': async (p) => {
-    await gotoRoute(p, '/check');
+    await startCheck(p);
     await p.getByRole('button', { name: 'Check this message' }).click();
   },
   'check high': async (p) => {
-    await gotoRoute(p, '/check');
+    await startCheck(p);
     await check(p, SCAM);
   },
   'check careful': async (p) => {
-    await gotoRoute(p, '/check');
+    await startCheck(p);
     await check(p, PRIZE);
   },
   'check none found': async (p) => {
-    await gotoRoute(p, '/check');
+    await startCheck(p);
     await check(p, CODE);
   },
   'check cannot judge': async (p) => {
-    await gotoRoute(p, '/check');
+    await startCheck(p);
     await check(p, SPANISH);
   },
   'check screenshot error': async (p) => {
-    await gotoRoute(p, '/check');
+    await startCheck(p);
     await p.getByLabel('Add a screenshot').setInputFiles({ name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('x') });
     await p.getByRole('alert').waitFor();
   },
@@ -63,7 +69,7 @@ const states: Record<string, (page: Page) => Promise<void>> = {
       await new Promise((r) => setTimeout(r, 4000));
       await route.continue();
     });
-    await gotoRoute(p, '/check');
+    await startCheck(p);
     const shot = await p.context().newPage();
     await shot.setContent('<body style="margin:0;font:28px Arial;padding:24px">Your bank account is locked.</body>');
     const buffer = await shot.screenshot();
@@ -72,7 +78,7 @@ const states: Record<string, (page: Page) => Promise<void>> = {
     await p.getByRole('button', { name: 'Cancel' }).waitFor();
   },
   'check screenshot filled in': async (p) => {
-    await gotoRoute(p, '/check');
+    await startCheck(p);
     const shot = await p.context().newPage();
     await shot.setContent('<body style="margin:0;font:28px Arial;padding:24px">Your bank account is locked.</body>');
     const buffer = await shot.screenshot();
@@ -241,7 +247,7 @@ async function smallTargets(page: Page): Promise<string[]> {
   });
 }
 
-const pageStates = ['home', 'check form', 'check high', 'recover question 1', 'recover plan', 'recover report draft', 'staff empty', 'staff sample data', 'staff new form', 'staff summary', 'communities', 'not found'];
+const pageStates = ['home', 'check danger question', 'check danger yes', 'check form', 'check high', 'recover question 1', 'recover plan', 'recover report draft', 'staff empty', 'staff sample data', 'staff new form', 'staff summary', 'communities', 'not found'];
 
 test.describe('touch targets, focus and zoom', () => {
   for (const name of pageStates) {

@@ -2,7 +2,7 @@ import { forwardRef, type ReactNode } from 'react';
 import type { CheckResult, Limit, LinkFinding, Reason, RiskLevel } from '@/lib/detector';
 import { Button } from '@/components/Button';
 import { CarefulIcon, HighRiskIcon, InfoCircleIcon } from './icons';
-import { Call911, DangerLine } from './Emergency';
+import { Call911, DangerLine, DangerNotice, type DangerAnswer } from './Emergency';
 
 interface Look {
   title: string;
@@ -49,10 +49,12 @@ interface Props {
   result: CheckResult;
   onEdit: () => void;
   onReset: () => void;
+  /** What was answered before the check. */
+  danger?: DangerAnswer | null;
 }
 
 export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultView(
-  { result, onEdit, onReset },
+  { result, onEdit, onReset, danger },
   headingRef,
 ) {
   const judged = result.status === 'judged';
@@ -74,7 +76,11 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
             {look.title}
           </h2>
         </div>
-        {names911 ? null : <DangerLine />}
+        {danger === 'yes' || danger === 'unsure' ? (
+          <DangerNotice answer={danger} />
+        ) : names911 ? null : (
+          <DangerLine />
+        )}
         {!judged || result.level === 'none_found' ? (
           <p className="max-w-none" data-testid="danger-limit">
             This tool looks for signs of a scam. It cannot tell whether someone is in danger.

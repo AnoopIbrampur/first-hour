@@ -6,6 +6,8 @@ const base = process.env.BASE_PATH ?? '/';
 async function openCheck(page: Page) {
   await page.goto(`${base}#/check`);
   await page.getByRole('heading', { level: 1, name: 'Check something suspicious' }).waitFor();
+  await page.getByRole('button', { name: 'No, go to the check' }).click();
+  await page.getByRole('textbox').waitFor();
 }
 
 /** Draws a message as an image the way a phone screenshot would look. */

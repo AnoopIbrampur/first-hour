@@ -21,13 +21,14 @@ beforeEach(() => {
 });
 afterEach(() => vi.restoreAllMocks());
 
-function setup() {
+async function setup() {
   const user = userEvent.setup();
   const view = render(
     <MemoryRouter initialEntries={['/check']}>
       <App />
     </MemoryRouter>,
   );
+  fireEvent.click(await screen.findByRole('button', { name: 'No, go to the check' }));
   return { user, view };
 }
 
@@ -38,7 +39,7 @@ const choose = (user: ReturnType<typeof userEvent.setup>) =>
 describe('screenshot input', () => {
   it('puts the words in the box with a notice, shows a preview, and does not check by itself', async () => {
     read.mockResolvedValue({ text: 'Your account is locked' });
-    const { user } = setup();
+    const { user } = await setup();
     await screen.findByRole('heading', { level: 1 });
     await choose(user);
     await waitFor(() => expect(screen.getByRole('textbox')).toHaveValue('Your account is locked'));
@@ -56,7 +57,7 @@ describe('screenshot input', () => {
           o.signal.addEventListener('abort', () => rej(Object.assign(new Error('x'), { name: 'OcrError', code: 'cancelled' })));
         }),
     );
-    const { user } = setup();
+    const { user } = await setup();
     await screen.findByRole('heading', { level: 1 });
     await choose(user);
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Reading the picture…'));
@@ -70,7 +71,7 @@ describe('screenshot input', () => {
   it('shows the error and a next step, and no preview', async () => {
     const { OcrError } = await import('@/lib/ocr/errors');
     read.mockRejectedValue(new OcrError('no_text'));
-    const { user } = setup();
+    const { user } = await setup();
     await screen.findByRole('heading', { level: 1 });
     await choose(user);
     expect(await screen.findByRole('alert')).toHaveTextContent(/could not find any words/);
@@ -79,7 +80,7 @@ describe('screenshot input', () => {
 
   it('reads a picture pasted into the box, and still pastes plain text', async () => {
     read.mockResolvedValue({ text: 'From the picture' });
-    const { user } = setup();
+    const { user } = await setup();
     await screen.findByRole('heading', { level: 1 });
     const box = screen.getByRole('textbox');
     await user.click(box);
@@ -97,7 +98,7 @@ describe('screenshot input', () => {
 
   it('uses a pasted picture only when there are no words on the clipboard', async () => {
     read.mockResolvedValue({ text: 'From the picture' });
-    setup();
+    await setup();
     await screen.findByRole('heading', { level: 1 });
     const box = screen.getByRole('textbox');
     const paste = (text: string) =>
@@ -115,7 +116,7 @@ describe('screenshot input', () => {
   it('cancel goes back at once, clears the preview, and ignores a late result', async () => {
     let finish: (v: { text: string }) => void = () => undefined;
     read.mockImplementation(() => new Promise((res) => (finish = res)));
-    const { user } = setup();
+    const { user } = await setup();
     await screen.findByRole('heading', { level: 1 });
     await choose(user);
     await user.click(await screen.findByRole('button', { name: 'Cancel' }));
@@ -131,7 +132,7 @@ describe('screenshot input', () => {
   it('a second picture replaces the first, and the first one\'s words never arrive', async () => {
     const finishers: ((v: { text: string }) => void)[] = [];
     read.mockImplementation(() => new Promise((res) => finishers.push(res)));
-    const { user } = setup();
+    const { user } = await setup();
     await screen.findByRole('heading', { level: 1 });
     await choose(user);
     await waitFor(() => expect(finishers).toHaveLength(1));
@@ -152,7 +153,7 @@ describe('screenshot input', () => {
   it('keeps what the person types while a picture is read', async () => {
     let finish: (v: { text: string }) => void = () => undefined;
     read.mockImplementation(() => new Promise((res) => (finish = res)));
-    const { user } = setup();
+    const { user } = await setup();
     await screen.findByRole('heading', { level: 1 });
     await choose(user);
     await screen.findByRole('button', { name: 'Cancel' });
@@ -164,7 +165,7 @@ describe('screenshot input', () => {
   it('focuses Cancel when reading starts, and the box when it is done, linked to the notice', async () => {
     let finish: (v: { text: string }) => void = () => undefined;
     read.mockImplementation(() => new Promise((res) => (finish = res)));
-    setup();
+    await setup();
     await screen.findByRole('heading', { level: 1 });
     fireEvent.change(screen.getByLabelText('Add a screenshot'), { target: { files: [png()] } });
     await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus());
@@ -178,7 +179,7 @@ describe('screenshot input', () => {
   it('focuses the picture button after an error', async () => {
     const { OcrError } = await import('@/lib/ocr/errors');
     read.mockRejectedValue(new OcrError('load_timeout'));
-    const { user } = setup();
+    const { user } = await setup();
     await screen.findByRole('heading', { level: 1 });
     await choose(user);
     expect(await screen.findByRole('alert')).toHaveTextContent('The reader is taking too long to load. Check your internet');
@@ -191,7 +192,7 @@ describe('screenshot input', () => {
       (_f: Blob, o: { signal: AbortSignal }) =>
         new Promise(() => o.signal.addEventListener('abort', () => (aborted = true))),
     );
-    const { user, view } = setup();
+    const { user, view } = await setup();
     await screen.findByRole('heading', { level: 1 });
     await choose(user);
     await screen.findByRole('button', { name: 'Cancel' });

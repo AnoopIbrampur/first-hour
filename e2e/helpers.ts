@@ -55,3 +55,10 @@ export async function reachPlan(page: Page) {
   await next();
   await page.getByRole('heading', { level: 1, name: 'What to do now' }).waitFor();
 }
+
+/** Opens /check, answers the danger question with "No", and waits for the form. */
+export async function startCheck(page: Page) {
+  await gotoRoute(page, '/check');
+  await page.getByRole('button', { name: 'No, go to the check' }).click();
+  await page.getByRole('textbox').waitFor();
+}

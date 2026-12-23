@@ -3,7 +3,7 @@ import type { InputKind } from '@/lib/detector';
 import { Button } from '@/components/Button';
 import { Choice, ChoiceGroup } from '@/components/Choice';
 import { CarefulIcon } from './icons';
-import { DangerLine } from './Emergency';
+import { DangerLine, DangerNotice, type DangerAnswer } from './Emergency';
 import { SHOT_NOTICE_ID, ScreenshotInput } from './ScreenshotInput';
 import { useScreenshot } from './useScreenshot';
 
@@ -38,9 +38,10 @@ interface Props {
   busy: boolean;
   /** Set when checking itself failed. */
   failed?: boolean;
+  danger?: DangerAnswer | null;
 }
 
-export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, focusSignal, busy, failed }: Props) {
+export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, focusSignal, busy, failed, danger }: Props) {
   const area = useRef<HTMLTextAreaElement>(null);
   const [emptyTries, setEmptyTries] = useState(0);
   const copy = KIND_COPY[kind];
@@ -129,7 +130,7 @@ export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, fo
             <CarefulIcon size={24} />
             <span>Something went wrong and we could not check this. Try again, or ask someone you trust.</span>
           </p>
-          <DangerLine />
+          {danger === 'yes' || danger === 'unsure' ? <DangerNotice answer={danger} /> : <DangerLine />}
         </div>
       ) : null}
 

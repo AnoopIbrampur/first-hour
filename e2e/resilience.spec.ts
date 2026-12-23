@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { blockStorage, expectWcagClean, gotoRoute, reachPlan } from './helpers';
+import { blockStorage, expectWcagClean, gotoRoute, reachPlan, startCheck } from './helpers';
 
 test.describe('storage blocked', () => {
   test('the recovery plan still works, and says nothing alarming', async ({ page }) => {
@@ -37,7 +37,7 @@ test.describe('storage blocked', () => {
 
   test('the checker does not need storage at all', async ({ page }) => {
     await blockStorage(page);
-    await gotoRoute(page, '/check');
+    await startCheck(page);
     await page.getByRole('textbox').fill('Buy gift cards today and read me the numbers. Do not tell your bank.');
     await page.getByRole('button', { name: 'Check this message' }).click();
     await expect(page.getByRole('heading', { level: 2, name: 'High risk' })).toBeVisible();
@@ -77,7 +77,7 @@ test.describe('a page that fails to load', () => {
 });
 
 test('after the page has loaded, checking a message works with no connection', async ({ page, context }) => {
-  await gotoRoute(page, '/check');
+  await startCheck(page);
   await context.setOffline(true);
   await page.getByRole('textbox').fill('Buy gift cards today and read me the numbers. Do not tell your bank.');
   await page.getByRole('button', { name: 'Check this message' }).click();
@@ -86,7 +86,7 @@ test('after the page has loaded, checking a message works with no connection', a
 });
 
 test('a "Be careful" result for a clear prize message', async ({ page }) => {
-  await gotoRoute(page, '/check');
+  await startCheck(page);
   await page
     .getByRole('textbox')
     .fill('Congratulations, you won a prize! Reply with your details to claim your reward today.');

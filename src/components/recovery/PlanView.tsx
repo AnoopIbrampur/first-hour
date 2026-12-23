@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import type { Answers } from '@/content/recovery';
 import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
@@ -117,6 +118,13 @@ export function PlanView({ answers, done, sigs, facts, needsConfirm, onToggle, o
             <Button variant="secondary" onClick={onChange}>
               Change answers
             </Button>
+            <Link
+              to="/staff/new"
+              state={{ stepIds: plan.steps.map((s) => s.id), doneStepIds: plan.steps.filter((s) => doneIds.has(s.id)).map((s) => s.id) }}
+              className="inline-flex min-h-12 items-center justify-center rounded-sheet bg-transparent px-6 text-xl font-bold text-action underline hover:bg-action-tint"
+            >
+              Save to incident list
+            </Link>
             <div ref={startOverButton}>
               <Button
                 variant="quiet"

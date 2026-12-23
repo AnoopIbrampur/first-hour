@@ -1,0 +1,112 @@
+import { describe, expect, it } from 'vitest';
+import { describeMasked, maskSensitive } from './mask';
+import type { MaskKind } from './mask';
+
+const cases: [string, string, string, MaskKind[]][] = [
+  ['card with spaces', 'My card is 4111 1111 1111 1111 ok', 'My card is [card number hidden] ok', ['card']],
+  ['card with dashes', '4111-1111-1111-1111', '[card number hidden]', ['card']],
+  ['card plain', 'card 4111111111111111.', 'card [card number hidden].', ['card']],
+  ['amex 15', '3782 822463 10005', '[card number hidden]', ['card']],
+  ['ssn dashes', 'ssn 123-45-6789 thanks', 'ssn [Social Security number hidden] thanks', ['ssn']],
+  ['ssn spaces', 'It was 123 45 6789', 'It was [Social Security number hidden]', ['ssn']],
+  ['ssn nine digits near word', 'my social security number is 123456789.', 'my social security number is [Social Security number hidden].', ['ssn']],
+  ['medicare dashes', 'Medicare 1EG4-TE5-MK73 card', 'Medicare [Medicare number hidden] card', ['account']],
+  ['medicare plain', '1EG4TE5MK73', '[Medicare number hidden]', ['account']],
+  ['account', 'The account number is 123456789012 at the bank', 'The account number is [account number hidden] at the bank', ['account']],
+  ['routing', 'routing: 021000021', 'routing: [account number hidden]', ['account']],
+  ['code', 'The code is 483920', 'The code is [code hidden]', ['code']],
+  ['pin', 'my PIN 4821', 'my PIN [code hidden]', ['code']],
+  ['otp', 'OTP: 998877 was sent', 'OTP: [code hidden] was sent', ['code']],
+  ['code before word', '483920 is your verification code', '[code hidden] is your verification code', ['code']],
+  ['password is', 'password is hunter2', 'password is [password hidden]', ['password']],
+  ['password colon', 'Password: Tr0ub4dor&3, thanks', 'Password: [password hidden], thanks', ['password']],
+];
+
+describe('maskSensitive: masks', () => {
+  it.each(cases)('%s', (_n, input, expected, kinds) => {
+    const r = maskSensitive(input);
+    expect(r.text).toBe(expected);
+    expect(r.masked).toEqual(kinds);
+    expect(r.count).toBeGreaterThan(0);
+  });
+
+  it('reports several kinds and counts', () => {
+    const r = maskSensitive('card 4111 1111 1111 1111 and the code is 123456');
+    expect(r.masked).toEqual(['card', 'code']);
+    expect(r.count).toBe(2);
+  });
+});
+
+const negatives: [string, string][] = [
+  ['toll-free phone', 'Call 1-800-222-1222 now'],
+  ['plain phone', 'Call 555-123-4567'],
+  ['paren phone', 'Call (212) 555-1234 today'],
+  ['phone with plus', 'Call +1 800 555 1212'],
+  ['dollar amount', 'They took $1,500.00 and then $12,345,678'],
+  ['date', 'On 12/05/2024 at 3pm'],
+  ['zip', 'ZIP 10001 and 10001-1234'],
+  ['zip code word', 'The zip code is 10001'],
+  ['year', 'This was in 2024'],
+  ['nine digits no word', 'order 123456789 shipped'],
+  ['password no value', 'I told them the password'],
+  ['password is the', 'the password is the problem'],
+  ['luhn invalid long number', 'tracking 1234 5678 9012 3456'],
+  ['account word near phone', 'my account is at the bank, call 800-555-1212'],
+  ['plain text', 'Hello, I got a message from my bank.'],
+  ['empty', ''],
+];
+
+describe('maskSensitive: leaves alone', () => {
+  it.each(negatives)('%s', (_n, input) => {
+    const r = maskSensitive(input);
+    expect(r.text).toBe(input);
+    expect(r.count).toBe(0);
+    expect(r.masked).toEqual([]);
+  });
+});
+
+describe('maskSensitive: robustness', () => {
+  it('is idempotent', () => {
+    for (const [, input] of cases) {
+      const once = maskSensitive(input).text;
+      const twice = maskSensitive(once);
+      expect(twice.text).toBe(once);
+      expect(twice.count).toBe(0);
+    }
+  });
+
+  it('handles 50k characters quickly', () => {
+    const inputs = [
+      'a'.repeat(50_000),
+      '1 '.repeat(25_000),
+      '1-'.repeat(25_000),
+      'password '.repeat(5_500),
+      'account '.repeat(6_000),
+      'code 1 '.repeat(7_000),
+      ' '.repeat(50_000) + 'password',
+      '4111 '.repeat(10_000),
+    ];
+    for (const input of inputs) {
+      const start = performance.now();
+      maskSensitive(input);
+      expect(performance.now() - start).toBeLessThan(200);
+    }
+  });
+});
+
+describe('describeMasked', () => {
+  it('is empty for nothing', () => {
+    expect(describeMasked([])).toBe('');
+  });
+  it('names one kind', () => {
+    expect(describeMasked(['card'])).toBe('We hid what looks like a card number.');
+  });
+  it('joins two kinds', () => {
+    expect(describeMasked(['card', 'code'])).toBe('We hid what looks like a card number and a code.');
+  });
+  it('joins three kinds and dedupes', () => {
+    expect(describeMasked(['card', 'code', 'password', 'card'])).toBe(
+      'We hid what looks like a card number, a code and a password.',
+    );
+  });
+});

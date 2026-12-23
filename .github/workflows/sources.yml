@@ -1,0 +1,48 @@
+name: Source check
+
+on:
+  schedule:
+    - cron: '23 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: source-check
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Visit the pages
+        id: check
+        run: |
+          set +e
+          node scripts/check-sources.mjs --out "$RUNNER_TEMP/report.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Add the report to the run summary
+        run: |
+          if [ -f "$RUNNER_TEMP/report.md" ]; then cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Open, update or close the issue
+        if: steps.check.outputs.code == '0' || steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CHECK_EXIT: ${{ steps.check.outputs.code }}
+        run: node scripts/sources/issue.mjs "$RUNNER_TEMP/report.md"
+      - name: Fail if the check itself broke
+        if: steps.check.outputs.code != '0' && steps.check.outputs.code != '1'
+        run: |
+          echo "The check itself broke (exit code ${{ steps.check.outputs.code }})."
+          exit 1

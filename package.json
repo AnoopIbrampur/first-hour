@@ -18,7 +18,9 @@
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
     "e2e": "npm run build && playwright test",
     "copy-ocr": "node scripts/copy-ocr-assets.mjs",
-    "evaluate": "node scripts/evaluate.mjs"
+    "evaluate": "node scripts/evaluate.mjs",
+    "sources": "node scripts/check-sources.mjs",
+    "sources:accept": "node scripts/check-sources.mjs --accept"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",

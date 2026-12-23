@@ -60,11 +60,11 @@ describe('recovery questions', () => {
     await heading('What happened?');
     await user.click(screen.getByRole('checkbox', { name: 'Clicked a link' }));
     await user.click(screen.getByRole('checkbox', { name: 'Shared a password' }));
-    await user.click(screen.getByRole('checkbox', { name: 'None of these, or not sure' }));
+    await user.click(screen.getByRole('checkbox', { name: 'None of these' }));
     expect(screen.getByRole('checkbox', { name: 'Clicked a link' })).not.toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Shared a password' })).not.toBeChecked();
     await user.click(screen.getByRole('checkbox', { name: 'Clicked a link' }));
-    expect(screen.getByRole('checkbox', { name: 'None of these, or not sure' })).not.toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'None of these' })).not.toBeChecked();
   });
 
   it('asks about payment only after "Sent money", and counts 4 questions otherwise', async () => {
@@ -89,7 +89,7 @@ describe('recovery plan', () => {
     await heading(/Is anyone in danger/);
     await user.click(screen.getByRole('radio', { name: 'Neither' }));
     await cont(user);
-    await user.click(screen.getByRole('checkbox', { name: 'Sent money' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Sent money, or money was taken' }));
     await cont(user);
     await user.click(screen.getByRole('checkbox', { name: 'Gift card' }));
     await cont(user);

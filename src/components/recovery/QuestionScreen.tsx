@@ -43,8 +43,8 @@ const QUESTIONS: Record<QuestionId, QuestionConfig> = {
     hint: 'Choose all that apply',
     type: 'checkbox',
     options: entries(EVENT_LABELS),
-    clearsOthers: { value: NONE, label: 'None of these, or not sure' },
-    error: 'Choose at least one answer, or choose “None of these, or not sure”.',
+    clearsOthers: { value: NONE, label: 'None of these' },
+    error: 'Choose at least one answer, or choose “None of these”.',
   },
   payments: {
     legend: 'How was the money sent?',

@@ -94,6 +94,12 @@ export const SOURCES = {
     sourceUrl: 'https://www.ic3.gov/PSA/2022/PSA221110',
     checkedOn,
   },
+  ic3Couriers: {
+    agency: 'FBI IC3',
+    title: 'Scammers Use Couriers to Retrieve Cash and Precious Metals (public service announcement)',
+    sourceUrl: 'https://www.ic3.gov/PSA/2024/PSA240129',
+    checkedOn,
+  },
   ic3Crypto: {
     agency: 'FBI IC3',
     title: 'Cryptocurrency',

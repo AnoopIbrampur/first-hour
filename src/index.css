@@ -82,7 +82,7 @@
 
 /* Print: the recovery plan prints as one plain sheet. Only the print version is shown. */
 @page {
-  margin: 0.5in;
+  margin: 0.4in;
 }
 
 @media print {
@@ -108,7 +108,7 @@
   .print-sheet {
     color: #000;
     font-size: 12pt;
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   .print-sheet p,
@@ -127,14 +127,14 @@
     font-size: 13pt;
     font-weight: 700;
     border-bottom: 1pt solid #000;
-    margin: 5pt 0 2pt !important;
+    margin: 4pt 0 2pt !important;
     break-after: avoid;
   }
 
   .print-step {
     display: flex;
     gap: 8pt;
-    margin-bottom: 3pt;
+    margin-bottom: 2pt;
     break-inside: avoid;
   }
 
@@ -160,7 +160,16 @@
     list-style: disc;
   }
 
+  .print-body {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  /* Wrap between entries, never inside a number. */
   .print-phones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14pt;
     font-weight: 700;
   }
 

@@ -22,16 +22,18 @@ describe('session storage', () => {
     saveSession({
       answers: { safety: 'neither', events: ['sent_money'], payments: ['gift_card'], when: 'today', helper: 'staff' },
       done: ['call-bank'],
+      sigs: { 'call-bank': 'abc' },
       facts: { whatHappened: 'A call' },
     });
     const loaded = loadSession();
     expect(loaded.answers.payments).toEqual(['gift_card']);
     expect(loaded.done).toEqual(['call-bank']);
+    expect(loaded.sigs).toEqual({ 'call-bank': 'abc' });
     expect(loaded.facts.whatHappened).toBe('A call');
   });
 
   it('masks typed facts before saving', () => {
-    saveSession({ answers: {}, done: [], facts: { whatHappened: 'card 4111 1111 1111 1111' } });
+    saveSession({ answers: {}, done: [], sigs: {}, facts: { whatHappened: 'card 4111 1111 1111 1111' } });
     const raw = window.sessionStorage.getItem('first-hour:recovery') ?? '';
     expect(raw).not.toContain('4111');
     expect(loadSession().facts.whatHappened).toBe('card [card number hidden]');
@@ -53,7 +55,7 @@ describe('session storage', () => {
     expect(loadSession()).toEqual(emptySession());
     window.sessionStorage.setItem(
       'first-hour:recovery',
-      JSON.stringify({ answers: { safety: 'bogus', events: ['nope', 'sent_money'], when: 7 }, done: [1, 'a'], facts: { amount: 5 } }),
+      JSON.stringify({ answers: { safety: 'bogus', events: ['nope', 'sent_money'], when: 7 }, done: [1, 'a'], sigs: {}, facts: { amount: 5 } }),
     );
     const s = loadSession();
     expect(s.answers).toEqual({ events: ['sent_money'] });
@@ -112,10 +114,10 @@ describe('answers', () => {
 
 describe('hasProgressToLose', () => {
   it('is false for answers alone', () => {
-    expect(hasProgressToLose({ answers: { safety: 'neither' }, done: [], facts: {} })).toBe(false);
+    expect(hasProgressToLose({ answers: { safety: 'neither' }, done: [], sigs: {}, facts: {} })).toBe(false);
   });
   it('is true after a tick or a typed fact', () => {
-    expect(hasProgressToLose({ answers: {}, done: ['a'], facts: {} })).toBe(true);
-    expect(hasProgressToLose({ answers: {}, done: [], facts: { amount: '$5' } })).toBe(true);
+    expect(hasProgressToLose({ answers: {}, done: ['a'], sigs: {}, facts: {} })).toBe(true);
+    expect(hasProgressToLose({ answers: {}, done: [], sigs: {}, facts: { amount: '$5' } })).toBe(true);
   });
 });

@@ -8,7 +8,9 @@ export type EventId =
   | 'remote_access'
   | 'shared_ssn_medicare'
   | 'shared_card_bank'
-  | 'sent_money';
+  | 'sent_money'
+  /** Something happened but the person is unsure what. Treated with care, not as "nothing". */
+  | 'not_sure';
 
 export type PaymentMethod =
   | 'card'

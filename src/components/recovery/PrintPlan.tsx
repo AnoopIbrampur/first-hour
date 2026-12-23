@@ -1,7 +1,7 @@
 import { config } from '@/config';
 import type { RecoveryPlan } from '@/lib/recovery/plan';
 import { hostOf } from './format';
-import { printPoints } from './printPoints';
+import { printContacts, printPoints } from './printPoints';
 
 /** Agency and website, once each, such as "FTC (consumer.ftc.gov, reportfraud.ftc.gov)". */
 function sourceList(plan: RecoveryPlan): string {
@@ -22,7 +22,7 @@ function sourceList(plan: RecoveryPlan): string {
  * Short on purpose: action, key points, phone numbers and short sources. No reasons or scripts.
  */
 export function PrintPlan({ plan, doneIds }: { plan: RecoveryPlan; doneIds: ReadonlySet<string> }) {
-  const points = printPoints(plan);
+  const { points, omitted } = printPoints(plan);
   const sources = sourceList(plan);
   return (
     <div className="print-sheet hidden print:block" aria-hidden="true" data-testid="print-plan">
@@ -31,11 +31,11 @@ export function PrintPlan({ plan, doneIds }: { plan: RecoveryPlan; doneIds: Read
         <div key={group.phase} className="print-group">
           <p className="print-phase">{group.label}</p>
           {group.steps.map((step) => {
-            const phones = step.contacts.filter((c) => c.phone);
+            const phones = printContacts(step);
             return (
               <div key={step.id} className="print-step">
                 <span className="print-box">{doneIds.has(step.id) ? '✓' : ''}</span>
-                <div>
+                <div className="print-body">
                   <p className="print-action">
                     {plan.steps.indexOf(step) + 1}. {step.action}
                   </p>
@@ -49,10 +49,7 @@ export function PrintPlan({ plan, doneIds }: { plan: RecoveryPlan; doneIds: Read
                   {phones.length > 0 ? (
                     <p className="print-phones">
                       {phones.map((c, i) => (
-                        <span key={c.label}>
-                          {i > 0 ? '  ·  ' : ''}
-                          {c.label}: {c.phone}
-                        </span>
+                        <span key={`${c}${i}`}>{c}</span>
                       ))}
                     </p>
                   ) : null}
@@ -63,6 +60,7 @@ export function PrintPlan({ plan, doneIds }: { plan: RecoveryPlan; doneIds: Read
         </div>
       ))}
       <p className="print-source">Sources: {sources}.</p>
+      {omitted ? <p className="print-foot">Some tips are left out here. See the full plan on screen.</p> : null}
       <p className="print-foot">Acting quickly can help. No one can promise money will come back.</p>
       <p className="print-foot">{config.demoNotice}</p>
     </div>

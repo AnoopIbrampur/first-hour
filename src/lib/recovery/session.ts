@@ -15,6 +15,8 @@ export interface PartialAnswers {
 export interface RecoverySession {
   answers: PartialAnswers;
   done: string[];
+  /** What each ticked step looked like when it was ticked. See `stepSignature`. */
+  sigs: Record<string, string>;
   facts: Partial<ReportFacts>;
 }
 
@@ -35,7 +37,7 @@ const FACT_KEYS: (keyof ReportFacts)[] = [
 ];
 
 export function emptySession(): RecoverySession {
-  return { answers: {}, done: [], facts: {} };
+  return { answers: {}, done: [], sigs: {}, facts: {} };
 }
 
 function pick<T extends string>(value: unknown, allowed: readonly T[]): T | undefined {
@@ -68,10 +70,13 @@ export function loadSession(): RecoverySession {
     const helper = pick(a.helper, Object.keys(HELPER_LABELS) as Helper[]);
     if (helper) answers.helper = helper;
     const done = Array.isArray(d.done) ? d.done.filter((x): x is string => typeof x === 'string') : [];
+    const sigs: Record<string, string> = {};
+    const rawSigs = (typeof d.sigs === 'object' && d.sigs !== null ? d.sigs : {}) as Record<string, unknown>;
+    for (const [id, sig] of Object.entries(rawSigs)) if (typeof sig === 'string') sigs[id] = sig;
     const facts: Partial<ReportFacts> = {};
     const f = (typeof d.facts === 'object' && d.facts !== null ? d.facts : {}) as Record<string, unknown>;
     for (const key of FACT_KEYS) if (typeof f[key] === 'string') facts[key] = f[key];
-    return { answers, done, facts };
+    return { answers, done, sigs, facts };
   } catch {
     return emptySession();
   }

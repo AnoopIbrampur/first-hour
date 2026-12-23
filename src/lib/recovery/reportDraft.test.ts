@@ -62,7 +62,7 @@ describe('buildReportDraft', () => {
 
 describe('labels', () => {
   it('cover every value', () => {
-    expect(Object.keys(EVENT_LABELS)).toHaveLength(7);
+    expect(Object.keys(EVENT_LABELS)).toHaveLength(8);
     expect(Object.keys(PAYMENT_LABELS)).toHaveLength(6);
     expect(Object.keys(WHEN_LABELS)).toHaveLength(4);
     expect(Object.keys(HELPER_LABELS)).toHaveLength(3);

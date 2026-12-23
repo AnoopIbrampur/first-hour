@@ -11,6 +11,7 @@ const EVENTS: EventId[] = [
   'shared_ssn_medicare',
   'shared_card_bank',
   'sent_money',
+  'not_sure',
 ];
 const PAYMENTS: PaymentMethod[] = ['card', 'bank_transfer', 'payment_app', 'gift_card', 'crypto', 'cash_check'];
 
@@ -140,6 +141,16 @@ describe('buildPlan: combined and ordering', () => {
     const got = ids(make({ events: ['remote_access', 'shared_password'] }));
     expect(got).not.toContain('change-passwords');
     expect(got.indexOf('scan-device')).toBeLessThan(got.indexOf('change-passwords-after-scan'));
+    // Spec change: passwords are first changed on another device, right after the bank call.
+    expect(got).toContain('change-passwords-other-device');
+    expect(got.indexOf('call-bank')).toBeLessThan(got.indexOf('change-passwords-other-device'));
+    expect(got.indexOf('change-passwords-other-device')).toBeLessThan(got.indexOf('scan-device'));
+  });
+  it('a bank call follows password, payment app, and not-sure answers, but not an empty one', () => {
+    expect(ids(make({ events: ['shared_password'] }))).toContain('call-bank');
+    expect(ids(make({ events: ['sent_money'], payments: ['payment_app'] }))).toContain('call-bank');
+    expect(ids(make({ events: ['not_sure'] }))).toContain('call-bank');
+    expect(ids(make({ events: [] }))).not.toContain('call-bank');
   });
   it('without remote access, passwords change right away', () => {
     const got = ids(make({ events: ['shared_password'] }));
@@ -255,7 +266,7 @@ describe('buildPlan: exhaustive properties', () => {
         }
       }
     }
-    expect(count).toBe(3 * 128 * 6 * 4 * 3);
+    expect(count).toBe(3 * 256 * 6 * 4 * 3);
   });
 });
 

@@ -15,6 +15,7 @@ export function Home() {
         <li>
           <Link
             to="/recover"
+            state={{ fromEntry: true }}
             className={`${choiceClass} border-action bg-action text-white hover:bg-ink`}
           >
             <span className="block text-[1.5rem] font-bold">Something already happened</span>

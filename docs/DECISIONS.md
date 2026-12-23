@@ -25,10 +25,19 @@ demo wording. The HTML title is filled from it at build time.
 **D7. One bank call, not five.** Several events lead to the same call, so `call-bank` is
 one step whose points grow with what happened. Duplicates cannot appear by design.
 
-**D8. Scan before new passwords when someone had remote access.** That is the FTC's order.
-Without remote access, changing the password comes straight away.
+**D8. After remote access: change key passwords now from another device, then scan.** IC3
+says to contact the bank and change passwords right away. The FTC says to scan the
+device first. Using a different device satisfies both. "Different device" is our reading, not
+a quote. With no other device, passwords wait until after the scan.
 
 **D9. Only a few gift card phone numbers are listed,** copied from the FTC page, with a
 link to the full FTC list. The number on the card itself always comes first.
 
 **D10. ESLint 9, not 10.** The accessibility lint plugin supports ESLint up to 9.
+
+**D11. "Not sure" is an answer of its own.** It leads to a bank call, a scan and account
+checks. Only "None of these" means nothing was shared. The bank call also appears for a
+shared password and for payment apps, because either can reach a bank account.
+
+**D12. Masking hides receiving account numbers too.** IC3 asks for them, but the tool cannot
+tell a scammer's account from the resident's. The page says to type it into the official form.

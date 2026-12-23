@@ -22,6 +22,8 @@ export function useCopy() {
   const [message, setMessage] = useState('');
 
   const copy = useCallback(async (text: string, failure: string) => {
+    // Clear first so a repeated copy is announced again.
+    setMessage('');
     let ok = false;
     try {
       if (navigator.clipboard?.writeText) {
@@ -32,6 +34,7 @@ export function useCopy() {
       ok = false;
     }
     if (!ok) ok = fallbackCopy(text);
+    await new Promise((resolve) => setTimeout(resolve, 80));
     setMessage(ok ? 'Copied' : failure);
   }, []);
 

@@ -26,7 +26,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     action: 'Stop all contact. Hang up, and do not reply.',
     reason: 'You do not have to explain or say goodbye. Every reply gives them another chance to push.',
     points: [
-      { text: 'Hang up now, even if they say not to.', condition: { safety: ['in_contact'] } },
+      { text: 'Hang up now, even if they say not to.', condition: { safety: ['in_contact', 'danger'] } },
       { text: 'Block their number or email address.' },
       { text: 'Keep the messages. You may need them for a report.', source: SOURCES.ic3Faq },
     ],
@@ -39,6 +39,12 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     kind: 'contact',
     action: 'Do not send money, move money, or share another code.',
     reason: 'Moving money to “protect it” is always a scam, even if the caller says they are from your bank.',
+    points: [
+      {
+        text: 'Do not hand cash, gold, or a card to anyone who comes to collect it.',
+        source: SOURCES.ic3Couriers,
+      },
+    ],
     sources: [SOURCES.ftcMoveMoney],
   },
   {
@@ -71,6 +77,24 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
         condition: { anyOf: { payments: ['card', 'bank_transfer'], unknownPayment: true } },
       },
       {
+        text: 'If you did not make or allow a payment, say so clearly. Different rules may protect you.',
+        condition: { anyOf: { events: ['sent_money'] } },
+        source: SOURCES.cfpbUnauthorized,
+      },
+      {
+        text: 'If you used Zelle, ask the bank to reverse the payment.',
+        condition: { anyOf: { payments: ['payment_app', 'bank_transfer'] } },
+      },
+      {
+        text: 'If the password was for a bank or card account, or you use the same one there, tell them.',
+        condition: { anyOf: { events: ['shared_password'] } },
+        source: SOURCES.identityTheftLost,
+      },
+      {
+        text: 'If you are not sure what was shared, say so. Ask them to look at recent activity with you.',
+        condition: { anyOf: { events: ['not_sure'] } },
+      },
+      {
         text: 'If you do not know how the money was sent, ask them to look at recent payments with you.',
         condition: { anyOf: { unknownPayment: true } },
       },
@@ -95,7 +119,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
         source: SOURCES.identityTheftLost,
       },
       {
-        text: 'If a debit card, PIN, or security code was stolen, tell the bank within two business days. That can limit what you owe.',
+        text: 'Tell the bank within two business days of finding out that a debit card, PIN, or security code was stolen. That can limit what you owe. If it has been longer, still call.',
         condition: { anyOf: { events: ['shared_card_bank'] } },
         source: SOURCES.cfpbUnauthorized,
       },
@@ -112,8 +136,8 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     ],
     condition: {
       anyOf: {
-        events: ['shared_code', 'remote_access', 'shared_card_bank'],
-        payments: ['card', 'bank_transfer', 'cash_check'],
+        events: ['shared_password', 'shared_code', 'remote_access', 'shared_card_bank', 'not_sure'],
+        payments: ['card', 'bank_transfer', 'payment_app', 'cash_check'],
         unknownPayment: true,
       },
     },
@@ -205,6 +229,28 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     sources: [SOURCES.ftcScammed],
   },
   {
+    id: 'change-passwords-other-device',
+    phase: 'now',
+    order: 59,
+    kind: 'access',
+    action: 'Use a different device to change your email and banking passwords.',
+    reason: 'The person who had access may have seen your passwords, and may still be logged in.',
+    points: [
+      { text: 'If you do not have another device, do this right after the scan below.' },
+      {
+        text: 'Also change the password for any account you shared a password or code for.',
+        condition: { anyOf: { events: ['shared_password', 'shared_code'] } },
+      },
+      { text: 'Sign out of all devices if the account lets you.', source: SOURCES.ftcHackedAccount },
+      {
+        text: 'Check that the recovery phone number and email address are still yours.',
+        source: SOURCES.ftcHackedAccount,
+      },
+    ],
+    condition: { anyOf: { events: ['remote_access'] } },
+    sources: [SOURCES.ic3TechSupport, SOURCES.ftcScammed],
+  },
+  {
     id: 'change-passwords',
     phase: 'now',
     order: 60,
@@ -212,6 +258,10 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     action: 'Change the password you shared.',
     reason: 'A new password helps keep them out of the account.',
     points: [
+      {
+        text: 'If you clicked a link on this device, use a different one for this if you can.',
+        condition: { anyOf: { events: ['clicked_link'] } },
+      },
       { text: 'If you use the same password anywhere else, change it there too.' },
       { text: 'Turn on two-factor authentication. That adds a second check when someone logs in.' },
       { text: 'If you cannot log in, contact the company to get the account back.', source: SOURCES.identityTheftLost },
@@ -248,7 +298,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     points: [
       { text: 'If you need help, ask the maker of the device or a company you already know and trust.', source: SOURCES.ftcScammed },
     ],
-    condition: { anyOf: { events: ['clicked_link', 'remote_access'] } },
+    condition: { anyOf: { events: ['clicked_link', 'remote_access', 'not_sure'] } },
     sources: [SOURCES.ftcPhishing, SOURCES.ftcScammed],
   },
   {
@@ -256,15 +306,10 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     phase: 'hour',
     order: 20,
     kind: 'access',
-    action: 'After the scan, change your passwords.',
+    action: 'After the scan, change any passwords you have not changed yet.',
     reason: 'Someone with access to the device may have seen them.',
     points: [
-      { text: 'Start with email and banking.' },
       { text: 'Turn on two-factor authentication. That adds a second check when someone logs in.' },
-      {
-        text: 'Include any account you shared a password or code for.',
-        condition: { anyOf: { events: ['shared_password', 'shared_code'] } },
-      },
     ],
     condition: { anyOf: { events: ['remote_access'] } },
     sources: [SOURCES.ftcScammed, SOURCES.ic3TechSupport],
@@ -419,7 +464,7 @@ export const RECOVERY_STEPS: RecoveryStep[] = [
     ],
     condition: {
       anyOf: {
-        events: ['shared_password', 'shared_code', 'remote_access', 'shared_card_bank', 'shared_ssn_medicare', 'sent_money'],
+        events: ['shared_password', 'shared_code', 'remote_access', 'shared_card_bank', 'shared_ssn_medicare', 'sent_money', 'not_sure'],
       },
     },
     sources: [SOURCES.cfpbUnauthorized, SOURCES.identityTheftLost],

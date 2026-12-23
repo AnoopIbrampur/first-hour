@@ -18,6 +18,8 @@ export interface PlanStep {
   action: string;
   reason: string;
   points: string[];
+  /** Points that only appear for some answers. Paper keeps these; generic points may be dropped. */
+  answerPoints: string[];
   contacts: OfficialContact[];
   scriptId?: ScriptId;
   sources: Source[];
@@ -78,11 +80,13 @@ function addSources(target: Source[], extra: readonly Source[]): void {
 
 function toPlanStep(step: RecoveryStep, answers: Answers): PlanStep {
   const points: string[] = [];
+  const answerPoints: string[] = [];
   const sources: Source[] = [];
   addSources(sources, step.sources);
   for (const point of step.points ?? []) {
     if (!matches(point.condition, answers)) continue;
     if (!points.includes(point.text)) points.push(point.text);
+    if (point.condition && !answerPoints.includes(point.text)) answerPoints.push(point.text);
     if (point.source) addSources(sources, [point.source]);
   }
   const planStep: PlanStep = {
@@ -92,6 +96,7 @@ function toPlanStep(step: RecoveryStep, answers: Answers): PlanStep {
     action: step.action,
     reason: step.reason,
     points,
+    answerPoints,
     contacts: [...(step.contacts ?? [])],
     sources,
   };
@@ -123,6 +128,7 @@ export function buildPlan(answers: Answers, steps: readonly RecoveryStep[] = REC
     }
     // Same id twice: keep one step, earliest position wins, points and sources are joined.
     for (const p of planStep.points) if (!existing.step.points.includes(p)) existing.step.points.push(p);
+    for (const p of planStep.answerPoints) if (!existing.step.answerPoints.includes(p)) existing.step.answerPoints.push(p);
     addSources(existing.step.sources, planStep.sources);
     for (const c of planStep.contacts) {
       if (!existing.step.contacts.some((x) => x.label === c.label && x.phone === c.phone && x.url === c.url)) {
@@ -153,4 +159,15 @@ export function buildPlan(answers: Answers, steps: readonly RecoveryStep[] = REC
     if (s.scriptId && !scripts.some((x) => x.id === s.scriptId)) scripts.push(CALL_SCRIPTS[s.scriptId]);
   }
   return { groups, steps: flat, scripts };
+}
+
+/**
+ * A short fingerprint of what a step tells the person to do: its points and contacts.
+ * A tick is only kept while the fingerprint is the same as when it was made.
+ */
+export function stepSignature(step: PlanStep): string {
+  const text = JSON.stringify([step.points, step.contacts.map((c) => [c.label, c.phone ?? '', c.url ?? ''])]);
+  let hash = 5381;
+  for (let i = 0; i < text.length; i++) hash = ((hash * 33) ^ text.charCodeAt(i)) >>> 0;
+  return hash.toString(36);
 }

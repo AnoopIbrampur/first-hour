@@ -7,7 +7,8 @@ export const EVENT_LABELS: Record<EventId, string> = {
   remote_access: 'Gave someone access to a computer or phone',
   shared_ssn_medicare: 'Shared a Social Security or Medicare number',
   shared_card_bank: 'Shared card or bank details',
-  sent_money: 'Sent money',
+  sent_money: 'Sent money, or money was taken',
+  not_sure: 'Not sure what was shared',
 };
 
 export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
@@ -16,7 +17,7 @@ export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
   payment_app: 'Payment app, such as Venmo, Cash App, or PayPal',
   gift_card: 'Gift card',
   crypto: 'Crypto',
-  cash_check: 'Cash or check',
+  cash_check: 'Cash, gold, or check',
 };
 
 export const WHEN_LABELS: Record<When, string> = {

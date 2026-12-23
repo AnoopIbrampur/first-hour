@@ -13,6 +13,7 @@ export const CALL_SCRIPTS: Record<ScriptId, CallScript> = {
       'Here is what happened: ____.',
       'The amount was ____. (Skip this if no money was sent.)',
       'Please protect my accounts and tell me about any payments that are still pending.',
+      'I did not make or allow this payment. (Say this only if it is true.)',
       'I am asking you to reverse the payment and refund the money. (Skip this if no money was sent.)',
     ],
     askBeforeHangingUp: [

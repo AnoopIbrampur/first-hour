@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
+import { Button } from '@/components/Button';
 import { Sheet } from '@/components/Sheet';
 import { PlanView } from '@/components/recovery/PlanView';
 import { QuestionScreen } from '@/components/recovery/QuestionScreen';
 import { pageTitle } from '@/lib/pageTitle';
 import {
   clearSession,
+  emptySession,
   firstUnanswered,
   hasProgressToLose,
   loadSession,
@@ -25,6 +27,21 @@ export default function Recover() {
   const [session, setSession] = useState<RecoverySession>(loadSession);
   const [params] = useSearchParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Set only when the person came from Home or the header to a finished plan. The redirect to
+  // the plan drops the mark from history, so a reload or finishing the questions never shows it.
+  const [cameFromEntry, setCameFromEntry] = useState(
+    () =>
+      (location.state as { fromEntry?: boolean } | null)?.fromEntry === true &&
+      toAnswers(loadSession().answers) !== null,
+  );
+  // Opening the page again from Home or the header while already here also counts.
+  const [seenKey, setSeenKey] = useState(location.key);
+  if (seenKey !== location.key) {
+    setSeenKey(location.key);
+    const mark = (location.state as { fromEntry?: boolean } | null)?.fromEntry === true;
+    if (mark && toAnswers(session.answers) !== null) setCameFromEntry(true);
+  }
   const step = params.get('step');
   const rootRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -55,7 +72,7 @@ export default function Recover() {
       h1.focus();
       window.scrollTo(0, 0);
     }
-  }, [view]);
+  }, [view, step]);
 
   const go = useCallback((to: View) => navigate(`/recover?step=${to}`), [navigate]);
 
@@ -73,27 +90,48 @@ export default function Recover() {
   const complete = toAnswers(answers);
 
   if (view === 'plan' && complete) {
+    const startNew = () => {
+      clearSession();
+      setSession(emptySession());
+      setCameFromEntry(false);
+      navigate('/recover?step=safety');
+    };
     return (
       <Sheet>
         <div ref={rootRef}>
+          {cameFromEntry ? (
+            <div
+              role="group"
+              aria-label="Plan from earlier"
+              className="mb-6 flex flex-col items-start gap-3 rounded-sheet border-l-4 border-caution bg-caution-tint p-4"
+            >
+              <p className="font-bold">This plan was started earlier on this device.</p>
+              <Button variant="secondary" onClick={startNew}>
+                Start a new plan
+              </Button>
+            </div>
+          ) : null}
           <PlanView
             answers={complete}
             done={session.done}
+            sigs={session.sigs}
             facts={session.facts}
             needsConfirm={hasProgressToLose(session)}
-            onToggle={(id, isDone) =>
-              setSession((s) => ({
-                ...s,
-                done: isDone ? [...s.done.filter((d) => d !== id), id] : s.done.filter((d) => d !== id),
-              }))
+            onToggle={(id, isDone, sig) =>
+              setSession((s) => {
+                const sigs = { ...s.sigs };
+                if (isDone) sigs[id] = sig;
+                else delete sigs[id];
+                return {
+                  ...s,
+                  sigs,
+                  done: isDone ? [...s.done.filter((d) => d !== id), id] : s.done.filter((d) => d !== id),
+                };
+              })
             }
             onFacts={(facts: Partial<ReportFacts>) => setSession((s) => ({ ...s, facts }))}
             onChange={() => go('safety')}
-            onStartOver={() => {
-              clearSession();
-              setSession({ answers: {}, done: [], facts: {} });
-              navigate('/recover?step=safety');
-            }}
+            onStartOver={startNew}
           />
         </div>
       </Sheet>

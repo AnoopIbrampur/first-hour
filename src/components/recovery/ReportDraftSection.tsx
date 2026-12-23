@@ -67,6 +67,8 @@ export function ReportDraftSection({
                   <textarea
                     id={id}
                     rows={4}
+                    spellCheck={false}
+                    autoComplete="off"
                     value={facts[f.key] ?? ''}
                     onChange={(e) => onFacts({ ...facts, [f.key]: e.target.value })}
                     className={inputClass}
@@ -75,6 +77,8 @@ export function ReportDraftSection({
                   <input
                     id={id}
                     type="text"
+                    spellCheck={false}
+                    autoComplete="off"
                     value={facts[f.key] ?? ''}
                     onChange={(e) => onFacts({ ...facts, [f.key]: e.target.value })}
                     className={inputClass}
@@ -95,6 +99,12 @@ export function ReportDraftSection({
             <span>
               <strong>{masked}</strong> Please check the draft before you copy it. Do not add those numbers or codes
               back.
+              {draft.masked.includes('account') ? (
+                <>
+                  {' '}
+                  If the official form asks where the money went, type that account number there.
+                </>
+              ) : null}
             </span>
           </p>
         ) : null}

@@ -27,7 +27,7 @@ export const WHEN_LABELS: Record<When, string> = {
 };
 
 export const HELPER_LABELS: Record<Helper, string> = {
-  self: 'I am the person this happened to',
-  family: 'I am a family member',
-  staff: 'I am staff helping a resident',
+  self: 'The person it happened to',
+  family: 'A family member or friend',
+  staff: 'Staff',
 };

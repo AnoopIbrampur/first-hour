@@ -1,7 +1,8 @@
 import { forwardRef, type ReactNode } from 'react';
 import type { CheckResult, Limit, LinkFinding, Reason, RiskLevel } from '@/lib/detector';
 import { Button } from '@/components/Button';
-import { CarefulIcon, HighRiskIcon, InfoCircleIcon, PhoneIcon } from './icons';
+import { CarefulIcon, HighRiskIcon, InfoCircleIcon } from './icons';
+import { Call911, DangerLine } from './Emergency';
 
 interface Look {
   title: string;
@@ -58,6 +59,7 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
   const look = judged ? LOOK[result.level] : CANNOT_JUDGE;
   const nextStep = judged ? result.nextStep : result.message;
   // Seen once: if the next step already names 911, its 911 becomes the link instead.
+  const alreadyNamed = nextStep.includes('I already clicked');
   const names911 = /\b911\b/.test(nextStep);
   // The same link written twice in the message is listed once.
   const links = result.links.filter((l, i) => result.links.findIndex((o) => o.raw === l.raw) === i);
@@ -72,21 +74,17 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
             {look.title}
           </h2>
         </div>
-        {names911 ? null : (
-          <p className="flex max-w-none items-center gap-3 text-xl text-ink">
-            <span className="text-urgent">
-              <PhoneIcon />
-            </span>
-            <span>
-              If someone is threatening you or you are in danger, <Call911 />.
-            </span>
-          </p>
-        )}
+        {names911 ? null : <DangerLine />}
         <p className="max-w-none text-2xl font-bold">
           {names911
             ? nextStep.split(/(\b911\b)/).map((part, i) => (part === '911' ? <Call911 key={i} label="911" /> : part))
             : nextStep}
         </p>
+        {alreadyNamed ? null : (
+          <p className="max-w-none">
+            If you already shared something or paid, choose “I already clicked, replied or paid” below.
+          </p>
+        )}
       </div>
 
       {result.reasons.length > 0 ? <Reasons reasons={result.reasons} links={links} judged={judged} /> : null}
@@ -125,18 +123,6 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
     </section>
   );
 });
-
-/** A 911 link with a 48 pixel target. */
-function Call911({ label = 'call 911' }: { label?: string }) {
-  return (
-    <a
-      href="tel:911"
-      className="inline-flex min-h-12 items-center font-bold text-action underline underline-offset-4"
-    >
-      {label}
-    </a>
-  );
-}
 
 function Reasons({ reasons, links, judged }: { reasons: Reason[]; links: LinkFinding[]; judged: boolean }) {
   return (

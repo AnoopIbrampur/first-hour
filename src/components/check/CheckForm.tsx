@@ -3,6 +3,7 @@ import type { InputKind } from '@/lib/detector';
 import { Button } from '@/components/Button';
 import { Choice, ChoiceGroup } from '@/components/Choice';
 import { CarefulIcon } from './icons';
+import { DangerLine } from './Emergency';
 import { SHOT_NOTICE_ID, ScreenshotInput } from './ScreenshotInput';
 import { useScreenshot } from './useScreenshot';
 
@@ -123,10 +124,13 @@ export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, fo
       </div>
 
       {failed ? (
-        <p role="alert" className="flex items-start gap-3 rounded-sheet border-l-4 border-caution bg-caution-tint p-3 font-bold">
-          <CarefulIcon size={24} />
-          <span>Something went wrong and we could not check this. Try again, or ask someone you trust.</span>
-        </p>
+        <div role="alert" className="space-y-3">
+          <p className="flex items-start gap-3 rounded-sheet border-l-4 border-caution bg-caution-tint p-3 font-bold">
+            <CarefulIcon size={24} />
+            <span>Something went wrong and we could not check this. Try again, or ask someone you trust.</span>
+          </p>
+          <DangerLine />
+        </div>
       ) : null}
 
       <Button type="submit" disabled={busy || reading} className="w-full sm:w-auto">

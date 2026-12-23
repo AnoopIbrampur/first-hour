@@ -70,6 +70,9 @@ describe('check result', () => {
     await check(user, SCAM);
     const heading = await screen.findByRole('heading', { level: 2, name: 'High risk' });
     expect(heading).toHaveFocus();
+    expect(
+      screen.getByText('If you already shared something or paid, choose “I already clicked, replied or paid” below.'),
+    ).toBeInTheDocument();
     const text = document.body.textContent ?? '';
     const order = [
       'High risk',
@@ -79,7 +82,7 @@ describe('check result', () => {
       'This tool looks for known warning signs. It can miss things.',
       'I already clicked, replied or paid',
       'Check something else',
-    ].map((s) => text.indexOf(s));
+    ].map((s) => (s === 'I already clicked, replied or paid' ? text.lastIndexOf(s) : text.indexOf(s)));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(screen.getAllByRole('heading', { level: 4 }).length).toBeLessThanOrEqual(4);
@@ -208,6 +211,15 @@ describe('when checking fails', () => {
     );
     expect(screen.getByRole('textbox')).toHaveValue(SCAM);
     expect(screen.getByRole('button', { name: 'Check this message' })).toBeEnabled();
+  });
+
+  it('shows the same 911 line as a result', async () => {
+    vi.spyOn(rulesDetector, 'check').mockRejectedValue(new Error('boom'));
+    const user = setup();
+    await check(user, SCAM);
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('If someone is threatening you or you are in danger, call 911.');
+    expect(alert.querySelector('a[href="tel:911"]')).not.toBeNull();
   });
 });
 

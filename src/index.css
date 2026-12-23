@@ -186,3 +186,31 @@
     font-size: 10pt;
   }
 }
+
+/* Print: the monthly summary tables sit in two columns on one sheet. */
+@media print {
+  .print-columns {
+    column-count: 2;
+    column-gap: 18pt;
+  }
+
+  .print-columns .print-group {
+    break-inside: avoid;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+  }
+
+  .print-table td {
+    padding: 1pt 0;
+    border-bottom: 0.5pt solid #000;
+  }
+
+  .print-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+  }
+}

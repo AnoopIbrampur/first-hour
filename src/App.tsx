@@ -19,7 +19,7 @@ export function App() {
             <Route path="/" element={<Home />} />
             <Route path="/check" element={<Check />} />
             <Route path="/recover" element={<Recover />} />
-            <Route path="/staff" element={<Staff />} />
+            <Route path="/staff/*" element={<Staff />} />
             <Route path="/communities" element={<Communities />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

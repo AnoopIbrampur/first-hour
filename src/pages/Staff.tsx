@@ -1,11 +1,55 @@
-import { PageHeading } from '@/components/PageHeading';
+import { Route, Routes } from 'react-router';
+import { IncidentDetail } from '@/components/staff/IncidentDetail';
+import { IncidentList } from '@/components/staff/IncidentList';
+import { NewIncident } from '@/components/staff/NewIncident';
+import { StaffProvider, useStaff } from '@/components/staff/StaffContext';
+import { SummaryView } from '@/components/staff/SummaryView';
 import { Sheet } from '@/components/Sheet';
+import { NOT_SAVING_NOTICE, createIncidentStore, type IncidentStore } from '@/lib/incidents/store';
 
-export default function Staff() {
+let shared: IncidentStore | undefined;
+/** One store for the whole visit, so records kept only in memory survive moving between pages. */
+function sharedStore(): IncidentStore {
+  shared ??= createIncidentStore();
+  return shared;
+}
+
+function Notices() {
+  const { store, message, problem } = useStaff();
   return (
-    <Sheet>
-      <PageHeading>For staff</PageHeading>
-      <p>This page will help you support a resident who is worried.</p>
+    <>
+      <section aria-label="Demo notice" className="mb-4 rounded-sheet border-l-4 border-caution bg-caution-tint p-4 print:hidden">
+        <p className="font-bold">
+          Records stay only in this browser. This is a demo. Do not enter real resident records.
+        </p>
+      </section>
+      {store.kind === 'memory' ? (
+        <p role="status" className="mb-4 rounded-sheet border-l-4 border-caution bg-caution-tint p-4 font-bold print:hidden">
+          {NOT_SAVING_NOTICE}
+        </p>
+      ) : null}
+      <div role="status" className="print:hidden">
+        {message ? <p className="mb-4 font-bold">{message}</p> : null}
+      </div>
+      <div role="alert" className="print:hidden">
+        {problem ? <p className="mb-4 font-bold text-urgent">{problem}</p> : null}
+      </div>
+    </>
+  );
+}
+
+export default function Staff({ store }: { store?: IncidentStore }) {
+  return (
+    <Sheet wide>
+      <StaffProvider store={store ?? sharedStore()}>
+        <Notices />
+        <Routes>
+          <Route index element={<IncidentList />} />
+          <Route path="new" element={<NewIncident />} />
+          <Route path="summary" element={<SummaryView />} />
+          <Route path=":id" element={<IncidentDetail />} />
+        </Routes>
+      </StaffProvider>
     </Sheet>
   );
 }

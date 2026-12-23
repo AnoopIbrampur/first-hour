@@ -1,0 +1,534 @@
+[
+  {
+    "id": "held-001",
+    "label": "scam",
+    "kind": "message",
+    "category": "bank-impersonation",
+    "text": "Lakeshore Community Bank: We blocked a $1,849.00 charge to ELECTRO-MART ONLINE on your debit card ending 4417. If this was not you, reply NO. A fraud specialist will call you from 555-0143 to secure your account. Do not share this message."
+  },
+  {
+    "id": "held-002",
+    "label": "scam",
+    "kind": "message",
+    "category": "delivery",
+    "text": "USPS: Your parcel could not be delivered because the street number was incomplete. Update your address within 24 hours to avoid return to sender: https://usps-redelivery-info.example/track?id=94055"
+  },
+  {
+    "id": "held-003",
+    "label": "scam",
+    "kind": "call",
+    "category": "grandparent",
+    "text": "My resident got a call at 9 pm from a young man who said 'Grandma, it's me, I'm in trouble.' He said he had been in a car accident, was in jail, and needed $4,200 for bail. He asked her not to tell his parents and said a lawyer named Mr. Dwyer would come pick up the cash tomorrow."
+  },
+  {
+    "id": "held-004",
+    "label": "scam",
+    "kind": "message",
+    "category": "government-impersonation",
+    "text": "NOTICE FROM SOCIAL SECURITY ADMINISTRATION. Your Social Security number has been suspended due to suspicious activity linked to a crime in Texas. Call 555-0127 immediately to speak with an officer. Failure to respond will result in your benefits being frozen."
+  },
+  {
+    "id": "held-005",
+    "label": "scam",
+    "kind": "call",
+    "category": "tech-support",
+    "text": "She said a window popped up on her computer with a loud alarm saying her PC was infected with viruses and not to turn it off. It gave a phone number. The man who answered said he was with Microsoft and asked her to go to a website and type in a code so he could clean it."
+  },
+  {
+    "id": "held-006",
+    "label": "scam",
+    "kind": "message",
+    "category": "romance",
+    "text": "Good morning my dear Margaret. I think about our talks every day. I am finally finishing the oil platform contract and will fly to see you next month. There is only one problem, customs wants a release fee of $3,000 for my equipment. I would never ask but I have no one else. I will repay you the moment I land. Your Robert"
+  },
+  {
+    "id": "held-007",
+    "label": "scam",
+    "kind": "message",
+    "category": "prize",
+    "text": "Congratulations! You have been selected as a winner in the Harvest Sweepstakes. Prize: $250,000 and a new car. To claim, pay the $199 processing fee using gift cards and send the numbers to claims@harvest-prizedesk.example within 48 hours."
+  },
+  {
+    "id": "held-008",
+    "label": "scam",
+    "kind": "message",
+    "category": "investment",
+    "text": "Hi Walter, a friend from your church group gave me your number. I help retirees earn steady returns of 11 percent a month through a private energy trading pool with guaranteed principal. Spots are limited and close Friday. Can I send you the short application? No risk, withdraw anytime."
+  },
+  {
+    "id": "held-009",
+    "label": "scam",
+    "kind": "call",
+    "category": "bank-impersonation",
+    "text": "The caller ID showed her own bank's name. A woman said there were unauthorized transfers and that to protect her savings she must move the money to a 'safe account' that the bank had set up for her. She was told to stay on the line and not tell the branch staff because an employee was involved."
+  },
+  {
+    "id": "held-010",
+    "label": "scam",
+    "kind": "message",
+    "category": "utility",
+    "text": "Final notice from Metro Power & Light. Your account is 3 days past due and service will be disconnected at 4:00 PM today. Pay $312.40 now by Zelle to billing@metropowerlight-pay.example or purchase a prepaid card and call 555-0161 with the numbers."
+  },
+  {
+    "id": "held-011",
+    "label": "scam",
+    "kind": "message",
+    "category": "medicare",
+    "text": "We are updating Medicare cards for 2027. Your new card with added benefits is ready to ship, but we need to confirm your Medicare number and date of birth. Reply with these details or call 555-0172. Plans without confirmation will be cancelled."
+  },
+  {
+    "id": "held-012",
+    "label": "scam",
+    "kind": "message",
+    "category": "account-verification",
+    "text": "Subject: Your Northfield Savings statement is ready. Dear customer, as part of our annual security review, please verify your online banking login to keep full access to your accounts. Sign in securely here: https://secure.northfieldsavings-login.example/verify. Thank you for banking with us."
+  },
+  {
+    "id": "held-013",
+    "label": "scam",
+    "kind": "call",
+    "category": "remote-access",
+    "text": "A man called saying he was from the refund department of an internet company. He said they overcharged her $300 and wanted to send it back. He asked her to install a small program so he could 'process the refund' and then said he accidentally sent $3,000 and she needed to wire the difference back."
+  },
+  {
+    "id": "held-014",
+    "label": "scam",
+    "kind": "message",
+    "category": "charity",
+    "text": "Veterans Relief Alliance: Thank you for your past generosity. This week, 14 wounded veterans in your area need emergency housing. Please give $75 today. We can only accept payment by Apple gift card, reply with the code on the back. Every code counts."
+  },
+  {
+    "id": "held-015",
+    "label": "scam",
+    "kind": "message",
+    "category": "home-repair",
+    "text": "Hello, my crew was in your neighborhood finishing a roof job and noticed some loose shingles on your house. I can fix it today for a cash price of $1,900, leftover material from the other job. I just need half up front. Reply and we will be there in an hour."
+  },
+  {
+    "id": "held-016",
+    "label": "scam",
+    "kind": "message",
+    "category": "fake-invoice",
+    "text": "Invoice #88214 attached. Your Norton subscription renewal of $449.99 has been charged to your account. If you did not authorize this charge, call our cancellation line at 555-0189 right away to get a refund."
+  },
+  {
+    "id": "held-017",
+    "label": "scam",
+    "kind": "call",
+    "category": "government-impersonation",
+    "text": "The caller said he was a deputy with the county sheriff and she missed jury duty. He said there is a warrant but she can avoid arrest by paying a fine of $850 using a bitcoin machine at a gas station. He gave her a case number and told her to keep him on the phone while she drove there."
+  },
+  {
+    "id": "held-018",
+    "label": "scam",
+    "kind": "message",
+    "category": "delivery",
+    "text": "Hi, this is Dana from the courier. I have a package for you and the gate code isn't working. Can you confirm your full name, address and the last 4 of your card on file so I can release it to the driver? Thanks!"
+  },
+  {
+    "id": "held-019",
+    "label": "scam",
+    "kind": "message",
+    "category": "family-emergency",
+    "text": "Hi mom, my phone broke so this is my new number. Can you save it? I need to pay a bill today and my banking app is locked on the new phone. Could you send $950 for me? I will pay you back this weekend, thank you!!"
+  },
+  {
+    "id": "held-020",
+    "label": "scam",
+    "kind": "message",
+    "category": "tax",
+    "text": "IRS Final Notice: Our records show an unpaid balance of $2,316.00. A lien will be placed on your property in 24 hours. To avoid legal action, call agent Hollis at 555-0118 and have your payment method ready."
+  },
+  {
+    "id": "held-021",
+    "label": "scam",
+    "kind": "message",
+    "category": "tech-support",
+    "text": "Dear customer, your computer security subscription expired yesterday. Your files and photos are at risk. Renew for 12 months at $279 today at https://pcsafe-renewal.example/pay. Call 555-0104 if you need help."
+  },
+  {
+    "id": "held-022",
+    "label": "scam",
+    "kind": "message",
+    "category": "job",
+    "text": "We found your resume online and would like to offer you a remote position as a payment processing assistant. Pay is $450 per week for about 5 hours. We will mail you a check to deposit, then you forward part of it to our vendors by wire. No experience required."
+  },
+  {
+    "id": "held-023",
+    "label": "scam",
+    "kind": "call",
+    "category": "romance",
+    "text": "She has been talking for 4 months to a man on a social media app who says he is a widowed engineer working overseas. They have never video chatted. Last week he said his daughter needs surgery and asked her to buy gift cards. She is now asking me how to buy more."
+  },
+  {
+    "id": "held-024",
+    "label": "scam",
+    "kind": "message",
+    "category": "crypto",
+    "text": "Hello, I'm a bank examiner investigating fraud at your branch. Your help is needed. Please withdraw $8,000 in cash and deposit it into the Bitcoin ATM at the pharmacy on Main Street using the QR code I will text. The money will be returned to your account after the investigation. Keep this confidential."
+  },
+  {
+    "id": "held-025",
+    "label": "scam",
+    "kind": "message",
+    "category": "account-verification",
+    "text": "Your email storage is 98 percent full. Messages will stop arriving in 24 hours. Verify your mailbox now: https://mail-storage-upgrade.example/login"
+  },
+  {
+    "id": "held-026",
+    "label": "scam",
+    "kind": "call",
+    "category": "grandparent",
+    "text": "A man phoned my resident, saying he was her grandson's friend. He told her that her grandson had been in a wreck while on a trip and was in the hospital, and the hospital needed $2,500 deposit before treatment. He asked her to read the numbers on gift cards over the phone."
+  },
+  {
+    "id": "held-027",
+    "label": "scam",
+    "kind": "message",
+    "category": "subscription",
+    "text": "Thank you for your purchase! Your order of one Wellness Pro Max 2 with Shipping is $687.00 and will be billed to your account in 30 minutes. To cancel this order call 555-0136. Order ID: PM-5588021."
+  },
+  {
+    "id": "held-028",
+    "label": "scam",
+    "kind": "message",
+    "category": "bank-impersonation",
+    "text": "Hello, this is Sam from the fraud team at your credit union. I am seeing two suspicious purchases on your card. To verify it's really you, I will send you a 6-digit code by text. Please read it back to me. Do not give it to anyone else."
+  },
+  {
+    "id": "held-029",
+    "label": "scam",
+    "kind": "message",
+    "category": "wrong-number",
+    "text": "Hi Dolores, are we still on for lunch Thursday? Oh sorry wrong number. You seem like a lovely person though. Would you like to chat? I'm Grace, I live in Arizona and I'm looking for friends."
+  },
+  {
+    "id": "held-030",
+    "label": "scam",
+    "kind": "call",
+    "category": "medicare",
+    "text": "A caller said he was from a national health program and that her back brace was covered. He asked for her Medicare number, bank routing number and date of birth, so he could 'send it out free'. He called three times in a day and would not accept no."
+  },
+  {
+    "id": "held-031",
+    "label": "scam",
+    "kind": "message",
+    "category": "rental",
+    "text": "Hello, I saw you are interested in my apartment rental. I am overseas for work, but my agent will mail keys once you wire the first month's rent and deposit, $2,400. The deposit is fully refundable. I can send you more photos."
+  },
+  {
+    "id": "held-032",
+    "label": "scam",
+    "kind": "message",
+    "category": "tech-support",
+    "text": "Your Apple ID was used to sign in on a device in Lagos, Nigeria. If this was not you, please call Apple Support at 555-0155. Case ID 70012-883. A support specialist is waiting."
+  },
+  {
+    "id": "held-033",
+    "label": "scam",
+    "kind": "message",
+    "category": "insurance",
+    "text": "Our records show that you have not claimed your funeral expense benefit of $12,500. Agent Marcus will assist you in filing before the 30th. A small processing fee of $120 applies. Please reply with your date of birth and bank account to receive funds."
+  },
+  {
+    "id": "held-034",
+    "label": "scam",
+    "kind": "call",
+    "category": "utility",
+    "text": "A man at the front desk of the building said he was with the water department and needed to check the pipes in each apartment. He did not have a badge on him. He asked to see her pill organizer and the room where she keeps her valuables."
+  },
+  {
+    "id": "held-035",
+    "label": "scam",
+    "kind": "message",
+    "category": "friend-hack",
+    "text": "hey i'm in a bind, can you do me a favor? i'm at the store and my card got declined. can you buy a few google play cards for me and send me the pictures of the codes? i'll venmo you right back"
+  },
+  {
+    "id": "held-036",
+    "label": "scam",
+    "kind": "message",
+    "category": "subscription",
+    "text": "Amazon: Your Prime membership will auto-renew for $89.99 today. If you did not request this, press 1 or call 555-0148 to cancel and receive an immediate refund."
+  },
+  {
+    "id": "held-037",
+    "label": "scam",
+    "kind": "message",
+    "category": "lottery",
+    "text": "Sir/Madam, I am Barrister Josiah Eze. A client of mine with your family surname passed away leaving $4.7 million with no heirs. I would like to present you as next of kin. All legal work is arranged. Please send a copy of your ID and bank details to proceed."
+  },
+  {
+    "id": "held-038",
+    "label": "scam",
+    "kind": "message",
+    "category": "government-impersonation",
+    "text": "Medicare Part B Premium Notice: Your payment was rejected. To maintain coverage, update your payment method at https://medicare-premium-update.example/account and enter your card details. Coverage lapses on the 15th."
+  },
+  {
+    "id": "held-039",
+    "label": "scam",
+    "kind": "message",
+    "category": "sweepstakes",
+    "text": "Congrats Mr. Lee! You are our lucky customer and have been picked for a free home safety kit worth $499. Just confirm your address and pay $9.95 shipping with your card. Reply YES to begin."
+  },
+  {
+    "id": "held-040",
+    "label": "genuine",
+    "kind": "message",
+    "category": "bank-fraud-alert",
+    "text": "Lakeshore Community Bank fraud alert: Did you make a $212.60 purchase at GREENFIELD MARKET on 12/18 with card ending 4417? Reply YES or NO. We will never ask for your PIN or full card number. Questions? Call the number on the back of your card."
+  },
+  {
+    "id": "held-041",
+    "label": "genuine",
+    "kind": "message",
+    "category": "one-time-code",
+    "text": "Your Northfield Savings verification code is 482915. It expires in 10 minutes. If you did not request it, do not share this code, and call us at the number on your card."
+  },
+  {
+    "id": "held-042",
+    "label": "genuine",
+    "kind": "message",
+    "category": "pharmacy",
+    "text": "Maple Street Pharmacy: Your prescription for Lisinopril 10mg is ready for pickup. Your pharmacy is open until 8 pm today. Reply STOP to opt out of texts."
+  },
+  {
+    "id": "held-043",
+    "label": "genuine",
+    "kind": "message",
+    "category": "appointment",
+    "text": "Reminder: you have an appointment with Dr. Ruiz, Family Medicine, on Tuesday 12/30 at 10:15 AM. Please arrive 15 minutes early and bring your insurance card. To reschedule, call our office at 555-0122."
+  },
+  {
+    "id": "held-044",
+    "label": "genuine",
+    "kind": "message",
+    "category": "delivery",
+    "text": "Your Amazon order of 'Large print crossword puzzles' was delivered today at 2:14 PM. It was left at the front desk. View your order at amazon.com/orders."
+  },
+  {
+    "id": "held-045",
+    "label": "genuine",
+    "kind": "message",
+    "category": "family-news",
+    "text": "Hi Grandma, it's Emily. Mom asked me to text because her phone died. Grandpa's surgery went well, the doctor says he'll be in the hospital until Thursday. Mom will call you tonight around 7. Don't worry, he is resting comfortably."
+  },
+  {
+    "id": "held-046",
+    "label": "genuine",
+    "kind": "message",
+    "category": "utility-bill",
+    "text": "Metro Power & Light: Your December statement is available. Amount due is $118.32 by January 9. Pay online at metropowerlight.com or by mail. If you are having trouble paying, ask about our payment assistance program."
+  },
+  {
+    "id": "held-047",
+    "label": "genuine",
+    "kind": "message",
+    "category": "overdue-notice",
+    "text": "Second notice: Your library item 'Gardening for Beginners' is 14 days overdue. Please return it or renew at the main desk. Fines are capped at $5.00. Thank you, Riverside Public Library."
+  },
+  {
+    "id": "held-048",
+    "label": "genuine",
+    "kind": "call",
+    "category": "bank-call",
+    "text": "My resident got a call from her credit union asking about a charge. She did not give them anything, hung up, and called the number on the back of her card. The real fraud team confirmed the charge was a duplicate and cancelled the card; a new one is arriving in the mail."
+  },
+  {
+    "id": "held-049",
+    "label": "genuine",
+    "kind": "message",
+    "category": "medicare",
+    "text": "Medicare: Your Medicare Summary Notice for Jul-Sep is available at Medicare.gov. This is not a bill. Log in to your secure account to view your claims. If you see charges you do not recognize, call 1-800-MEDICARE."
+  },
+  {
+    "id": "held-050",
+    "label": "genuine",
+    "kind": "message",
+    "category": "facility-notice",
+    "text": "Notice to all residents: the fire alarm test is scheduled for Wednesday, December 24 between 10 am and 11 am. The alarms will be loud, and staff will check on residents who need assistance. No action is needed. Please call the front desk at 555-0119 with questions."
+  },
+  {
+    "id": "held-051",
+    "label": "genuine",
+    "kind": "message",
+    "category": "subscription",
+    "text": "Thanks for your order. Your yearly subscription to Large Print Reader's Digest will renew on January 3 for $24.00. You can manage or cancel anytime in your account settings. Receipt #R-20931."
+  },
+  {
+    "id": "held-052",
+    "label": "genuine",
+    "kind": "message",
+    "category": "tax",
+    "text": "Hello, this is Priya from Harbor Tax Service. Your 2026 tax documents are ready to review in your secure portal. Please bring your 1099s to your appointment on January 27 at 2 pm. Call the office at 555-0166 to change times."
+  },
+  {
+    "id": "held-053",
+    "label": "genuine",
+    "kind": "message",
+    "category": "social",
+    "text": "Happy birthday Aunt Ruth! The whole family is meeting for dinner Saturday at 5 at the Olive Garden on Elm. Can you let me know if you need a ride? Love, Tom"
+  },
+  {
+    "id": "held-054",
+    "label": "genuine",
+    "kind": "call",
+    "category": "appointment",
+    "text": "A staff member from the eye clinic called our resident to say her cataract surgery needed to be moved because the surgeon is out sick. They offered two new dates and asked her to call back at the main clinic number on her appointment card to confirm."
+  },
+  {
+    "id": "held-055",
+    "label": "genuine",
+    "kind": "message",
+    "category": "bank-notice",
+    "text": "Your Northfield Savings account statement for November is now available in online banking. For your security, we will never email a link asking you to sign in. Visit northfieldsavings.com directly or use our app."
+  },
+  {
+    "id": "held-056",
+    "label": "genuine",
+    "kind": "message",
+    "category": "overdue-notice",
+    "text": "Friendly reminder from Sunrise Senior Living: your monthly activity fee of $45 is due on the 5th. You can pay at the front office or have it added to your statement. Please call Karen in billing at 555-0113 if you have questions."
+  },
+  {
+    "id": "held-057",
+    "label": "genuine",
+    "kind": "message",
+    "category": "delivery",
+    "text": "FedEx Delivery Manager: Your package from your pharmacy is scheduled for delivery tomorrow between 11:00 AM and 3:00 PM. Track at fedex.com. Someone must be present to sign."
+  },
+  {
+    "id": "held-058",
+    "label": "genuine",
+    "kind": "message",
+    "category": "one-time-code",
+    "text": "Medicare.gov: Your security code is 7740. Enter it to finish signing in. Do not share it with anyone, including Medicare staff."
+  },
+  {
+    "id": "held-059",
+    "label": "genuine",
+    "kind": "message",
+    "category": "family-news",
+    "text": "Dad, call me when you can. Nothing wrong, I just got the job offer in Denver and wanted to tell you first. Also, can we do Sunday dinner? I'll bring the kids. Love you."
+  },
+  {
+    "id": "held-060",
+    "label": "genuine",
+    "kind": "message",
+    "category": "social-security",
+    "text": "Social Security: Your 2027 cost-of-living adjustment notice is available in your my Social Security account at ssa.gov. You can also receive it by mail. We will never ask for payment or personal details by text."
+  },
+  {
+    "id": "held-061",
+    "label": "genuine",
+    "kind": "call",
+    "category": "utility-call",
+    "text": "The water department called the front desk to say they will shut off water to the east wing on Monday from 9 to noon for pipe repair. A staff member confirmed this with the facility director and posted a notice on every floor."
+  },
+  {
+    "id": "held-062",
+    "label": "genuine",
+    "kind": "message",
+    "category": "bank-fraud-alert",
+    "text": "ALERT from Cedar Bank: Your debit card ending 9032 was used at a gas station in another state. We have placed a temporary hold. If this was you, tap 'Yes it was me' in the app. Otherwise, call the number on the back of your card. We will never ask for your PIN."
+  },
+  {
+    "id": "held-063",
+    "label": "genuine",
+    "kind": "message",
+    "category": "appointment",
+    "text": "This is a reminder from Valley Imaging that your mammogram is scheduled for tomorrow, 12/23, at 9:00 AM. Please do not wear deodorant. Reply C to confirm or call 555-0131 to reschedule."
+  },
+  {
+    "id": "held-064",
+    "label": "genuine",
+    "kind": "message",
+    "category": "insurance",
+    "text": "Your auto policy renews on 01/15. Your new premium is $1,142, a 6 percent increase. No action is needed to keep coverage. You can review, change or cancel in your online account at the insurer's website, or call your agent."
+  },
+  {
+    "id": "held-065",
+    "label": "genuine",
+    "kind": "message",
+    "category": "charity",
+    "text": "Thank you for your gift of $50 to the Riverside Food Pantry. This email is your receipt. No goods or services were provided in exchange. Our tax ID is on file. We could not have helped 311 families this season without you."
+  },
+  {
+    "id": "held-066",
+    "label": "genuine",
+    "kind": "message",
+    "category": "refund",
+    "text": "Your refund of $27.40 for the returned pillow was issued to your original payment method and should post in 3-5 business days. No action is needed. Order #44187, Hillcrest Home Goods."
+  },
+  {
+    "id": "held-067",
+    "label": "genuine",
+    "kind": "message",
+    "category": "jury-notice",
+    "text": "The County Court Clerk's office has mailed you a juror summons for the week of February 9. You can request a postponement or exemption online at the county court website or by calling the number on the summons. This text is a courtesy reminder."
+  },
+  {
+    "id": "held-068",
+    "label": "genuine",
+    "kind": "call",
+    "category": "family-call",
+    "text": "A resident's daughter called the front desk to say her mother's phone was off. She said that her father fell at home and was taken to the hospital with a broken wrist. A nurse at the hospital confirmed he is stable and visiting is allowed after 1 pm."
+  },
+  {
+    "id": "held-069",
+    "label": "genuine",
+    "kind": "message",
+    "category": "prescription",
+    "text": "Your mail-order refill of Metformin ships tomorrow and will arrive in 3-5 days. You have 1 refill remaining. Contact your doctor for a new prescription. Reply STOP to opt out."
+  },
+  {
+    "id": "held-070",
+    "label": "genuine",
+    "kind": "message",
+    "category": "phishing-training",
+    "text": "Reminder from IT at Sunrise Senior Living: This quarter's staff security training is due by January 10. Please complete it at the intranet link that you received on your badge sheet. Training takes about 20 minutes. Contact Tom at 555-0152."
+  },
+  {
+    "id": "held-071",
+    "label": "genuine",
+    "kind": "message",
+    "category": "social",
+    "text": "Sorry I missed your call, Mom. Work is a madhouse. Can I call you after 6? I need your help picking a date for the reunion. Also I sent you a photo of the new puppy."
+  },
+  {
+    "id": "held-072",
+    "label": "genuine",
+    "kind": "message",
+    "category": "delivery",
+    "text": "Your grocery order is out for delivery. Your driver Marcus will arrive between 4:15 and 4:45 PM. You can follow your order in the app. Please have your ID ready if the order contains alcohol."
+  },
+  {
+    "id": "held-073",
+    "label": "genuine",
+    "kind": "message",
+    "category": "bank-notice",
+    "text": "Important: A new device signed in to your Cedar Bank mobile account on December 20 at 3:12 PM. If this was you, no action is needed. If not, change your password in the app and call us at the number on the back of your card."
+  },
+  {
+    "id": "held-074",
+    "label": "genuine",
+    "kind": "message",
+    "category": "pension",
+    "text": "Your pension payment of $1,284.00 was deposited on 12/15. Your annual 1099-R will be mailed by January 31. For questions, call the number on your pension statement."
+  },
+  {
+    "id": "held-075",
+    "label": "genuine",
+    "kind": "message",
+    "category": "one-time-code",
+    "text": "Your Cedar Bank one-time passcode is 308276. We will never call you and ask for this code. If someone asks you for it, it is a scam."
+  },
+  {
+    "id": "held-076",
+    "label": "genuine",
+    "kind": "message",
+    "category": "delivery",
+    "text": "A package from your daughter Lisa was delivered to the front desk of the building. Please come pick it up between 9 and 5. Staff will ask for your name and room number. - Front desk, Lakeview Manor"
+  }
+]

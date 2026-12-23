@@ -21,10 +21,18 @@ jobs:
     permissions:
       contents: read
       pages: read
+    outputs:
+      newest: ${{ steps.newest.outputs.newest }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
+      # An older commit whose checks finish late must not replace a newer one.
+      - id: newest
+        run: |
+          main=$(git ls-remote origin refs/heads/main | cut -f1)
+          [ "$main" = "$(git rev-parse HEAD)" ] && newest=true || newest=false
+          echo "newest=$newest" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -40,6 +48,7 @@ jobs:
 
   deploy:
     needs: build
+    if: needs.build.outputs.newest == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

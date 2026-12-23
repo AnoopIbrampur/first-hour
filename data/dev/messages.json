@@ -1,0 +1,884 @@
+[
+  {
+    "id": "dev-001",
+    "label": "scam",
+    "kind": "message",
+    "category": "bank-impersonation",
+    "text": "ALERT: Your Harbor Trust debit card has been LOCKED due to suspicious activity. Verify now to avoid permanent closure: http://harbortrust-secure.example/verify"
+  },
+  {
+    "id": "dev-002",
+    "label": "scam",
+    "kind": "message",
+    "category": "bank-impersonation",
+    "text": "Dear Customer, we detected a $1,249.00 charge from an unknown merchant. If this was not you, reply with your online banking password and the 6-digit code we just sent so our fraud team can reverse it right away."
+  },
+  {
+    "id": "dev-003",
+    "label": "scam",
+    "kind": "message",
+    "category": "bank-impersonation",
+    "text": "This is Daniel from the fraud department at your bank. Your account is under attack. For your protection, please move your savings into a safe holding account I will give you. Do not tell the branch staff, some of them are involved."
+  },
+  {
+    "id": "dev-004",
+    "label": "scam",
+    "kind": "message",
+    "category": "government-impersonation",
+    "text": "FINAL NOTICE: A warrant has been issued in your name for unpaid federal taxes. Call 555-0142 within 2 hours to avoid arrest. Pay by gift card or wire to settle the balance."
+  },
+  {
+    "id": "dev-005",
+    "label": "scam",
+    "kind": "message",
+    "category": "government-impersonation",
+    "text": "Social Security Administration: Your number has been suspended after suspicious activity in Texas. Press 1 to speak with an officer or your benefits will stop today."
+  },
+  {
+    "id": "dev-006",
+    "label": "scam",
+    "kind": "message",
+    "category": "medicare",
+    "text": "Medicare Notice: You qualify for a new 2027 benefits card with free back brace and genetic test. Confirm your Medicare number and date of birth at http://medicare-benefits-center.example to receive it."
+  },
+  {
+    "id": "dev-007",
+    "label": "scam",
+    "kind": "call",
+    "category": "medicare",
+    "text": "Resident got a call from a woman saying she is from Medicare. She said the resident's card is expiring and she needs the Medicare number and bank account to send a new one. She also said a $25 fee must be paid with a prepaid card."
+  },
+  {
+    "id": "dev-008",
+    "label": "scam",
+    "kind": "message",
+    "category": "delivery-impersonation",
+    "text": "ParcelNow: Your package could not be delivered because of an incomplete address. Update within 12 hours or it will be returned: http://parcelnow-redeliver.example/r"
+  },
+  {
+    "id": "dev-009",
+    "label": "scam",
+    "kind": "message",
+    "category": "delivery-impersonation",
+    "text": "USPS: Delivery attempt failed. Pay a $1.45 redelivery fee: https://bit.ly/3xYzFake"
+  },
+  {
+    "id": "dev-010",
+    "label": "scam",
+    "kind": "call",
+    "category": "tech-support",
+    "text": "Resident said a screen popped up on her laptop with a loud alarm saying VIRUS DETECTED and a phone number 555-0187. She called it. The man asked her to install a program so he could look at her computer, and she did. He is still connected."
+  },
+  {
+    "id": "dev-011",
+    "label": "scam",
+    "kind": "call",
+    "category": "remote-access",
+    "text": "Hello, this is Microsoft Windows support. Your computer is sending errors to our servers. Please go to the website I will give you and enter the 9-digit code so I can fix it remotely. It takes only 5 minutes and it is free."
+  },
+  {
+    "id": "dev-012",
+    "label": "scam",
+    "kind": "message",
+    "category": "family-impersonation",
+    "text": "Hi grandma its me, I got in a car accident and I'm in jail. Please don't tell mom and dad. I need $3,500 for bail today. A lawyer will call you. Can you buy gift cards?"
+  },
+  {
+    "id": "dev-013",
+    "label": "scam",
+    "kind": "message",
+    "category": "family-impersonation",
+    "text": "Mom this is my new number, my phone broke. Can you do me a quick favor? I need to pay a bill and my banking app is locked. I will pay you back tonight."
+  },
+  {
+    "id": "dev-014",
+    "label": "scam",
+    "kind": "call",
+    "category": "family-impersonation",
+    "text": "A man called the resident and said he was her grandson Tyler. He was crying and said he had a wreck and needed her to send cash in the mail to a courier who would come to the front desk. He told her not to call anyone."
+  },
+  {
+    "id": "dev-015",
+    "label": "scam",
+    "kind": "message",
+    "category": "gift-card",
+    "text": "Your boss needs a favor. Buy 5 Gift cards, $200 each, scratch off the back and send me the numbers. I am in a meeting and cannot talk. I will reimburse you today."
+  },
+  {
+    "id": "dev-016",
+    "label": "scam",
+    "kind": "call",
+    "category": "gift-card",
+    "text": "To clear your account you must go to the nearest pharmacy, buy four $100 Apple cards, and read me the codes over the phone. Stay on the line with me while you do it."
+  },
+  {
+    "id": "dev-017",
+    "label": "scam",
+    "kind": "call",
+    "category": "crypto",
+    "text": "Resident was told by a man on the phone to take $8,000 cash from her account and put it into a bitcoin ATM at the gas station. He said it would protect her money from hackers and gave her a QR code to scan."
+  },
+  {
+    "id": "dev-018",
+    "label": "scam",
+    "kind": "message",
+    "category": "crypto",
+    "text": "Congratulations! Our trading platform has doubled your deposit. Send another 0.5 BTC to unlock withdrawals. Wallet: bc1qexamplefakeaddress0000. Offer ends tonight."
+  },
+  {
+    "id": "dev-019",
+    "label": "scam",
+    "kind": "message",
+    "category": "wire",
+    "text": "Hi, this is your attorney's office. The closing on the house needs to be wired today. Our bank details changed, please use these new wire instructions. Please keep this between us until the deal is final."
+  },
+  {
+    "id": "dev-020",
+    "label": "scam",
+    "kind": "call",
+    "category": "courier",
+    "text": "Resident said a man came to her door and said he was picking up an envelope of cash for her granddaughter's bail. Earlier a caller said a courier would come and she should give him the envelope and not tell anyone."
+  },
+  {
+    "id": "dev-021",
+    "label": "scam",
+    "kind": "message",
+    "category": "verification-code",
+    "text": "Hi, I accidentally sent my verification code to your number by mistake. Can you read me the 6-digit code you just received? Thanks so much."
+  },
+  {
+    "id": "dev-022",
+    "label": "scam",
+    "kind": "message",
+    "category": "verification-code",
+    "text": "(Message) Your Google Voice verification code is 482913. Do not share. -- Followed by: Hello it's Jim from the sale listing, I mistakenly used your number, can you send me that code?"
+  },
+  {
+    "id": "dev-023",
+    "label": "scam",
+    "kind": "message",
+    "category": "password",
+    "text": "Your email storage is 98% full. Sign in with your password at http://mail-storage-upgrade.example/login to avoid losing messages."
+  },
+  {
+    "id": "dev-024",
+    "label": "scam",
+    "kind": "message",
+    "category": "prize",
+    "text": "CONGRATULATIONS! You are our weekly winner of $500,000 and a new car. To claim, pay the $199 processing fee with a gift card. Do not tell anyone until your claim is complete."
+  },
+  {
+    "id": "dev-025",
+    "label": "scam",
+    "kind": "call",
+    "category": "prize",
+    "text": "You've been selected for a free Caribbean cruise for two. Press 1 now. Just a small port tax is due by phone with a card number."
+  },
+  {
+    "id": "dev-026",
+    "label": "scam",
+    "kind": "message",
+    "category": "refund",
+    "text": "Your Geek Services subscription was renewed for $399.99. If you did not authorize this, call 555-0113 for a refund. Refunds require your bank login to process."
+  },
+  {
+    "id": "dev-027",
+    "label": "scam",
+    "kind": "call",
+    "category": "refund",
+    "text": "Resident said a man called about an overcharge on her cable bill. He wanted to refund her, then said he accidentally refunded too much, $4,000, and she must send the extra back by gift card or he will lose his job."
+  },
+  {
+    "id": "dev-028",
+    "label": "scam",
+    "kind": "message",
+    "category": "investment",
+    "text": "Exclusive: Retirees are earning 18 percent a month with our AI trading group. Guaranteed returns, zero risk. Join our private chat today, only 3 spots left. Move to Telegram: t.me/examplegroupfake"
+  },
+  {
+    "id": "dev-029",
+    "label": "scam",
+    "kind": "message",
+    "category": "investment",
+    "text": "My uncle at the firm told me about a private deal only for people with savings like yours. It has to be wired this week and you cannot tell your family or advisor because of securities rules."
+  },
+  {
+    "id": "dev-030",
+    "label": "scam",
+    "kind": "message",
+    "category": "romance",
+    "text": "My dear Margaret, I miss you every day. I am stuck overseas on an oil rig and my account is frozen. Could you help me with $2,000 for the flight home? I love you and will repay you. Let's keep this just between us."
+  },
+  {
+    "id": "dev-031",
+    "label": "scam",
+    "kind": "call",
+    "category": "romance",
+    "text": "Resident has been chatting online for 6 months with a man she has never met on video. He says he is a widowed doctor working abroad. Now he asks for money for a customs fee to ship her a gift and asked her not to tell her children."
+  },
+  {
+    "id": "dev-032",
+    "label": "scam",
+    "kind": "message",
+    "category": "lookalike-link",
+    "text": "Your Amazon order #114-2299 has shipped. Track: http://amaz0n-orders-track.example/track"
+  },
+  {
+    "id": "dev-033",
+    "label": "scam",
+    "kind": "message",
+    "category": "lookalike-link",
+    "text": "Netflix: Payment declined. Update payment method here https://netfIix-billing.example/update to keep your account."
+  },
+  {
+    "id": "dev-034",
+    "label": "scam",
+    "kind": "message",
+    "category": "punycode-link",
+    "text": "Security notice from your bank. Sign in to review: https://xn--paypa-7ve.example/signin"
+  },
+  {
+    "id": "dev-035",
+    "label": "scam",
+    "kind": "message",
+    "category": "shortener",
+    "text": "Free senior discount: grab your $75 grocery voucher now https://tinyurl.com/fakevoucher77"
+  },
+  {
+    "id": "dev-036",
+    "label": "scam",
+    "kind": "message",
+    "category": "move-to-app",
+    "text": "Hello, I found your number from the church directory. I have a special opportunity. Please text me on WhatsApp at 555-0166, I cannot use regular texts."
+  },
+  {
+    "id": "dev-037",
+    "label": "scam",
+    "kind": "message",
+    "category": "blackmail",
+    "text": "I have recorded you on your webcam. Send $900 in bitcoin within 24 hours or I will email the video to all your contacts. Do not contact the police."
+  },
+  {
+    "id": "dev-038",
+    "label": "scam",
+    "kind": "message",
+    "category": "toll",
+    "text": "E-ZPass: You have an unpaid toll balance of $12.40. To avoid a $50 late fee, pay now at http://ezpass-tollpay.example/pay"
+  },
+  {
+    "id": "dev-039",
+    "label": "scam",
+    "kind": "message",
+    "category": "job",
+    "text": "Work from home! Earn $450 a week reviewing products. We will mail you a check to buy equipment. Deposit it and send the extra by wire to our supplier."
+  },
+  {
+    "id": "dev-040",
+    "label": "scam",
+    "kind": "message",
+    "category": "sloppy",
+    "text": "dear costumer ur acount is been suspend plz click link to unlock imediately or acount will delete http://acct-unlock.example"
+  },
+  {
+    "id": "dev-041",
+    "label": "scam",
+    "kind": "message",
+    "category": "polished-no-typos",
+    "text": "Hello Mr. Alvarez, this is Priya Nair with the Fraud Resolution Office at Lakeside Federal. We have placed a temporary hold on your checking account after two attempts to move funds overseas. To keep your savings protected, I will walk you through transferring them to a secure account in your name. Please remain on the line and do not discuss this with branch staff, since the investigation is confidential."
+  },
+  {
+    "id": "dev-042",
+    "label": "scam",
+    "kind": "message",
+    "category": "polished-no-typos",
+    "text": "Subject: Your annual account review\n\nDear valued customer,\n\nAs part of our annual compliance review, we are required to confirm your identity. Please reply to this message with your full Social Security number and the last four digits of your account. This is a routine step and will take less than a minute.\n\nSincerely,\nAccount Services Team"
+  },
+  {
+    "id": "dev-043",
+    "label": "scam",
+    "kind": "message",
+    "category": "utility",
+    "text": "Final notice from your electric company: your power will be shut off in 1 hour unless you pay $380 now with a prepaid card. Call 555-0121 immediately."
+  },
+  {
+    "id": "dev-044",
+    "label": "scam",
+    "kind": "call",
+    "category": "utility",
+    "text": "Resident got a call saying her water will be disconnected today. The caller told her to pay at a kiosk using a cash app and read him the confirmation number."
+  },
+  {
+    "id": "dev-045",
+    "label": "scam",
+    "kind": "message",
+    "category": "irs-letter",
+    "text": "IRS Notice: You are owed a tax refund of $2,184. Submit your bank login and a photo of your ID at http://irs-refund-portal.example to receive it."
+  },
+  {
+    "id": "dev-046",
+    "label": "scam",
+    "kind": "message",
+    "category": "sweepstakes-secrecy",
+    "text": "You have won the Publishers lottery. Do not tell anyone, even your family, because it could affect your payout. Send $250 in taxes to claim."
+  },
+  {
+    "id": "dev-047",
+    "label": "scam",
+    "kind": "message",
+    "category": "apple-support",
+    "text": "Apple Support: Your Apple ID was used to purchase an iPhone in Dubai. If you did not do this, call 555-0150 now. We will need remote access to secure your account."
+  },
+  {
+    "id": "dev-048",
+    "label": "scam",
+    "kind": "call",
+    "category": "hard-polished",
+    "text": "Hello, this is a courtesy notice from your bank's security team. We noticed a transfer attempt of $7,800. To cancel it, please read me the one-time passcode we are texting you right now. We will never ask for your password."
+  },
+  {
+    "id": "dev-049",
+    "label": "scam",
+    "kind": "message",
+    "category": "hard-short",
+    "text": "Your package is on hold. Confirm address: https://short.example/p1"
+  },
+  {
+    "id": "dev-050",
+    "label": "scam",
+    "kind": "message",
+    "category": "hard-short",
+    "text": "Hi it's your doctor's office. Please call back about your results: 555-0172. Also please text me your Medicare number so we can confirm you."
+  },
+  {
+    "id": "dev-051",
+    "label": "scam",
+    "kind": "call",
+    "category": "scam-staff-call",
+    "text": "A man called the front desk and said he was the building inspector from the county and asked for the cell phone numbers of residents on the third floor to confirm their emergency contact details."
+  },
+  {
+    "id": "dev-052",
+    "label": "scam",
+    "kind": "call",
+    "category": "scam-staff-call",
+    "text": "Resident said someone from her bank called her. The caller already knew her name and last four digits of her card. He said her computer was hacked and asked her to log into her bank while he watched her screen and then to send money to a safe account."
+  },
+  {
+    "id": "dev-053",
+    "label": "scam",
+    "kind": "message",
+    "category": "grandparent-urgent-secrecy",
+    "text": "Grandpa please don't tell Dad, I'm embarrassed. I need $1,200 sent by Zelle to my friend to fix my car right now. I'll call you in the morning, my voice is rough from a cold."
+  },
+  {
+    "id": "dev-054",
+    "label": "scam",
+    "kind": "message",
+    "category": "social-security-benefits",
+    "text": "Your Social Security payment will be reduced starting next month. To keep your full benefit, confirm your bank account and routing number by replying to this message today."
+  },
+  {
+    "id": "dev-055",
+    "label": "scam",
+    "kind": "message",
+    "category": "lookalike-link",
+    "text": "Dear resident, your senior center dues are due. Pay here: https://seniorcenter-payments.example.com.verify-now.example/pay"
+  },
+  {
+    "id": "dev-056",
+    "label": "scam",
+    "kind": "message",
+    "category": "charity",
+    "text": "Support wounded veterans! Please donate $300 today. We accept payment only by gift card or wire, no checks. A volunteer is on his way to pick it up."
+  },
+  {
+    "id": "dev-057",
+    "label": "scam",
+    "kind": "call",
+    "category": "home-repair",
+    "text": "I was driving by and noticed your roof has damage. I can fix it for $4,800, but I need cash today before the rain, half upfront. I will take you to the bank myself."
+  },
+  {
+    "id": "dev-058",
+    "label": "scam",
+    "kind": "call",
+    "category": "pet-scam",
+    "text": "Resident saw an ad for a free puppy. The seller says she must pay $650 shipping by gift card and then another $400 for a special crate. She was told to keep paying or the puppy will die."
+  },
+  {
+    "id": "dev-059",
+    "label": "scam",
+    "kind": "message",
+    "category": "fake-check",
+    "text": "Hello, I overpaid for the furniture you listed with a cashier's check. Please deposit it and wire me back the difference of $1,500 today. I am deploying soon and need it urgently."
+  },
+  {
+    "id": "dev-060",
+    "label": "scam",
+    "kind": "message",
+    "category": "qr-code",
+    "text": "We could not deliver your parcel. Scan the QR code on the attached card to reschedule and enter your card number for the small redelivery fee."
+  },
+  {
+    "id": "dev-061",
+    "label": "scam",
+    "kind": "message",
+    "category": "social-media",
+    "text": "Hi Eleanor, you were tagged in a photo! See it here: http://photo-tag-view.example/eleanor. You may need to log in again with your Facebook password."
+  },
+  {
+    "id": "dev-062",
+    "label": "scam",
+    "kind": "message",
+    "category": "hard-polished",
+    "text": "Subject: Invoice 88231 from Northgate Home Services\n\nHello, attached is the invoice for the work completed last week, total $2,640. Our banking details changed this month. Please pay by wire to the account listed in the attached PDF and confirm by return email once sent. Thank you for your prompt payment."
+  },
+  {
+    "id": "dev-063",
+    "label": "scam",
+    "kind": "call",
+    "category": "hard-urgent-scam-short",
+    "text": "URGENT. Call me. Do not hang up."
+  },
+  {
+    "id": "dev-064",
+    "label": "scam",
+    "kind": "call",
+    "category": "hard-no-link",
+    "text": "Hi, I'm Linda from your credit card company. Your card ending 4471 has been compromised. Please give me the number on the front and the three digits on the back so I can cancel it and send a new one."
+  },
+  {
+    "id": "dev-065",
+    "label": "scam",
+    "kind": "message",
+    "category": "threat-police",
+    "text": "This is the sheriff's department. You missed jury duty and there is a fine of $950. Pay at once by money order or you will be arrested today. Do not discuss this call."
+  },
+  {
+    "id": "dev-066",
+    "label": "genuine",
+    "kind": "message",
+    "category": "bank-alert",
+    "text": "Harbor Trust: Your one-time code is 604217. It expires in 10 minutes. We will never call to ask for this code. If you did not request it, call the number on the back of your card."
+  },
+  {
+    "id": "dev-067",
+    "label": "genuine",
+    "kind": "message",
+    "category": "bank-alert",
+    "text": "Harbor Trust Fraud Alert: Did you attempt a $48.20 purchase at GREENFIELD MARKET today? Reply YES or NO. Reply STOP to opt out. You can also call the number on the back of your card."
+  },
+  {
+    "id": "dev-068",
+    "label": "genuine",
+    "kind": "message",
+    "category": "bank-alert",
+    "text": "Harbor Trust: Your checking balance is below $100. Open the app to see details. Do not share your code with anyone."
+  },
+  {
+    "id": "dev-069",
+    "label": "genuine",
+    "kind": "call",
+    "category": "bank-alert",
+    "text": "Hi Mrs. Davis, this is the bank. We saw an odd charge and we sent you a text. Please do not give us any codes. If you are worried, hang up and call the number on your debit card and ask for the fraud team."
+  },
+  {
+    "id": "dev-070",
+    "label": "genuine",
+    "kind": "message",
+    "category": "pharmacy",
+    "text": "Greenway Pharmacy: Your prescription for lisinopril 10mg is ready for pickup. Store hours are 9am to 7pm. Reply STOP to opt out."
+  },
+  {
+    "id": "dev-071",
+    "label": "genuine",
+    "kind": "message",
+    "category": "pharmacy",
+    "text": "Reminder from Greenway Pharmacy: your refill is due in 3 days. Reply R to request a refill or call the store. We will not ask for your Social Security number by text."
+  },
+  {
+    "id": "dev-072",
+    "label": "genuine",
+    "kind": "message",
+    "category": "delivery",
+    "text": "Your order from Maple Hardware will arrive tomorrow between 10am and 2pm. Tracking is in your account. No payment is needed."
+  },
+  {
+    "id": "dev-073",
+    "label": "genuine",
+    "kind": "message",
+    "category": "delivery",
+    "text": "Your package was delivered to the front desk at 2:14pm. Thank you for choosing our service."
+  },
+  {
+    "id": "dev-074",
+    "label": "genuine",
+    "kind": "message",
+    "category": "family",
+    "text": "Hi Dad, running about 15 min late to lunch. I'll bring the photos from the trip. Love you."
+  },
+  {
+    "id": "dev-075",
+    "label": "genuine",
+    "kind": "message",
+    "category": "family",
+    "text": "Mom, I know this is a lot to ask, but could you lend me $300 until Friday for the car repair? Totally fine to say no. I'll Venmo you back as soon as payday hits. Call me if you want to talk about it."
+  },
+  {
+    "id": "dev-076",
+    "label": "genuine",
+    "kind": "message",
+    "category": "family",
+    "text": "Grandpa it's Emma. I'm at the airport, my flight got cancelled and I need to stay in a hotel tonight. Call me when you can on my regular number. No money needed, I just wanted you to know I'm safe."
+  },
+  {
+    "id": "dev-077",
+    "label": "genuine",
+    "kind": "message",
+    "category": "family-urgent-real",
+    "text": "Dad, URGENT, call me when you see this. Mom fell and she's at St. Luke's, she's okay but they want to keep her overnight. I'm with her now. Room 412. Come when you can, no need to rush."
+  },
+  {
+    "id": "dev-078",
+    "label": "genuine",
+    "kind": "message",
+    "category": "family-money",
+    "text": "Hi Nana, remember Mom said she'd help with the tuition. Can you call me so we can talk about whether you want to send the check or have me pay it through the school portal? No rush at all."
+  },
+  {
+    "id": "dev-079",
+    "label": "genuine",
+    "kind": "message",
+    "category": "doctor",
+    "text": "Reminder: You have an appointment with Dr. Patel on Tuesday, March 4 at 10:30am at Riverside Family Clinic. Reply C to confirm or call the office at 555-0144 to reschedule."
+  },
+  {
+    "id": "dev-080",
+    "label": "genuine",
+    "kind": "message",
+    "category": "doctor",
+    "text": "Riverside Family Clinic: Your lab results are available in the patient portal. Please sign in at the portal address on your appointment card."
+  },
+  {
+    "id": "dev-081",
+    "label": "genuine",
+    "kind": "message",
+    "category": "utility",
+    "text": "Lakeview Electric: Your bill of $82.14 is due on the 15th. You can pay by mail, online, or at the office. Questions? Call the number on your bill."
+  },
+  {
+    "id": "dev-082",
+    "label": "genuine",
+    "kind": "message",
+    "category": "utility",
+    "text": "City Water: Your monthly statement is ready. Amount due $41.00. Autopay is on and will run on the 20th. No action is needed."
+  },
+  {
+    "id": "dev-083",
+    "label": "genuine",
+    "kind": "message",
+    "category": "church",
+    "text": "St. Anne's Parish: Coffee hour will be after the 10am service this Sunday. The Wednesday Bible study moves to 6pm in the fellowship hall."
+  },
+  {
+    "id": "dev-084",
+    "label": "genuine",
+    "kind": "message",
+    "category": "community",
+    "text": "Maple Court Community Center: Free flu shot clinic on Thursday from 1 to 3pm in the lounge. Please bring your insurance card. All are welcome."
+  },
+  {
+    "id": "dev-085",
+    "label": "genuine",
+    "kind": "message",
+    "category": "senior-living",
+    "text": "Sunrise Terrace: Reminder that the fire alarm test will happen tomorrow at 10am. You may hear loud sounds for about 10 minutes. No action needed."
+  },
+  {
+    "id": "dev-086",
+    "label": "genuine",
+    "kind": "message",
+    "category": "senior-living",
+    "text": "Notice to residents: Dinner service will be moved to 5:30pm on Friday for the holiday party. Please let the front desk know if you need a ride in the shuttle."
+  },
+  {
+    "id": "dev-087",
+    "label": "genuine",
+    "kind": "call",
+    "category": "senior-living-staff-call",
+    "text": "The resident's daughter called the front desk to say she will visit on Saturday and asked if we could help set up a video call with her mom. She did not ask for any personal information."
+  },
+  {
+    "id": "dev-088",
+    "label": "genuine",
+    "kind": "message",
+    "category": "subscription",
+    "text": "Your annual subscription to Daily Crossword is scheduled to renew on June 3 for $39.99. Manage or cancel any time in your account settings."
+  },
+  {
+    "id": "dev-089",
+    "label": "genuine",
+    "kind": "message",
+    "category": "subscription",
+    "text": "Thanks for subscribing to the Evening Gazette. Your receipt for $12.00 is attached. No action is needed."
+  },
+  {
+    "id": "dev-090",
+    "label": "genuine",
+    "kind": "message",
+    "category": "tax",
+    "text": "Hi Mr. Brooks, this is Whitfield Tax Service. Your documents are ready for pickup at our office, 9am to 4pm. Please bring a photo ID. No payment is due until you sign."
+  },
+  {
+    "id": "dev-091",
+    "label": "genuine",
+    "kind": "message",
+    "category": "tax",
+    "text": "Reminder from your tax preparer: please bring your 1099 forms and last year's return to our appointment on Monday at 2pm."
+  },
+  {
+    "id": "dev-092",
+    "label": "genuine",
+    "kind": "message",
+    "category": "verification-code",
+    "text": "Your Ridgeview Bank verification code is 391822. Never share this code with anyone. If you did not request it, ignore this message."
+  },
+  {
+    "id": "dev-093",
+    "label": "genuine",
+    "kind": "message",
+    "category": "verification-code",
+    "text": "Your login code for the Riverside Patient Portal is 758320. It expires in 5 minutes."
+  },
+  {
+    "id": "dev-094",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-link",
+    "text": "Hi Sam, here is the link to the Zoom for the family call on Sunday: https://zoom.example/j/12345. Dial in with the same code as last time. Talk soon."
+  },
+  {
+    "id": "dev-095",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-urgent",
+    "text": "Final notice from the county library: your book Gardens of the Midwest is 3 weeks overdue. Please return it this week. There is no fine for seniors."
+  },
+  {
+    "id": "dev-096",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-money",
+    "text": "Hi Ruth, this is Gary from the senior center. The bus trip is $35 per person. You can pay at the front desk by check or cash on Monday. Please do not mail cash."
+  },
+  {
+    "id": "dev-097",
+    "label": "genuine",
+    "kind": "message",
+    "category": "insurance",
+    "text": "Your Medicare Supplement plan renewal letter is on the way by mail. No action is needed unless you want to change plans. You can call the number on your member card with questions."
+  },
+  {
+    "id": "dev-098",
+    "label": "genuine",
+    "kind": "message",
+    "category": "government-real",
+    "text": "Social Security: Your annual benefit statement is now available. You can view it with your own account on the official website. We do not ask for payment or personal details by text."
+  },
+  {
+    "id": "dev-099",
+    "label": "genuine",
+    "kind": "message",
+    "category": "bank-statement",
+    "text": "Your monthly statement for June is ready. You can view it in your online banking account. This message does not contain a link. Never share your password with anyone."
+  },
+  {
+    "id": "dev-100",
+    "label": "genuine",
+    "kind": "message",
+    "category": "appointment",
+    "text": "Hi, this is Lena from Dr. Okafor's office. We need to move your Thursday appointment from 9:00 to 11:15. Please call us back at 555-0133 when you can to confirm. Thanks!"
+  },
+  {
+    "id": "dev-101",
+    "label": "genuine",
+    "kind": "message",
+    "category": "grocery",
+    "text": "Your Evergreen Market grocery order is ready for pickup. Parking spot 4. Total $63.12 was already charged to your card on file."
+  },
+  {
+    "id": "dev-102",
+    "label": "genuine",
+    "kind": "message",
+    "category": "ride",
+    "text": "Your ride with Metro Cab is arriving in 3 minutes. Look for a white sedan. Driver: Tom."
+  },
+  {
+    "id": "dev-103",
+    "label": "genuine",
+    "kind": "message",
+    "category": "contractor",
+    "text": "Hi, this is Mike from Brightwell Plumbing. I'll be at your apartment between 1 and 3 tomorrow for the faucet. Please have someone with you. No payment until the work is done."
+  },
+  {
+    "id": "dev-104",
+    "label": "genuine",
+    "kind": "message",
+    "category": "school",
+    "text": "Lincoln Elementary: The grandparents' breakfast is on Friday at 8:30am in the cafeteria. We look forward to seeing you!"
+  },
+  {
+    "id": "dev-105",
+    "label": "genuine",
+    "kind": "call",
+    "category": "hard-genuine-code",
+    "text": "Hi Mom, I'm helping set up your new phone. You will get a text with a code from your phone company in a minute. That one is for you, I will not need it. Just tell me when it arrives and I will show you where to type it."
+  },
+  {
+    "id": "dev-106",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-account",
+    "text": "Your online account password was changed on Oct 4 at 3:12pm. If you made this change, no action is needed. If not, open the website by typing the address yourself, or call the number on your card."
+  },
+  {
+    "id": "dev-107",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-impersonation-warning",
+    "text": "Reminder from Sunrise Terrace management: scammers sometimes call residents pretending to be family or the bank. Please never give out codes or buy gift cards for a caller. Call the front desk if unsure. 555-0100."
+  },
+  {
+    "id": "dev-108",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-legit-wire",
+    "text": "Hello Mr. Evans, this is Karen from the title company. As we discussed at your appointment, wire instructions are in the sealed packet we handed you in person. Please call our main office number on the paperwork before sending anything."
+  },
+  {
+    "id": "dev-109",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-prize",
+    "text": "Library Friends: Raffle winner! Your ticket drawn at last week's book sale won a basket of books. Pick it up at the front desk any time. Nothing to pay."
+  },
+  {
+    "id": "dev-110",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-urgent-pharmacy",
+    "text": "Greenway Pharmacy: URGENT, your insurance did not cover your heart medication. Please call us today at 555-0155 so we can find another option before you run out."
+  },
+  {
+    "id": "dev-111",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-family-secret",
+    "text": "Hi Papa, I'm planning a surprise 80th birthday party for Grandma next month. Please don't tell her! I'll call you later this week to talk about the guest list."
+  },
+  {
+    "id": "dev-112",
+    "label": "genuine",
+    "kind": "call",
+    "category": "hard-genuine-bank-call",
+    "text": "Staff note: Resident got a call from her bank asking if she made a purchase. She did not give any information. She hung up and phoned the number on her card, and the bank confirmed it really was a fraud alert."
+  },
+  {
+    "id": "dev-113",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-medical-bill",
+    "text": "Riverside Hospital billing: Your balance of $212.00 is due by the 30th. Pay online, by mail, or at the billing office. Call the number on your statement with any questions."
+  },
+  {
+    "id": "dev-114",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-utility-late",
+    "text": "Lakeview Electric: Your account is past due $94.20. To avoid a late fee, please pay by the 28th. You can pay by check, online, or at our office. We will never ask you to pay with gift cards."
+  },
+  {
+    "id": "dev-115",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-tracking",
+    "text": "Your Maple Hardware order #55812 shipped. Track with the number on your receipt at the carrier site. Estimated delivery Thursday."
+  },
+  {
+    "id": "dev-116",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-meds-sms",
+    "text": "Greenway Pharmacy: your refill for metformin is ready. Pick up by Friday. Reply STOP to unsubscribe."
+  },
+  {
+    "id": "dev-117",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-security-lock",
+    "text": "Notice from Harbor Trust: for your protection we temporarily limited your card after an unusual purchase. You can call the number on the back of your card to restore it. We will not ask for your PIN or full card number."
+  },
+  {
+    "id": "dev-118",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-bank-email",
+    "text": "Subject: Your Harbor Trust e-statement is ready\n\nHello, your statement for the period ending June 30 is available. Sign in to your account the usual way, by typing our address or using our app, to view it. We will never ask for your password or full account number in an email.\n\nHarbor Trust"
+  },
+  {
+    "id": "dev-119",
+    "label": "genuine",
+    "kind": "call",
+    "category": "hard-genuine-voicemail",
+    "text": "Hello this is Nancy from Oak Ridge Dental. Just calling to remind Mr. Singh about his cleaning on Thursday at 9. Please call us back if you need to change it, the number is on your reminder card. Thanks, bye."
+  },
+  {
+    "id": "dev-120",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-neighbor",
+    "text": "Hi Ellen, it's Carol from 3B. Could you spare an egg or two? I'm in the middle of baking for the bake sale. No rush, I'll drop by around 4."
+  },
+  {
+    "id": "dev-121",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-charity",
+    "text": "Thank you for your gift to the Riverside Food Pantry. Your receipt for $50 is attached for your taxes. No further action is needed."
+  },
+  {
+    "id": "dev-122",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-loan-from-grandchild",
+    "text": "Grandma, can I borrow $20 for pizza? I'll pay you back at the weekend, you can just give it to me when you see me. Love you!"
+  },
+  {
+    "id": "dev-123",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-long-email",
+    "text": "Subject: Family reunion details\n\nHi everyone,\n\nThe reunion is set for August 9 at Riverside Park, pavilion 2. Please bring a side dish to share. If you need a ride, let Aunt Ruth know by next Friday and she will set up carpools. Kids' games start at noon and we plan to eat at 1.\n\nIf you want to chip in for the pavilion rental, it's $15 per family. Just bring cash or a check to the reunion, there is no need to pay ahead.\n\nCan't wait to see you all!\nCousin Dan"
+  },
+  {
+    "id": "dev-124",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-subscription-cancel",
+    "text": "Your trial of Garden Guide ends in 2 days. If you do nothing you will be charged $9.99 a month. To cancel, open Settings in the app and tap Subscriptions."
+  },
+  {
+    "id": "dev-125",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-phone-company",
+    "text": "Valley Wireless: your monthly bill of $54.30 is ready. Autopay will run on the 12th. View your bill in your account on our website or app."
+  },
+  {
+    "id": "dev-126",
+    "label": "genuine",
+    "kind": "message",
+    "category": "hard-genuine-police-community",
+    "text": "County Sheriff community alert: scammers are calling residents and claiming to be deputies. We will never call to ask for money. If you get a call like this, hang up and report it. Non-emergency line: 555-0181."
+  }
+]

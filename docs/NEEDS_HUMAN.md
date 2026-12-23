@@ -23,6 +23,9 @@ Nothing blocks the demo. The items below matter before real use.
 
 ## Before a pilot
 
+- **Fix the known checker gaps** listed under "Known limits" in `EVALUATION.md`, starting with
+  scams that mention scammers and words about suicide. Then have a new held-out set written and
+  run it once. Do not claim in a demo that these are caught.
 - Have someone reread each source page and update `checkedOn` in
   `src/content/recovery/sources.ts`. Phone numbers and pages change.
 

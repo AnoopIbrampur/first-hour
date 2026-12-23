@@ -16,8 +16,7 @@ For a senior living manager. Use a laptop or tablet. Everything here is invented
 
 Say: "It's 4 p.m. Mrs. K. comes to the front desk, upset. Someone who said they were from
 Microsoft was on her computer for an hour. She gave them a password and read them two gift card
-numbers. What does
-the person at your desk do first?"
+numbers. What does the person at your desk do first?"
 
 Let them answer. This is the most useful minute of the call.
 

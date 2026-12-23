@@ -52,7 +52,8 @@ intervals).
 | SHA-256 of the set | `e3498c22…2aed37e` | `2c8a3184…9e56c9` |
 
 Each set was written by someone who had not seen the rules, and was run once. Neither the lead nor
-the rule builder read the messages. The rules have not changed since the second run. If they do,
+the rule builder read the messages. The rules have not changed since the
+second run; one explanation sentence was reworded, which cannot change a result. If they do,
 another new set is needed.
 
 ## How the rules got here
@@ -77,8 +78,13 @@ development sets now score 98% to 100%, and that says nothing about new messages
   signs found", with steps to check independently, and why every result shows the 911 line.
 - **Four in ten flagged scams are only "Be careful".** That level casts a wide net, so it also
   appeared on about one in five genuine messages.
-- **It misses some threats.** Threats can be worded in endless ways. The 911 line does not depend on
-  the rules.
+- **It misses some threats.** Threats can be worded in endless ways. "Pay by Friday or you die" and
+  "Someone at my front door refuses to go away" still get no warning. The 911 line does not
+  depend on the rules.
+- **It misses some words about suicide**, such as "I do not want to live anymore after this".
+- **Mentioning scammers can still hide some scams.** "To stop the scammers, install AnyDesk so I
+  can fix your computer" gets no warning, although the same request without "scammers" does.
+  Fix this first before any pilot, then test with a new held-out set.
 - **English only.** Other languages get "We could not judge this" when they are recognized.
   Short text in another language may slip through.
 - **Word lists age.** New scams with new vocabulary will be missed until the lists are updated.

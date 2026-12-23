@@ -68,3 +68,7 @@ grew twice. The check page is the only one near the limit. All others are far be
 
 **D20. The checker recognises things that already happened.** People will describe a loss on
 the check page. "I gave the man my code" is rated high and points to the recovery steps.
+
+**D21. Danger is handled by a fixed line, not by more rules.** Three rounds of rules did not carry
+over to new wording. Every result shows when to call 911, and "No warning signs found" says the
+tool cannot tell whether someone is in danger.

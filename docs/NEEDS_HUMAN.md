@@ -23,9 +23,10 @@ Nothing blocks the demo. The items below matter before real use.
 
 ## Before a pilot
 
-- **Fix the known checker gaps** listed under "Known limits" in `EVALUATION.md`, starting with
-  scams that mention scammers and words about suicide. Then have a new held-out set written and
-  run it once. Do not claim in a demo that these are caught.
+- **Decide how the site should handle danger.** The checker notices only about half of the threats,
+  intruders and suicidal words it was tested on, so do not say in a demo that it catches them. A
+  care lead should review the fixed 911 line. Asking "Is anyone in danger right now?" before a
+  check, as the recovery plan does, may work better than more rules.
 - Have someone reread each source page and update `checkedOn` in
   `src/content/recovery/sources.ts`. Phone numbers and pages change.
 

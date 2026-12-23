@@ -11,11 +11,11 @@ export const paymentSignals: Signal[] = [
     id: 'gift_card_payment',
     group: 'payment',
     title: 'Asks for payment by gift card',
-    explanation: 'Real companies and agencies never ask to be paid with gift cards.',
+    explanation: 'Asking to be paid with gift cards is a warning sign. Gift cards are not a way to pay a bill or a fine.',
     weight: 0.9,
     hard: true,
     // Not a present: "I will send you a gift card for your birthday".
-    exclude: /\b(?:birthday|holiday|christmas|thank you|as a gift|a present|surprise|raffle|prize basket)\b|\b(?:send|give|gave|got|bought|sent)\s+(?:you|him|her|them|us)\s+an?\s+(?:\w+\s+)?gift/,
+    exclude: /\b(?:birthday|holiday|christmas|thank you|as a gift|a present|surprise|raffle|prize basket)\b|\b(?:send|give|gave|got|bought|sent)\s+(?:you|him|her|them|us)\s+an?\s+(?:\w+\s+)?gift|\b(?:i|we)\s+(?:bought|got|sent|gave)\s+(?:my|our)\s+\w+\s+an?\s+(?:\w+\s+)?gift\s*card/,
     patterns: g(
       String.raw`\b(?:buy|buying|bought|purchase|purchasing|get|getting|pay|paying|paid|payment|send|sending|use|using|load|loaded|scratch|read|accept|accepts|accepted|need|needs|want|wants)\b${CL}{0,50}?\b${GIFT_CARD}`,
     ),
@@ -24,7 +24,7 @@ export const paymentSignals: Signal[] = [
     id: 'crypto_payment',
     group: 'payment',
     title: 'Asks you to send crypto or use a bitcoin machine',
-    explanation: 'Crypto payments cannot be taken back, and scammers ask for them for that reason.',
+    explanation: 'Crypto payments are very hard to get back, which is why scammers ask for them.',
     weight: 0.9,
     hard: true,
     patterns: g(
@@ -36,7 +36,7 @@ export const paymentSignals: Signal[] = [
     id: 'crypto_wallet',
     group: 'payment',
     title: 'Gives a crypto wallet address',
-    explanation: 'A wallet address in a message is a way to collect money that cannot be reversed.',
+    explanation: 'A wallet address in a message is a way to collect money that is very hard to get back.',
     weight: 0.5,
     patterns: g(String.raw`\bwallet(?: address)?\s*[:#]\s*\S{8,}`),
   },
@@ -44,7 +44,7 @@ export const paymentSignals: Signal[] = [
     id: 'courier_cash',
     group: 'payment',
     title: 'Sends someone to collect cash',
-    explanation: 'No real agency or relative sends a courier to pick up cash or an envelope.',
+    explanation: 'A courier sent to pick up cash or an envelope is a warning sign.',
     weight: 0.9,
     hard: true,
     patterns: g(
@@ -59,11 +59,11 @@ export const paymentSignals: Signal[] = [
     id: 'extortion',
     group: 'payment',
     title: 'Threatens to share private material unless you pay',
-    explanation: 'Blackmail messages like this are almost always empty threats. Do not pay.',
+    explanation: 'Do not pay. Keep the messages and get help.',
     weight: 0.9,
     hard: true,
     patterns: g(
-      String.raw`\b(?:recorded|filmed|video of|photos? of)\b${CL}{0,30}?\b(?:you|your webcam|your camera)\b`,
+      String.raw`\b(?:recorded|filmed|video of|photos? of)\b${CL}{0,30}?\b(?:you|your webcam|your camera)\b[^\n]{0,120}?\b(?:pay|unless|or\s+(?:i|we)\s+(?:will|'ll)|will\s+(?:send|post|share|release|upload|leak|expose)|expose|leak|bitcoin|gift\s*cards?|\$\s?\d)\b`,
       String.raw`\bor\s+i\s+will\s+(?:email|send|post|share|release|upload)\b${CL}{0,40}?\b(?:contacts|family|friends|video|photos?)\b`,
       String.raw`\b(?:email|send|post|share)\s+(?:the|this)\s+video\b${CL}{0,30}?\b(?:contacts|family|friends)\b`,
     ),
@@ -72,7 +72,7 @@ export const paymentSignals: Signal[] = [
     id: 'safe_account',
     group: 'payment',
     title: 'Asks you to move your money to another account to protect it',
-    explanation: 'Your bank will never ask you to move your money to keep it protected.',
+    explanation: 'Being asked to move your money to keep it safe is a warning sign. Your bank does not need you to do this.',
     weight: 0.9,
     hard: true,
     patterns: g(
@@ -115,7 +115,7 @@ export const paymentSignals: Signal[] = [
     id: 'payment_details_changed',
     group: 'payment',
     title: 'Says the payment details have changed',
-    explanation: 'Fake "new bank details" notices are a common way to redirect real payments.',
+    explanation: 'A message that changes bank details is a common way to redirect payments. Check by phone first.',
     weight: 0.55,
     patterns: g(
       String.raw`\b(?:bank(?:ing)?|account|payment|wire)\s+(?:details|information|instructions)\s+(?:have\s+|has\s+|were\s+|are\s+|was\s+)?(?:been\s+)?(?:changed|updated|different|new)\b`,
@@ -142,15 +142,6 @@ export const paymentSignals: Signal[] = [
     weight: 0.5,
     patterns: g(
       String.raw`\b(?:cash|payment|money|deposit)\s+up ?front\b|\bhalf (?:up ?front|now)\b`,
-    ),
-  },
-  {
-    id: 'pay_now',
-    group: 'payment',
-    title: 'Pushes you to pay a fee or balance',
-    explanation: 'Pay-now demands for small fees are a way to collect card details.',
-    weight: 0.3,
-    patterns: g(
     ),
   },
   {

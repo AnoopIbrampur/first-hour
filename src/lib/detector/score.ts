@@ -50,6 +50,11 @@ const MITIGATORS: Array<{ re: RegExp; factor: number }> = [
     factor: 0.7,
   },
   {
+    // Routine notices: money deposited, a card mailed or enclosed, a community event.
+    re: /\b(?:was deposited|has been deposited|was mailed|(?:will|should) arrive|enclosed|keep it in your wallet|if this was you|bake sale|bring a friend)\b/,
+    factor: 0.7,
+  },
+  {
     re: /\b(?:no action (?:is )?(?:needed|required)|nothing to pay|no payment (?:is )?(?:due|needed|required)|reply stop|stop to opt out|opt out|no further action)\b/,
     factor: 0.75,
   },
@@ -61,7 +66,7 @@ const MITIGATORS: Array<{ re: RegExp; factor: number }> = [
  * this can be is "be careful". A threat of harm is never capped.
  */
 const OWN_ACTION =
-  /\b(?:i|we)(?:'ve| have)?\s+(?:called|rang|phoned|contacted|requested|ordered|bought|purchased|received|signed up|asked for|got)\b|\bi(?:'m| am| will|'ll)\s+(?:help\w*|key|type|enter|set|send(?:ing)?)\b[^.!?\n]{0,40}\b(?:you|myself|it in)\b|\bhelping you\b|\bmyself\b|\b(?:my|our) (?:daughter|son|grandson|granddaughter|niece|nephew|wife|husband|sister|brother|cleaner|nurse|carer|caregiver|neighbou?r)\b[^.!?\n]{0,60}\b(?:called|is sending|sent|is helping|will help|arranged|already paid)\b|\bsent you (?:an?|the)\b/;
+  /\bi(?:'ve| have)?\s+(?:called|rang|phoned|contacted|requested|ordered|bought|purchased|received|signed up|asked for|got)\b|\bi(?:'m| am| will|'ll)\s+(?:help\w*|key|type|enter|set|send(?:ing)?)\b[^.!?\n]{0,40}\b(?:you|myself|it in)\b|\bhelping you\b|\bmyself\b|\b(?:my|our) (?:daughter|son|grandson|granddaughter|niece|nephew|wife|husband|sister|brother|cleaner|nurse|carer|caregiver|neighbou?r)\b[^.!?\n]{0,60}\b(?:called|is sending|sent|is helping|will help|arranged|already paid)\b|\bsent you (?:an?|the)\b/;
 
 export interface Scored {
   score: number;
@@ -105,15 +110,24 @@ export function scoreHits(hits: Hit[], normalizedText: string): Scored {
 
   const hard = unique.some((h) => h.hard);
   const before = score;
-  if (!hard) {
-    for (const m of MITIGATORS) if (m.re.test(normalizedText)) score *= m.factor;
+  // Calming words can lower a score a little, but only one of them (the strongest), never
+  // when a hard request is present, never from "high", and never from "careful" to nothing
+  // when a specific sign (not just the wide net) is present. Otherwise a scammer could add
+  // "no action needed" to a message to hide it.
+  if (!hard && before < HIGH_AT) {
+    const factor = Math.min(1, ...MITIGATORS.filter((m) => m.re.test(normalizedText)).map((m) => m.factor));
+    score *= factor;
+    const specific = unique.some((h) => !h.id.startsWith('net_') && h.weight >= CAREFUL_AT);
+    if (specific && before >= CAREFUL_AT && score < CAREFUL_AT) score = CAREFUL_AT;
   }
   // Ordinary context can lower a score, but never a request for payment, codes or access
   // below "be careful".
   const asks = unique.some((h) => h.group === 'payment' || h.group === 'credentials' || h.group === 'remote_access');
   if (asks && before >= CAREFUL_AT && score < CAREFUL_AT) score = CAREFUL_AT;
 
-  if (score >= HIGH_AT && !unique.some((h) => h.id.startsWith('harm_') || h.id.startsWith('happened')) && OWN_ACTION.test(normalizedText)) score = Math.min(score, HIGH_AT - 0.01);
+  // HIGH needs the other party to ask. When the person did the thing themselves, or a known
+  // helper did, the most it can be is "be careful". It never applies to a hard sign.
+  if (score >= HIGH_AT && !hard && OWN_ACTION.test(normalizedText)) score = Math.min(score, HIGH_AT - 0.01);
 
   const level: RiskLevel = score >= HIGH_AT ? 'high' : score >= CAREFUL_AT ? 'careful' : 'none_found';
   return { score, level };

@@ -1,5 +1,5 @@
 import { inWarning, isNegated } from './match';
-import { mapRange, type Normalized } from './normalize';
+import { mapRange, quoteFor, type Normalized } from './normalize';
 import type { Hit, InputKind, Signal } from './types';
 
 /**
@@ -85,16 +85,15 @@ function firstConceptHit(n: Normalized, c: Concept, wins: Unit[]): Hit | undefin
     if (!ok || hi <= lo) continue;
     if (inWarning(n.text, lo, hi, true)) continue;
     if (c.exclude && c.exclude.test(slice)) continue;
-    // A long span would quote half the message; keep the opening words of the pattern.
-    if (hi - lo > 220) hi = Math.min(hi, lo + 220);
-    const range = mapRange(n, lo, hi);
+    const mapped = mapRange(n, lo, hi);
+    const range = quoteFor(n.original, mapped.start, mapped.end);
     if (range.end <= range.start) continue;
     return {
       id: c.id,
       group: c.group,
       title: c.title,
       explanation: c.explanation,
-      quote: n.original.slice(range.start, range.end),
+      quote: range.quote,
       start: range.start,
       end: range.end,
       weight: c.weight,

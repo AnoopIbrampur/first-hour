@@ -24,7 +24,7 @@ export const impersonationSignals: Signal[] = [
     id: 'fraud_dept_claim',
     group: 'impersonation',
     title: 'Says it is a bank fraud or security team',
-    explanation: 'Scammers pose as a bank fraud team. Your real bank will let you call it back on a number you already have.',
+    explanation: 'This looks like someone posing as a bank fraud team. You can call your bank back on a number you already have.',
     weight: 0.3,
     patterns: g(
       String.raw`\b(?:this is|i am|i'm|calling from|call(?:ing)? from|here from|with|from)\s+(?:the\s+|your\s+)?(?:[a-z']+\s+){0,3}?(?:fraud|security|investigat\w+|compliance|risk)\s+(?:\w+\s+)?(?:department|dept|team|office|division|unit|desk)\b`,
@@ -34,7 +34,7 @@ export const impersonationSignals: Signal[] = [
     id: 'arrest_threat',
     group: 'impersonation',
     title: 'Threatens arrest or a warrant',
-    explanation: 'Real agencies do not threaten arrest by phone or text to get payment.',
+    explanation: 'Threatening arrest by phone or text to get payment is a warning sign.',
     weight: 0.55,
     patterns: g(
       String.raw`\b(?:or|unless|otherwise)\s+(?:you\s+)?(?:will\s+|may\s+|could\s+|would\s+)?(?:be\s+)?(?:arrest\w*|deport\w+|jailed|prosecut\w+|sued)\b`,
@@ -65,7 +65,7 @@ export const impersonationSignals: Signal[] = [
     id: 'stay_on_line',
     group: 'impersonation',
     title: 'Tells you not to hang up',
-    explanation: 'Scammers keep you on the line so you cannot check with anyone.',
+    explanation: 'Being kept on the line can stop you from checking with anyone.',
     weight: 0.4,
     negatable: false,
     patterns: g(
@@ -98,25 +98,6 @@ export const impersonationSignals: Signal[] = [
     ),
   },
   {
-    id: 'call_now',
-    group: 'impersonation',
-    title: 'Tells you to call a number right away',
-    explanation: 'A number in the message goes to the sender, not to the real company.',
-    weight: 0.3,
-    patterns: g(
-    ),
-  },
-  {
-    id: 'family_new_number',
-    group: 'impersonation',
-    title: 'Says it is a relative with a new number',
-    explanation: '"New number" messages are how scammers pretend to be a child or grandchild.',
-    // Alone, a new number is ordinary. The score rises when money is asked for.
-    weight: 0.3,
-    patterns: g(
-    ),
-  },
-  {
     id: 'family_opener',
     group: 'impersonation',
     title: 'Opens like a grandchild without giving a name',
@@ -124,24 +105,6 @@ export const impersonationSignals: Signal[] = [
     weight: 0.4,
     patterns: g(
       String.raw`\b(?:hi|hello|hey)\s+(?:grand\w+|nana|papa|mom|mum|mommy|dad|daddy|gran|grams?|gramps|auntie|uncle|aunt)\W+(?:it's|its|this is)\s+me\b`,
-    ),
-  },
-  {
-    id: 'family_emergency',
-    group: 'impersonation',
-    title: 'Tells an emergency story about someone you love',
-    explanation: 'Bail, accidents and jail are the stories used in family emergency scams.',
-    weight: 0.4,
-    patterns: g(
-    ),
-  },
-  {
-    id: 'family_voice',
-    group: 'impersonation',
-    title: 'Explains why their voice sounds different',
-    explanation: 'Scammers say they have a cold so that a different voice does not give them away.',
-    weight: 0.4,
-    patterns: g(
     ),
   },
   {
@@ -175,19 +138,10 @@ export const impersonationSignals: Signal[] = [
     ),
   },
   {
-    id: 'door_to_door_work',
-    group: 'impersonation',
-    title: 'A stranger says your home needs repairs',
-    explanation: 'Repair offers out of the blue that ask for cash first are a common scam.',
-    weight: 0.35,
-    patterns: g(
-    ),
-  },
-  {
     id: 'claims_to_be',
     group: 'impersonation',
     kind: 'call',
-    title: 'The caller said who they were, which cannot be checked',
+    title: 'The caller said who they were, which is hard to check',
     explanation: 'Anyone can say they are from a bank, an office or the family.',
     weight: 0.25,
     patterns: g(

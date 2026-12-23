@@ -35,7 +35,7 @@ export const urgencySignals: Signal[] = [
     id: 'verify_now',
     group: 'urgency',
     title: 'Tells you to verify right now',
-    explanation: 'Real companies do not ask you to verify yourself through a message in a hurry.',
+    explanation: 'Being asked to verify yourself through a message in a hurry is a warning sign.',
     weight: 0.3,
     patterns: g(String.raw`\bverify\b${CL}{0,15}?\b(?:now|immediately|today|your (?:identity|account|information|details|card))\b`),
   },

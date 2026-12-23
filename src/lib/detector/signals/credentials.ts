@@ -12,15 +12,19 @@ export const credentialsSignals: Signal[] = [
   {
     id: 'code_request',
     group: 'credentials',
-    title: 'Asks you to read out or send a code',
-    explanation: 'Real companies never ask you to read a code back to them. A code lets someone into your account.',
+    title: 'Asks for a code',
+    explanation: 'If someone contacted you and wants this code, do not share it. If you asked for it yourself just now, type it only on the site or app you opened.',
     weight: 0.9,
     hard: true,
+    // A family member sending a code to the person, who types it in themselves, is not a request.
+    exclude: /\b(?:my|our)\s+(?:daughter|son|grandson|granddaughter|wife|husband|sister|brother|niece|nephew)\b[^.!?\n]{0,80}\b(?:is sending|will send|sent|sending)\b|\bmyself\b/,
     patterns: g(
       String.raw`\b(?:read|tell|give|send|share|provide|forward|repeat|say|spell|relay)(?:ing)?\s+(?:me|us|him|her|them|that|this|those|these|the|your|any|it|over)\b${CL}{0,35}?\b${CODE_NOUN}\b`,
+      // "We just sent you a code. Read it to me now."
+      String.raw`\b${CODE_NOUN}\b[^\n]{0,80}?\b(?:read|tell|send|forward|repeat|give)\s+(?:it|them|that|those)\s+(?:back\s+)?(?:out\s+)?to\s+(?:me|us|him|her)\b`,
       String.raw`\btext\s+(?:me|us|him|her|them|it)\b${CL}{0,35}?\b${CODE_NOUN}\b`,
       String.raw`\b(?:reply|respond)\s+with\b${CL}{0,35}?\b${CODE_NOUN}\b`,
-      String.raw`\b(?:enter|confirm|verify|need|needs|want|wants|wanted|needed)\b${CL}{0,35}?\b(?:the|your|that|this|those|these|a)\s+(?:\w+[- ]digit\s+)?${CODE_NOUN}\b`,
+      String.raw`\b(?:need|needs|want|wants|wanted|needed)\b${CL}{0,35}?\b(?:the|your|that|this|those|these|a)\s+(?:\w+[- ]digit\s+)?${CODE_NOUN}\b`,
       String.raw`\bask(?:s|ed|ing)?\b(?:\s+\w+)?\s+for\b${CL}{0,25}?\b${CODE_NOUN}\b`,
       String.raw`\b(?:read|tell|give|send)\s+(?:me|him|her|them)\s+(?:the\s+)?(?:\w+[- ]digit\s+)?${CODE_NOUN}\b`,
     ),
@@ -31,7 +35,7 @@ export const credentialsSignals: Signal[] = [
     // Typing a Wi-Fi password into your own device yourself is not handing it over.
     exclude: /\b(?:herself|himself|yourself|themselves|myself|wi-?fi)\b/,
     title: 'Asks for a password, PIN or bank login',
-    explanation: 'No real company asks you to send or type your password or PIN into a message or a link.',
+    explanation: 'Sending a password or PIN in a message or through a link is a warning sign.',
     weight: 0.9,
     hard: true,
     patterns: g(
@@ -42,7 +46,7 @@ export const credentialsSignals: Signal[] = [
     id: 'card_digits_request',
     group: 'credentials',
     title: 'Asks for the numbers on your card',
-    explanation: 'No one who really works for your card company needs the code on the back of your card.',
+    explanation: 'Asking for the code on the back of your card is a warning sign.',
     weight: 0.9,
     hard: true,
     patterns: g(

@@ -1,5 +1,5 @@
 import { inWarning, isNegated } from './match';
-import { mapRange, type Normalized } from './normalize';
+import { mapRange, quoteFor, type Normalized } from './normalize';
 import type { Hit } from './types';
 
 /**
@@ -118,6 +118,8 @@ function first(n: Normalized, regex: RegExp, w: Unit, negCheck: boolean, apart?:
     const e = s + m[0].length;
     // The same word cannot play two roles ("payment" is not both the ask and the value).
     if (apart && s < apart.end && apart.start < e) continue;
+    // "we moved my savings", "I gave the driver my card": the speaker did it, nobody asked.
+    if (negCheck && /(?:^|\s)(?:i|we)\s+(?:\w+\s+)?$/.test(n.text.slice(Math.max(0, s - 20), s)) && /(?:ed|gave|paid|sent|took|bought|told|read)$/.test(m[0])) continue;
     if (negCheck && isNegated(n.text, s, e)) continue;
     return { start: s, end: e };
   }
@@ -126,10 +128,10 @@ function first(n: Normalized, regex: RegExp, w: Unit, negCheck: boolean, apart?:
 
 function toHit(n: Normalized, id: string, title: string, explanation: string, parts: Found[]): Hit | undefined {
   let lo = Math.min(...parts.map((p) => p.start));
-  let hi = Math.max(...parts.map((p) => p.end));
+  const hi = Math.max(...parts.map((p) => p.end));
   if (inWarning(n.text, lo, hi, true)) return undefined;
-  if (hi - lo > 220) hi = lo + 220;
-  const range = mapRange(n, lo, hi);
+  const mapped = mapRange(n, lo, hi);
+  const range = quoteFor(n.original, mapped.start, mapped.end);
   if (range.end <= range.start) return undefined;
   lo = range.start;
   return {
@@ -137,7 +139,7 @@ function toHit(n: Normalized, id: string, title: string, explanation: string, pa
     group: 'impersonation',
     title,
     explanation,
-    quote: n.original.slice(range.start, range.end),
+    quote: range.quote,
     start: range.start,
     end: range.end,
     weight: NET_WEIGHT,

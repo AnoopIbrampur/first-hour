@@ -10,7 +10,7 @@ export const prizeRefundSignals: Signal[] = [
     id: 'prize_win',
     group: 'prize_refund',
     title: 'Says you won a prize you did not enter for',
-    explanation: 'Real prizes do not ask you to pay to collect them.',
+    explanation: 'Being asked to pay to collect a prize is a warning sign.',
     weight: 0.55,
     patterns: g(
       String.raw`\byou(?:'ve| have)?\s+(?:been selected|won\b(?!')|been chosen)|\bcongratulations\b${CL}{0,40}?\b(?:won|winner|selected|chosen|prize)\b|\b(?:weekly|daily|lucky|grand)\s+winner\b|\byou(?:'re| are)\s+(?:a|the)\s+winner\b|\bclaim your (?:prize|reward|winnings)\b`,
@@ -38,15 +38,6 @@ export const prizeRefundSignals: Signal[] = [
     ),
   },
   {
-    id: 'advance_fee',
-    group: 'prize_refund',
-    title: 'Asks for a fee or tax before you get something',
-    explanation: 'Having to pay first to receive money or a prize is a classic scam.',
-    weight: 0.6,
-    patterns: g(
-    ),
-  },
-  {
     id: 'refund_owed',
     group: 'prize_refund',
     title: 'Says you are owed a refund',
@@ -63,7 +54,7 @@ export const prizeRefundSignals: Signal[] = [
     id: 'overpayment_scheme',
     group: 'prize_refund',
     title: 'Asks you to send back an overpayment',
-    explanation: 'In this scam the first payment is fake and the money you send back is real.',
+    explanation: 'In this kind of scam the first payment can fail later, and the money you send back is lost.',
     weight: 0.85,
     hard: true,
     patterns: g(

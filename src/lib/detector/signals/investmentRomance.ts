@@ -11,7 +11,7 @@ export const investmentRomanceSignals: Signal[] = [
     id: 'guaranteed_returns',
     group: 'investment_romance',
     title: 'Promises big or guaranteed returns',
-    explanation: 'No real investment can promise high returns with no risk.',
+    explanation: 'A promise of high returns with no risk is a warning sign.',
     weight: 0.55,
     patterns: g(
       String.raw`\bguaranteed\s+(?:returns?|profits?|income)\b|\b(?:zero|no)\s+risk\b|\brisk[- ]free\b`,
@@ -30,7 +30,7 @@ export const investmentRomanceSignals: Signal[] = [
     id: 'private_deal',
     group: 'investment_romance',
     title: 'Offers a private deal just for you',
-    explanation: 'Real investments do not need to be secret or rushed.',
+    explanation: 'An investment that has to be secret or rushed is a warning sign.',
     weight: 0.5,
     patterns: g(
       String.raw`\b(?:private|exclusive|special|limited|insider|once[- ]in[- ]a[- ]lifetime)\s+(?:deal|opportunity|investment|tip)\b`,

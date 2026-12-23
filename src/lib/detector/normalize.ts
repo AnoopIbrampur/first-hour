@@ -66,6 +66,11 @@ export function normalize(original: string): Normalized {
   return n;
 }
 
+/** Copy spans[from, to) into out without spreading (a spread of a long array overflows the stack). */
+function pushAll(out: Span[], src: readonly Span[], from: number, to: number = src.length): void {
+  for (let i = from; i < to && i < src.length; i++) out.push(src[i] as Span);
+}
+
 /** Replace each match with a string; the new characters map to the whole old match. */
 function rewrite(n: Normalized, re: RegExp, replace: (m: RegExpMatchArray) => string): Normalized {
   let text = '';
@@ -76,7 +81,7 @@ function rewrite(n: Normalized, re: RegExp, replace: (m: RegExpMatchArray) => st
     const len = m[0].length;
     if (len === 0) continue;
     text += n.text.slice(last, idx);
-    spans.push(...n.spans.slice(last, idx));
+    pushAll(spans, n.spans, last, idx);
     const r = replace(m);
     const first = n.spans[idx];
     const lastSpan = n.spans[idx + len - 1];
@@ -85,7 +90,7 @@ function rewrite(n: Normalized, re: RegExp, replace: (m: RegExpMatchArray) => st
     last = idx + len;
   }
   text += n.text.slice(last);
-  spans.push(...n.spans.slice(last));
+  pushAll(spans, n.spans, last);
   return { original: n.original, text, spans };
 }
 
@@ -98,7 +103,7 @@ function collapseSpacedLetters(n: Normalized): Normalized {
   for (const m of n.text.matchAll(re)) {
     const idx = m.index;
     text += n.text.slice(last, idx);
-    spans.push(...n.spans.slice(last, idx));
+    pushAll(spans, n.spans, last, idx);
     for (let k = 0; k < m[0].length; k++) {
       const c = m[0][k] ?? '';
       const sp = n.spans[idx + k];
@@ -110,7 +115,7 @@ function collapseSpacedLetters(n: Normalized): Normalized {
     last = idx + m[0].length;
   }
   text += n.text.slice(last);
-  spans.push(...n.spans.slice(last));
+  pushAll(spans, n.spans, last);
   return { original: n.original, text, spans };
 }
 
@@ -132,4 +137,19 @@ export function mapRange(n: Normalized, start: number, end: number): { start: nu
   const last = n.spans[e - 1];
   if (!first || !last) return { start: 0, end: 0 };
   return { start: first[0], end: last[1] };
+}
+
+export const MAX_QUOTE = 220;
+
+/**
+ * A quote for a span of the original text. A long span ends at a word with "…" and start/end
+ * describe exactly the words shown, so the quote is the original text plus the ellipsis.
+ */
+export function quoteFor(original: string, start: number, end: number): { quote: string; start: number; end: number } {
+  if (end - start <= MAX_QUOTE) return { quote: original.slice(start, end), start, end };
+  let cut = start + MAX_QUOTE;
+  const space = original.lastIndexOf(' ', cut);
+  if (space > start + 40) cut = space;
+  const shown = original.slice(start, cut).trimEnd();
+  return { quote: `${shown}…`, start, end: start + shown.length };
 }

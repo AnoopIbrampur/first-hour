@@ -150,13 +150,13 @@ function judgeLink(c: Candidate, parsed: Parsed, origSlice: string, brandClaims:
     out.push({ weight: 0.65, title: 'Link hides where it really goes', note: 'The address has a name and an @ sign before the real site. The real site is the part after the @.' });
   }
   if (parsed.isIp) {
-    out.push({ weight: 0.6, title: 'Link goes to a number address, not a name', note: 'Real companies use their name in the address, not a string of numbers.' });
+    out.push({ weight: 0.6, title: 'Link goes to a number address, not a name', note: 'An address made of numbers instead of a name is a warning sign.' });
   }
   const originalHost = origSlice.replace(/^[a-z]+:\/\//i, '').split(/[/?#]/, 1)[0] ?? '';
   if (/[^\p{ASCII}]/u.test(originalHost)) {
-    out.push({ weight: 0.65, title: 'Link uses look-alike or hidden letters', note: 'Some letters in the address are not plain English letters. This is used to copy a real name.' });
+    out.push({ weight: 0.65, title: 'Link uses look-alike or hidden letters', note: 'Some letters in the address are not plain English letters. This can be used to copy a known name.' });
   } else if (host.split('.').some((l) => l.startsWith('xn--'))) {
-    out.push({ weight: 0.6, title: 'Link uses a disguised address', note: 'The address is written in a coded form that can copy a real name.' });
+    out.push({ weight: 0.6, title: 'Link uses a disguised address', note: 'The address is written in a coded form that can copy a known name.' });
   }
   if (SHORTENERS.includes(host) || SHORTENERS.includes(reg) || /^(?:short|shrt|shorturl)$/.test(regLabel)) {
     out.push({ weight: 0.45, title: 'Link hides where it goes', note: 'This is a shortened link. You cannot see the real site before you open it.' });
@@ -268,7 +268,7 @@ export function analyzeLinks(n: Normalized): LinkAnalysis {
       id: 'free_mail_brand',
       group: 'impersonation',
       title: 'Says it is a company but uses a free email address',
-      explanation: `A real ${brandLabel(brand)} message would not come from a free email address.`,
+      explanation: `A free email address is a warning sign for a message that says it is from ${brandLabel(brand)}.`,
       quote: n.original.slice(range.start, range.end),
       start: range.start,
       end: range.end,

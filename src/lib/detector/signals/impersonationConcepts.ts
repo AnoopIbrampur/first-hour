@@ -42,7 +42,7 @@ export const impersonationConcepts: Concept[] = [
     id: 'authority_crime',
     group: 'impersonation',
     title: 'Says an official has a case, warrant or claim against you',
-    explanation: 'Real agencies do not call or text to say you are in trouble and then ask for payment or secrecy.',
+    explanation: 'An agency that says you are in trouble and then asks for payment or secrecy is a warning sign.',
     weight: 0.55,
     roles: [
       r(String.raw`\b(?:irs|officer|agent|judge|government|federal|police|sheriff|court|benefits\s+administration|social\s+security|medicare|immigration|tax\s+(?:office|officer)|revenue|investigator|marshal|customs|detective|fbi|dea)\b`),
@@ -54,7 +54,7 @@ export const impersonationConcepts: Concept[] = [
     id: 'discourages_checking',
     group: 'impersonation',
     title: 'Warns you not to check with anyone',
-    explanation: 'Real companies are happy for you to hang up and call them back on a number you already have.',
+    explanation: 'Being told not to hang up and call back on a number you already have is a warning sign.',
     weight: 0.5,
     roles: [
       r(String.raw`\bif\s+(?:she|he|they|you|the\s+resident)\s+(?:hung\s+up|hang\s+up|call(?:ed)?\s+(?:back|the\s+(?:bank|company|police))|check(?:ed)?|ask(?:ed)?)\b`),
@@ -66,7 +66,7 @@ export const impersonationConcepts: Concept[] = [
     id: 'utility_threat_concept',
     group: 'impersonation',
     title: 'Threatens to cut off a utility unless you pay',
-    explanation: 'Real utilities do not demand immediate payment by phone, app or prepaid card.',
+    explanation: 'Demanding immediate payment by phone, app or prepaid card is a warning sign.',
     weight: 0.65,
     roles: [
       r(String.raw`\b(?:power|electric\w*|gas|water|heat|heating|utility|utilities|cable|internet|service|plug)\b`),
@@ -107,7 +107,7 @@ export const impersonationConcepts: Concept[] = [
     id: 'charity_pressure',
     group: 'impersonation',
     title: 'Pushes hard for a donation or says you pledged',
-    explanation: 'Real charities accept no for an answer, and will not insist on card numbers or odd payment methods.',
+    explanation: 'Pressure to give, or to pay by card number or an odd method, is a warning sign.',
     weight: 0.55,
     roles: [
       r(String.raw`\b(?:pledg\w+|donat\w+|charity|fund|veterans?|children|relief|cause)\b`),

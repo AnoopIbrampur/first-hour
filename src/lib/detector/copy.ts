@@ -31,11 +31,12 @@ const AT_DOOR = /\b(?:(?:at|to) (?:the|her|his|their|my|your) door|came to (?:th
 
 /** Danger comes first: it shapes every next step. */
 export function isDanger(level: RiskLevel, hits: Hit[], text: string): boolean {
-  if (hits.some((h) => DANGER_IDS.includes(h.id))) return true;
+  if (hits.some((h) => DANGER_IDS.includes(h.id) || h.id.startsWith('danger_'))) return true;
   return level !== 'none_found' && NEAR_DANGER.test(text);
 }
 
 export function nextStepFor(level: RiskLevel, strongest: Hit | undefined, hits: Hit[] = [], text = '', kind: InputKind = 'message'): string {
+  if (hits.some((h) => h.id === 'self_harm')) return 'If you might hurt yourself, call 911 now, and stay with someone you trust.';
   const danger = isDanger(level, hits, text);
   const first = danger ? 'If you feel in danger, call 911. ' : '';
   if (level === 'none_found') return `${first}${NO_WARNING_STEP}`;
@@ -79,6 +80,7 @@ export function nextStepFor(level: RiskLevel, strongest: Hit | undefined, hits: 
 }
 
 export function verifyFor(hits: Hit[]): string[] {
+  if (hits.some((h) => h.id === 'self_harm')) return ['Stay with someone you trust.'];
   if (hits.some((h) => h.id === 'boss_favor')) return BOSS_VERIFY;
   return hits.some((h) => h.id.startsWith('family_')) ? FAMILY_VERIFY : DEFAULT_VERIFY;
 }

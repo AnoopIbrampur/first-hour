@@ -12,7 +12,7 @@ export const remoteAccessSignals: Signal[] = [
     id: 'remote_access_request',
     group: 'remote_access',
     title: 'Wants control of your computer or phone',
-    explanation: 'Real support staff do not contact you first and ask to take over your device.',
+    explanation: 'Someone who contacts you first and asks to take over your device is a warning sign.',
     weight: 0.9,
     hard: true,
     patterns: g(

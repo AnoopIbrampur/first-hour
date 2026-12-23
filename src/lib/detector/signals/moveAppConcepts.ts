@@ -19,7 +19,7 @@ export const moveAppConcepts: Concept[] = [
     id: 'skip_the_platform',
     group: 'move_app',
     title: 'Tells you not to use the site\'s own messages or payments',
-    explanation: 'Real sellers and buyers use the site\'s protections. Scammers steer you away from them.',
+    explanation: 'Being steered away from the site\'s protections is a warning sign.',
     weight: 0.5,
     roles: [
       r(String.raw`\b(?:don't|do\s+not|not\s+to|never|instead\s+of)\s+use\w*\s+(?:the\s+)?(?:\w+'?s?\s+)?(?:messages?|messaging|payments?|chat|site|app|platform|marketplace|checkout)\b`),

@@ -13,7 +13,7 @@ export const secrecySignals: Signal[] = [
     id: 'keep_secret',
     group: 'secrecy',
     title: 'Asks you to keep it secret',
-    explanation: 'Scammers ask for secrecy so that family, staff or the bank cannot warn you.',
+    explanation: 'A request for secrecy is a warning sign. It keeps family, staff or the bank from warning you.',
     weight: 0.5,
     negatable: false,
     // A surprise party is not a scam.

@@ -35,6 +35,25 @@ const WARNING =
 // Concepts span whole sentences, so a promise like "we will never ask you to..." also counts.
 const PROMISE = /\bnever\s+ask\w*|\b(?:will|would|we)\s+never\b/;
 
+// An imperative that asks the reader to do something, right after a comma, colon or the start
+// of a sentence ("Due to scammers, buy two gift cards"). "Never give ..." is not one.
+const DIRECT_REQUEST =
+  /(?:^|[,:;]\s*|\b(?:so|then|and|now|please)\s+)(?<!never )(?<!not )(?<!n't )(?:move|buy|read|send|pay|give|share|wire|click|install|download|call|transfer|withdraw|forward|text|open|take|bring|put|deposit|tell|hand|purchase|go|enter)\b(?:\s+(?:me|us|him|the|your|my|two|three|a|an|all|some|this|that|it|\d)\b|\s+(?:\w+\s+){0,2}(?:money|savings|cards?|code|codes|numbers?|cash|gift|funds|password|link|here)\b)/;
+// Words that show the request is being described, not made to the reader.
+const REPORTED =
+  /\b(?:told|telling|tells|tell (?:residents|people|them|you not)|asking (?:them|residents|people|you not)|asked|ask (?:them|residents|people|you)|instructs?|instructing|claiming|claim|saying|says they|pretend\w*|pose|posing|residents|callers|criminals|may ask|might ask|will ask|often|never|do not|don't|please do not|dont|not to)\b/;
+
+/** The sentence holding text[start, end), at most 120 characters either side. An "exclude" word in a different sentence does not count. */
+export function sentenceAround(text: string, start: number, end: number): string {
+  let a = start;
+  const lo = Math.max(0, start - 120);
+  while (a > lo && !/[.!?\n]/.test(text[a - 1] ?? '')) a--;
+  let b = end;
+  const hi = Math.min(text.length, end + 120);
+  while (b < hi && !/[.!?\n]/.test(text[b] ?? '')) b++;
+  return text.slice(a, b);
+}
+
 /** True when the sentence holding text[start, end) is a warning about scams. */
 export function inWarning(text: string, start: number, end: number, extended = false): boolean {
   let a = start;
@@ -44,6 +63,9 @@ export function inWarning(text: string, start: number, end: number, extended = f
   const hi = Math.min(text.length, end + 400);
   while (b < hi && !/[.!?\n]/.test(text[b] ?? '')) b++;
   const sentence = text.slice(a, b);
+  // A sentence is a warning only when the request itself is reported or refused. "Beware of
+  // scammers: read me the code" is a request with a warning word in it.
+  if (DIRECT_REQUEST.test(sentence) && !REPORTED.test(sentence)) return false;
   return WARNING.test(sentence) || (extended && PROMISE.test(sentence));
 }
 
@@ -66,7 +88,7 @@ function firstHit(n: Normalized, sig: Signal): Hit | undefined {
       if (end <= start) continue;
       if (sig.negatable !== false && isNegated(n.text, start, end)) continue;
       if (inWarning(n.text, start, end)) continue;
-      if (sig.exclude && sig.exclude.test(n.text.slice(Math.max(0, start - 120), end + 120))) continue;
+      if (sig.exclude && sig.exclude.test(sentenceAround(n.text, start, end))) continue;
       const range = mapRange(n, start, end);
       if (range.end <= range.start) continue;
       return {

@@ -11,7 +11,7 @@ export const credentialsConcepts: Concept[] = [
     id: 'code_forwarded',
     group: 'credentials',
     title: 'Someone asked for a code that was sent to the phone',
-    explanation: 'Codes sent to your phone are for you only. A real company never asks you to read one back.',
+    explanation: 'If someone contacted you and wants this code, do not share it. If you asked for it yourself just now, type it only on the site or app you opened.',
     weight: 0.9,
     hard: true,
     roles: [
@@ -21,7 +21,7 @@ export const credentialsConcepts: Concept[] = [
     ],
     checkNegation: [1],
     // A person who typed the code themselves: "Nothing was asked of anyone on the phone."
-    exclude: /\b(?:typed|entered|enters)\s+it\b/,
+    exclude: /\b(?:typed|entered|enters|keyed?|types?|enter|put)\s+it(?:\s+in)?\b|\bmyself\b/,
   },
   {
     // Clicked a link from a message, then typed details into the page.

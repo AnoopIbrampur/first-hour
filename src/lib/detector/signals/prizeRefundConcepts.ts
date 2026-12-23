@@ -7,7 +7,7 @@ export const prizeRefundConcepts: Concept[] = [
     id: 'prize_fee_concept',
     group: 'prize_refund',
     title: 'Asks you to pay fees or taxes to get a prize',
-    explanation: 'Real prizes do not ask you to pay to collect them.',
+    explanation: 'Being asked to pay to collect a prize is a warning sign.',
     weight: 0.85,
     roles: [
       r(String.raw`\b(?:won|win|winner|lottery|sweepstakes|award|prize|inheritance|cruise|selected|chosen|cheque|check)\b`),
@@ -20,7 +20,7 @@ export const prizeRefundConcepts: Concept[] = [
     id: 'job_check_equipment',
     group: 'prize_refund',
     title: 'A job that sends you a check to buy equipment',
-    explanation: 'The check is fake. The money you spend or send out is real.',
+    explanation: 'A check like this can turn out to be fake, and the money you spend or send out is then lost.',
     weight: 0.6,
     roles: [
       r(String.raw`\b(?:checks?|cheques?)\b`),

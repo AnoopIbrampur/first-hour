@@ -44,7 +44,7 @@ export const paymentConcepts: Concept[] = [
     id: 'crypto_machine',
     group: 'payment',
     title: 'Asks you to put cash into a crypto machine',
-    explanation: 'Money fed into these machines goes to the scammer and cannot be taken back.',
+    explanation: 'Money fed into these machines goes to the person who asked, and is very hard to get back.',
     weight: 0.9,
     hard: true,
     roles: [
@@ -59,7 +59,7 @@ export const paymentConcepts: Concept[] = [
     id: 'prepaid_scratch',
     group: 'payment',
     title: 'Asks you to buy cards and share the numbers',
-    explanation: 'Real companies and agencies never ask for the numbers on the back of store cards.',
+    explanation: 'Asking for the numbers on the back of store cards is a warning sign. Gift cards are not a way to pay a bill or a fine.',
     weight: 0.9,
     hard: true,
     roles: [
@@ -74,7 +74,7 @@ export const paymentConcepts: Concept[] = [
     id: 'overpayment_return',
     group: 'payment',
     title: 'Asks you to send back money "sent by mistake"',
-    explanation: 'In this scam the first payment is fake and the money you send back is real.',
+    explanation: 'In this kind of scam the first payment can fail later, and the money you send back is lost.',
     weight: 0.85,
     hard: true,
     roles: [
@@ -88,7 +88,7 @@ export const paymentConcepts: Concept[] = [
     id: 'extortion_concept',
     group: 'payment',
     title: 'Threatens to share private material unless you pay',
-    explanation: 'Blackmail messages like this are almost always empty threats. Do not pay.',
+    explanation: 'Do not pay. Keep the messages and get help.',
     weight: 0.9,
     hard: true,
     roles: [

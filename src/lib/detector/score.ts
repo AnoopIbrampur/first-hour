@@ -26,7 +26,7 @@ const MITIGATORS: Array<{ re: RegExp; factor: number }> = [
   },
   {
     // A relationship already in place, or business already finished.
-    re: /\b(?:front desk|our maintenance|our staff|set up (?:my|her|his|your) \w+|we hired|appointment|met in person|at the branch|was received|were received|at the (?:front )?office|at our office|front office|was delivered|has been delivered|ready for pickup|is ready for pick ?up|your receipt|thank you for)\b/,
+    re: /\b(?:front desk|our maintenance|our staff|set up (?:my|her|his|your) \w+|we hired|appointment|met in person|at the branch|was received|were received|at the (?:front )?office|at our office|front office|was delivered|has been delivered|ready for pickup|is ready for pick ?up|your receipt)\b/,
     factor: 0.75,
   },
   {
@@ -41,13 +41,18 @@ const MITIGATORS: Array<{ re: RegExp; factor: number }> = [
   },
   {
     // Ordinary community and family wording: a drive with no phone calls, a request made at the person's own convenience, a family message that says all is well.
-    re: /\b(?:nobody will|no one will|food pantry|your own (?:online )?account|will never (?:text|call|email|ask)|in person|pick (?:it|them) up (?:from|at|in)|if you(?:'d| would) like|optional|whenever|at your convenience|like you (?:asked|requested)|as you (?:asked|requested)|as quoted|when you're ready|i'm fine|don't panic|pop round|see you (?:sunday|saturday|tomorrow))\b/,
+    re: /\b(?:nobody will|no one will|food pantry|your own (?:online )?account|will never (?:text|call|email|ask)|in person|pick (?:it|them) up (?:from|at|in)|if you(?:'d| would) like|optional|like you (?:asked|requested)|as you (?:asked|requested)|as quoted|when you're ready|i'm fine|don't panic|pop round|see you (?:sunday|saturday|tomorrow))\b/,
     factor: 0.6,
   },
   {
     // Ordinary service talk: you asked for it, it is paid or free, you pay at the desk, nothing is needed from you.
     re: /\b(?:you (?:signed up|called|asked|requested|booked|ordered|applied)|(?:i|we) (?:called|rang)\b|already paid|at the desk|no (?:cost|charge)|free of charge|no money (?:is )?needed|(?:don't|do not) need (?:access|anything|money)|just wanted you to know|(?:your|the|next) (?:appointment|visit|fitting|check-?up|delivery)|(?:landlord|building|office|school|clinic|pharmacy|library|church) (?:arranged|booked|sent)|arranged it|show you my (?:id|badge)|should have received|has arrived in your mailbox|collect (?:it |them )?from|i signed|i paid|bring your)\b/,
     factor: 0.7,
+  },
+  {
+    // A person who already checked, refused or was told no payment is due; plain family talk.
+    re: /\b(?:(?:i|she|he|we)\s+(?:said|told\s+(?:him|her|them))\s+(?:no|to\s+(?:mail|send|write))|(?:i|she|he|we)\s+(?:phoned|called|rang|asked|checked\s+with|spoke\s+(?:to|with))\b[^.!?\n]{0,40}\b(?:to\s+check|to\s+confirm|and\s+(?:she|he|they|it)\s+(?:said|confirmed))|matched|it(?:'s|\s+is)\s+(?:true|legit|legitimate)|(?:tax\s+preparer|accountant|banker)\s+(?:checked|said)|checked\s+(?:it|with)|nothing\s+is\s+due|available\s+in\s+your\s+(?:online\s+)?account|mailed\s+to\s+you|(?:totally\s+)?fine\s+to\s+say\s+no|no\s+rush|we\s+can\s+talk\s+(?:on|at|tomorrow|sunday))\b/,
+    factor: 0.6,
   },
   {
     // Routine notices: money deposited, a card mailed or enclosed, a community event.

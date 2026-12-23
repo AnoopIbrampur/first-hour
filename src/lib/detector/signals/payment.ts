@@ -76,7 +76,7 @@ export const paymentSignals: Signal[] = [
     weight: 0.9,
     hard: true,
     patterns: g(
-      String.raw`\b(?:mov(?:e|ed|es|ing)|transfer\w*|send\w*|sent|put\w*|deposit\w*|wir(?:e|ed|ing))\b${CL}{0,60}?\b(?:to|into)\b${CL}{0,25}?\b(?:safe|secure|protected|holding|temporary|new)\s+(?:holding\s+|storage\s+)?accounts?\b`,
+      String.raw`(?<!\b(?:deposit|pension|payment|money|funds|account|check)\s)\b(?:mov(?:e|ed|es|ing)|transfer\w*|send\w*|sent|put\w*|deposit\w*|wir(?:e|ed|ing))\b${CL}{0,60}?\b(?:to|into)\b${CL}{0,25}?\b(?:safe|secure|protected|holding|temporary|new)\s+(?:holding\s+|storage\s+)?accounts?\b`,
     ),
   },
   {

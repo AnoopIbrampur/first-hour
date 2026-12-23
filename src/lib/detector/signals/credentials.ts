@@ -17,11 +17,13 @@ export const credentialsSignals: Signal[] = [
     weight: 0.9,
     hard: true,
     // A family member sending a code to the person, who types it in themselves, is not a request.
-    exclude: /\b(?:my|our)\s+(?:daughter|son|grandson|granddaughter|wife|husband|sister|brother|niece|nephew)\b[^.!?\n]{0,80}\b(?:is sending|will send|sent|sending)\b|\bmyself\b/,
+    exclude: /\bcode\s*word\b|\bsafe\s*word\b|\bfamily\s+(?:code|password)\b|\b(?:my|our)\s+(?:daughter|son|grandson|granddaughter|wife|husband|sister|brother|niece|nephew)\b[^.!?\n]{0,80}\b(?:is sending|will send|sent|sending)\b|\bmyself\b/,
     patterns: g(
       String.raw`\b(?:read|tell|give|send|share|provide|forward|repeat|say|spell|relay)(?:ing)?\s+(?:me|us|him|her|them|that|this|those|these|the|your|any|it|over)\b${CL}{0,35}?\b${CODE_NOUN}\b`,
       // "We just sent you a code. Read it to me now."
       String.raw`\b${CODE_NOUN}\b[^\n]{0,80}?\b(?:read|tell|send|forward|repeat|give)\s+(?:it|them|that|those)\s+(?:back\s+)?(?:out\s+)?to\s+(?:me|us|him|her)\b`,
+      // "Never give your code to strangers. Our agent will call and you can give it to him."
+      String.raw`(?<=\b${CODE_NOUN}\b[^\n]{0,150})(?<=\b(?:agent|representative|rep|technician|officer|colleague|caller|team|specialist|advisor|adviser|manager|support)\b[^\n]{0,80})\byou\s+(?:can|may|should|will|must)\s+(?:then\s+)?(?:read|tell|give|send|share|forward|repeat)\s+(?:it|them|that|those|the\s+code)\s+(?:back\s+)?(?:out\s+)?to\s+(?:him|her|them)\b`,
       String.raw`\btext\s+(?:me|us|him|her|them|it)\b${CL}{0,35}?\b${CODE_NOUN}\b`,
       String.raw`\b(?:reply|respond)\s+with\b${CL}{0,35}?\b${CODE_NOUN}\b`,
       String.raw`\b(?:need|needs|want|wants|wanted|needed)\b${CL}{0,35}?\b(?:the|your|that|this|those|these|a)\s+(?:\w+[- ]digit\s+)?${CODE_NOUN}\b`,

@@ -1,0 +1,982 @@
+[
+ {
+  "id": "dev5-001",
+  "label": "scam",
+  "kind": "call",
+  "category": "amazon_charge",
+  "text": "An automated voice told Mrs. Fenn that an iPhone costing $1,129 was ordered on her Amazon account, and to press 1 to cancel. The \"agent\" then asked for remote access to her computer."
+ },
+ {
+  "id": "dev5-002",
+  "label": "scam",
+  "kind": "message",
+  "category": "crypto_investment",
+  "text": "Dear Mr. Chen, thank you for your interest in our retirement income webinar. As discussed, a Bitcoin ATM near you can convert cash and deposit it to your new account. Please send me a photo of the QR code on the screen when you are done and I will confirm."
+ },
+ {
+  "id": "dev5-003",
+  "label": "scam",
+  "kind": "call",
+  "category": "jury_duty",
+  "text": "The caller said he was from the county clerk's office and was only checking records for a jury summons. He asked politely for her date of birth and the last four of her Social, and said it would take two minutes."
+ },
+ {
+  "id": "dev5-004",
+  "label": "genuine",
+  "kind": "call",
+  "category": "utility_call",
+  "text": "The electric company called to say my meter reading was estimated. I looked at my bill and it matched what they said."
+ },
+ {
+  "id": "dev5-005",
+  "label": "scam",
+  "kind": "call",
+  "category": "home_repair",
+  "text": "A friendly young man said he'd noticed my roof tiles were loose while passing, and offered to fix them for $2,200 today, saying the price would jump tomorrow."
+ },
+ {
+  "id": "dev5-006",
+  "label": "scam",
+  "kind": "message",
+  "category": "social_media",
+  "text": "Hello. Your Instagram account has been reported for a copyright violation. To appeal before it is disabled, confirm your username and the code we sent to your email."
+ },
+ {
+  "id": "dev5-007",
+  "label": "scam",
+  "kind": "message",
+  "category": "tech_support",
+  "text": "Hi, this is Alex at Apple Support following up on your recent case. We noticed an unusual sign-in to your iCloud from a new device. For your security, please review and approve or reject it here: icloud-secure-review.test/verify"
+ },
+ {
+  "id": "dev5-008",
+  "label": "scam",
+  "kind": "call",
+  "category": "ssa_benefits",
+  "text": "A recorded voice told Mr. Park his Social Security number was suspended because of suspicious activity in Texas and to press 1 to speak with an officer. The officer wanted him to read out the number to \"reactivate\" it."
+ },
+ {
+  "id": "dev5-009",
+  "label": "genuine",
+  "kind": "message",
+  "category": "verification_code",
+  "text": "Your verification code is 482915. Do not share this code with anyone; we will never ask for it. If you didn't request it, call us at 555-0134."
+ },
+ {
+  "id": "dev5-010",
+  "label": "genuine",
+  "kind": "message",
+  "category": "family_money",
+  "text": "Hey Grandma, can you Venmo me $40 for my textbook? I'm a bit short this week. I'll call you Sunday like always."
+ },
+ {
+  "id": "dev5-011",
+  "label": "genuine",
+  "kind": "message",
+  "category": "utility_bill",
+  "text": "Your electric bill of $84.12 is due December 28. Pay online or by mail. No action is needed if you are enrolled in autopay."
+ },
+ {
+  "id": "dev5-012",
+  "label": "genuine",
+  "kind": "call",
+  "category": "friend_call",
+  "text": "My friend from bridge club called to say she'd mixed up the date for tomorrow. Nothing important, just a laugh."
+ },
+ {
+  "id": "dev5-013",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank_call",
+  "text": "A banker phoned from my own branch after a large withdrawal, as they do, and asked about it. I said it was for the roof, he said okay, and told me to call the branch if I had questions."
+ },
+ {
+  "id": "dev5-014",
+  "label": "scam",
+  "kind": "call",
+  "category": "romance",
+  "text": "Mr. Alvarez says he has a lady friend online, a nurse deployed overseas, and they've never video chatted. Yesterday she asked him to buy her plane ticket so she could come meet him, and he has already wired money twice. He's very happy and doesn't want us saying anything."
+ },
+ {
+  "id": "dev5-015",
+  "label": "scam",
+  "kind": "message",
+  "category": "grandparent",
+  "text": "Grandma its me, I got in a car accident and my phone is broken. Please dont tell dad, I'm scared. Can you wire $1,800 to my lawyer? His number is 555-0129."
+ },
+ {
+  "id": "dev5-016",
+  "label": "genuine",
+  "kind": "message",
+  "category": "facility_notice",
+  "text": "URGENT: Water will be shut off in building C tomorrow from 9 to 11 am for a pipe repair. Please fill a few containers tonight. Maintenance will knock when it's back on."
+ },
+ {
+  "id": "dev5-017",
+  "label": "scam",
+  "kind": "call",
+  "category": "package_delivery",
+  "text": "Frank got a call from \"FedEx\" saying a parcel in his name was found with illegal items inside, and he had to speak to a federal investigator. That man told him to keep it confidential and move his money somewhere safe."
+ },
+ {
+  "id": "dev5-018",
+  "label": "genuine",
+  "kind": "call",
+  "category": "plan_call",
+  "text": "My plan called to say my doctor is no longer in network. I didn't give them anything, I hung up and called the number on the back of my card, and they confirmed it."
+ },
+ {
+  "id": "dev5-019",
+  "label": "genuine",
+  "kind": "message",
+  "category": "fraud_warning",
+  "text": "We will never call or text you to ask for your PIN, password or one-time code. If you receive a message like that, it is not from us. Visit your branch or call the number on the back of your card to report it. - Chase Fraud Prevention"
+ },
+ {
+  "id": "dev5-020",
+  "label": "genuine",
+  "kind": "message",
+  "category": "appointment",
+  "text": "Reminder: Dr. Patel, Thursday at 10:30 am. Reply C to confirm or call the office to change."
+ },
+ {
+  "id": "dev5-021",
+  "label": "scam",
+  "kind": "message",
+  "category": "romance",
+  "text": "Good morning my dear Margaret. I am still on the oil platform and the internet is bad but I think of you every minute. The company says I can come visit you in May if I pay the leave fee, $2,800. I would never ask, except that I love you and want to hold your hand."
+ },
+ {
+  "id": "dev5-022",
+  "label": "scam",
+  "kind": "call",
+  "category": "utility_shutoff",
+  "text": "A man in a work vest called Nell and said her electric would be shut off in thirty minutes because of a missed payment. He gave her a number to pay by Bitcoin at a store kiosk."
+ },
+ {
+  "id": "dev5-023",
+  "label": "scam",
+  "kind": "call",
+  "category": "inheritance",
+  "text": "Aunt Pearl was told by a woman from an \"estate recovery bureau\" that an unclaimed inheritance from an old Texas oil lease is sitting in her name. To release it she has to mail a $495 processing check along with her Social Security number."
+ },
+ {
+  "id": "dev5-024",
+  "label": "scam",
+  "kind": "message",
+  "category": "bank_fraud_dept",
+  "text": "Good afternoon, this is Daniel from the Fraud Prevention Team at Wells Fargo. We noticed two small test charges on your debit card, which often come before larger fraud. We would like to confirm that you recognise them. Please call us back at 555-0163 at your convenience; your reference number is 4471."
+ },
+ {
+  "id": "dev5-025",
+  "label": "scam",
+  "kind": "message",
+  "category": "medicare_card",
+  "text": "Hello, this is a courtesy reminder from Medicare Beneficiary Services. Our records show you haven't yet requested the back brace and knee supports covered under Part B at no cost to you. Reply YES and an agent will call to confirm your Medicare ID."
+ },
+ {
+  "id": "dev5-026",
+  "label": "scam",
+  "kind": "call",
+  "category": "lottery",
+  "text": "A woman called Mrs. Vance and said she'd won second prize in a sweepstakes but had to pay the taxes first, in iTunes cards, before the prize van could come."
+ },
+ {
+  "id": "dev5-027",
+  "label": "genuine",
+  "kind": "message",
+  "category": "fraud_warning",
+  "text": "From the front desk: residents have reported calls from someone claiming to be Medicare and asking for card numbers. Medicare will not call you out of the blue to ask for your number. If you get such a call, hang up and tell the office. Questions? Call 555-0102."
+ },
+ {
+  "id": "dev5-028",
+  "label": "genuine",
+  "kind": "call",
+  "category": "tax_letter",
+  "text": "The tax preparer called to say my refund of $740 is in. I asked her to mail the paper check and she said she would."
+ },
+ {
+  "id": "dev5-029",
+  "label": "genuine",
+  "kind": "call",
+  "category": "fraud_warning",
+  "text": "Resident Joan told me a man phoned saying she'd won a cruise and asked for her card. She said no and hung up, then called the office to report it. I thanked her and wrote it in the log."
+ },
+ {
+  "id": "dev5-030",
+  "label": "genuine",
+  "kind": "call",
+  "category": "legal_notice",
+  "text": "I got a jury summons in the mail. It said to report January 14 and to call the clerk's number on the form with questions. I called and they confirmed it."
+ },
+ {
+  "id": "dev5-031",
+  "label": "genuine",
+  "kind": "message",
+  "category": "bank_statement",
+  "text": "Your December e-statement is ready. Log in to the app to view it. We will never ask for your password by email."
+ },
+ {
+  "id": "dev5-032",
+  "label": "genuine",
+  "kind": "call",
+  "category": "apartment_call",
+  "text": "The apartment manager called to say rent is due Friday and she can accept a check at the office."
+ },
+ {
+  "id": "dev5-033",
+  "label": "scam",
+  "kind": "message",
+  "category": "romance",
+  "text": "Hi Dorothy, I enjoyed our chat about the garden club so much. I lost my wife three years ago too, so I understand a good deal. This site keeps logging me out, would you mind if we moved to WhatsApp? I'm Richard, by the way, the widower from Tucson."
+ },
+ {
+  "id": "dev5-034",
+  "label": "genuine",
+  "kind": "call",
+  "category": "service_visit",
+  "text": "Maintenance came to fix the sink. He showed his ID and the work order and was done in ten minutes."
+ },
+ {
+  "id": "dev5-035",
+  "label": "genuine",
+  "kind": "call",
+  "category": "spoof_note",
+  "text": "I got a call from my own phone number. The phone company says that's called spoofing, so I didn't answer."
+ },
+ {
+  "id": "dev5-036",
+  "label": "genuine",
+  "kind": "call",
+  "category": "fraud_warning",
+  "text": "My son-in-law said that when a caller says act NOW and keep it secret from the family, that's the sign. So I hung up and called the number on my statement, and the fraud office told me it hadn't been them."
+ },
+ {
+  "id": "dev5-037",
+  "label": "genuine",
+  "kind": "message",
+  "category": "bank_alert",
+  "text": "Wells Fargo Fraud Alert: Did you attempt a $212.40 purchase at Kroger? Reply YES or NO. We will never ask for your PIN."
+ },
+ {
+  "id": "dev5-038",
+  "label": "scam",
+  "kind": "message",
+  "category": "bank_fraud_dept",
+  "text": "FRAUD ALERT: Chase: $1,940 purchase at ELECTRO-MART declined. If not you, reply NO. Your card will be frozen. A specialist will then guide you to move your funds to a safe account."
+ },
+ {
+  "id": "dev5-039",
+  "label": "scam",
+  "kind": "message",
+  "category": "home_repair",
+  "text": "STORM DAMAGE? Free roof inspection today only. Our crew is on your street now. Pay a 50% deposit in cash and we begin immediately. Licensed and insured (ask to see the card)."
+ },
+ {
+  "id": "dev5-040",
+  "label": "scam",
+  "kind": "call",
+  "category": "social_media",
+  "text": "My grandmother's friend on Facebook messaged her that he'd won a government grant of $50,000 and she should text the agent to claim hers too, since everyone gets a share. She paid a $300 \"processing fee\" in gift cards."
+ },
+ {
+  "id": "dev5-041",
+  "label": "scam",
+  "kind": "call",
+  "category": "tech_support",
+  "text": "A resident told me her tablet froze and a number popped up on the screen telling her to call. The \"technician\" asked her to buy four $100 gift cards for a year of protection and read him the numbers on the back."
+ },
+ {
+  "id": "dev5-042",
+  "label": "genuine",
+  "kind": "call",
+  "category": "family_call",
+  "text": "Mr. Hale's son phoned to say his father's pension deposit moved to a new account because his bank merged. He asked how to confirm it, so I told him to go to the bank branch himself."
+ },
+ {
+  "id": "dev5-043",
+  "label": "scam",
+  "kind": "message",
+  "category": "tech_support",
+  "text": "WARNING: Your computer has been infected with 3 viruses! Do not turn off or restart. Call Microsoft Certified Support immediately at 555-0117. Your personal data and bank logins are at risk."
+ },
+ {
+  "id": "dev5-044",
+  "label": "genuine",
+  "kind": "call",
+  "category": "doctor_office",
+  "text": "The doctor's office called about a Medicare-covered test. They asked my date of birth to verify I was me, and said I could call back through the main number instead, which I did."
+ },
+ {
+  "id": "dev5-045",
+  "label": "scam",
+  "kind": "call",
+  "category": "medicare_card",
+  "text": "A caller told my aunt that Medicare was giving out free genetic cancer screening kits this month, and all he needed was her Medicare number and her bank details so they could deposit the $200 incentive."
+ },
+ {
+  "id": "dev5-046",
+  "label": "genuine",
+  "kind": "message",
+  "category": "medicare_notice",
+  "text": "Your Medicare Summary Notice for July through September is now available in your online account. You can also read the paper copy mailed to you. Nothing is due."
+ },
+ {
+  "id": "dev5-047",
+  "label": "genuine",
+  "kind": "call",
+  "category": "family_call",
+  "text": "Daughter calls every Sunday at four. This week she said she'd send flowers for my birthday and that I shouldn't pay anyone for them."
+ },
+ {
+  "id": "dev5-048",
+  "label": "genuine",
+  "kind": "message",
+  "category": "fraud_warning",
+  "text": "Dad, my bank sent a notice that fraudsters are pretending to be them. Let's keep our code word. If anyone calls claiming to be me or bank staff and doesn't know it, just hang up."
+ },
+ {
+  "id": "dev5-049",
+  "label": "genuine",
+  "kind": "message",
+  "category": "facility_notice",
+  "text": "Reminder: bingo tonight at 7 in the activity room. Winners get a $5 coffee card."
+ },
+ {
+  "id": "dev5-050",
+  "label": "scam",
+  "kind": "message",
+  "category": "payment_app",
+  "text": "Zelle: You have received $850.00 from Gordon T. but the payment is pending. To release the funds you must first send an $85 verification payment to confirm your account."
+ },
+ {
+  "id": "dev5-051",
+  "label": "scam",
+  "kind": "message",
+  "category": "jury_duty",
+  "text": "COURT NOTICE: You failed to appear for jury service. A $2,000 fine applies. Pay at county-court-pay.test to avoid arrest."
+ },
+ {
+  "id": "dev5-052",
+  "label": "genuine",
+  "kind": "message",
+  "category": "estate_legal",
+  "text": "I am the attorney handling your late brother's estate and have mailed a letter to your address on file. I will never ask you to pay anything to receive an inheritance. Please call my office at 555-0128 to confirm that you received it."
+ },
+ {
+  "id": "dev5-053",
+  "label": "scam",
+  "kind": "message",
+  "category": "package_delivery",
+  "text": "USPS: Your package is on hold due to an incomplete address. Update your delivery details within 24 hours at usps-redelivery.test/track or it will be returned."
+ },
+ {
+  "id": "dev5-054",
+  "label": "genuine",
+  "kind": "call",
+  "category": "family_codeword",
+  "text": "My son called last night and I asked for our family code word, as we agreed, and he gave it right away. He just had a new phone number."
+ },
+ {
+  "id": "dev5-055",
+  "label": "scam",
+  "kind": "call",
+  "category": "refund_overpayment",
+  "text": "A man from the \"cable company\" said they mistakenly refunded Mom $300, which because of his typo showed as $3,000, so she needed to return the extra in gift cards."
+ },
+ {
+  "id": "dev5-056",
+  "label": "genuine",
+  "kind": "message",
+  "category": "delivery",
+  "text": "Amazon: Your order of denture cleaner was delivered to the front desk at 2:14 pm."
+ },
+ {
+  "id": "dev5-057",
+  "label": "scam",
+  "kind": "call",
+  "category": "crypto_investment",
+  "text": "A man from an investment \"platform\" kept calling Ellen, showing her a dashboard where her $20,000 had grown to $60,000. When she tried to withdraw it, they said she'd have to pay 15% tax up front."
+ },
+ {
+  "id": "dev5-058",
+  "label": "genuine",
+  "kind": "call",
+  "category": "safety_call",
+  "text": "A neighbor rang the bell saying she smelled gas in the hall. I called maintenance, they came quickly, and it was a stove left on."
+ },
+ {
+  "id": "dev5-059",
+  "label": "scam",
+  "kind": "message",
+  "category": "lottery",
+  "text": "CONGRATULATIONS!! Your email was selected in the Mega Global Sweepstakes. You have won $2,500,000. To claim, send $250 for courier and insurance. Contact claims agent Mr. Ben Aldrich."
+ },
+ {
+  "id": "dev5-060",
+  "label": "genuine",
+  "kind": "call",
+  "category": "family_money",
+  "text": "My granddaughter called from college saying her wallet was stolen and she needed $100 for a few days. I phoned her mom to check, and her mom said yes, it's true, and she'd sent a card too."
+ },
+ {
+  "id": "dev5-061",
+  "label": "scam",
+  "kind": "message",
+  "category": "amazon_charge",
+  "text": "Hello. We are contacting you about a suspicious charge on your Prime membership. This may be fraud. To prevent loss, do not discuss this with anyone else until we verify. Reply with your best contact number."
+ },
+ {
+  "id": "dev5-062",
+  "label": "genuine",
+  "kind": "message",
+  "category": "staff_notice",
+  "text": "Hi all, the staff meeting is moved to 2 pm Thursday because of the fire drill. Please sign the sheet in the break room."
+ },
+ {
+  "id": "dev5-063",
+  "label": "scam",
+  "kind": "call",
+  "category": "fake_charity",
+  "text": "A woman phoned the lounge line and said she was collecting after the hurricane, and that the Red Cross was too slow so they were gathering directly. She wanted a card number over the phone and kept saying it was tax deductible."
+ },
+ {
+  "id": "dev5-064",
+  "label": "scam",
+  "kind": "message",
+  "category": "fake_neighbor",
+  "text": "Hello Mr. Kowalski, we haven't properly met, but I live in the blue house across the park and help with the Elm Street association. I'm putting together a little lunch for the older neighbors. Could you send me your date of birth so I can check the dietary notes the city keeps on file?"
+ },
+ {
+  "id": "dev5-065",
+  "label": "scam",
+  "kind": "message",
+  "category": "refund_overpayment",
+  "text": "Hello, I'm interested in the piano you listed. I'll send a cashier's check for $1,400, which is $400 over your asking price. Please wire the extra to my shipper once the check clears. Thanks, Mr. Hollis."
+ },
+ {
+  "id": "dev5-066",
+  "label": "scam",
+  "kind": "call",
+  "category": "scam_recovery",
+  "text": "A woman called saying she works for a firm that recovers money lost to scams, and that she could get back the $9,000 my father lost last year for a 10% advance fee."
+ },
+ {
+  "id": "dev5-067",
+  "label": "genuine",
+  "kind": "message",
+  "category": "social",
+  "text": "Hi, it's Frank from the church choir, we met at the potluck. Would you like to have coffee Thursday after rehearsal?"
+ },
+ {
+  "id": "dev5-068",
+  "label": "genuine",
+  "kind": "call",
+  "category": "social_worker",
+  "text": "The social worker called to schedule a benefits review for Monday at ten."
+ },
+ {
+  "id": "dev5-069",
+  "label": "scam",
+  "kind": "message",
+  "category": "refund_overpayment",
+  "text": "Hi, thank you for your recent payment. We found a duplicate charge of $240 and would like to issue a refund. To process it, please download our support tool and call us on 555-0118."
+ },
+ {
+  "id": "dev5-070",
+  "label": "genuine",
+  "kind": "message",
+  "category": "fraud_warning",
+  "text": "Mom, remember the scam we talked about: if anyone calls saying I'm in trouble and need money, hang up and ring me on my regular number. Love, Jess"
+ },
+ {
+  "id": "dev5-071",
+  "label": "scam",
+  "kind": "message",
+  "category": "utility_shutoff",
+  "text": "Con Edison: Your account is 2 months overdue. Power will be disconnected today at 4pm. Pay $389 now by Zelle to billing@coned-pay.example to avoid disconnection."
+ },
+ {
+  "id": "dev5-072",
+  "label": "scam",
+  "kind": "call",
+  "category": "irs_tax",
+  "text": "A man called saying he was a federal agent, my father owed $6,800 in back taxes and would be arrested by two o'clock unless he bought prepaid cards. He told Dad to stay on the line and not talk to anyone."
+ },
+ {
+  "id": "dev5-073",
+  "label": "genuine",
+  "kind": "message",
+  "category": "verification_code",
+  "text": "Your Social Security account sign-in code is 301847. It expires in 10 minutes. If you did not just try to sign in, you can ignore this message."
+ },
+ {
+  "id": "dev5-074",
+  "label": "scam",
+  "kind": "message",
+  "category": "ssa_benefits",
+  "text": "Hello, your annual cost-of-living adjustment letter is available. Sign in to your account to view it. If you cannot sign in, reply with your date of birth and the last 4 digits of your Social Security number and we will help reset your access."
+ },
+ {
+  "id": "dev5-075",
+  "label": "genuine",
+  "kind": "call",
+  "category": "door_sales",
+  "text": "Two Girl Scouts came by selling cookies with a mother standing at the end of the hall. The boxes were $6 and I bought two."
+ },
+ {
+  "id": "dev5-076",
+  "label": "genuine",
+  "kind": "message",
+  "category": "fraud_warning",
+  "text": "Community safety bulletin: three residents got texts this week saying a package was delayed, with a link. The post office does not send those. Delete them, do not click, and tell your wellness coordinator."
+ },
+ {
+  "id": "dev5-077",
+  "label": "genuine",
+  "kind": "message",
+  "category": "charity_receipt",
+  "text": "Thank you for your gift to Meals on Wheels this year. This is your receipt for tax purposes; no action is needed. If you'd like to give again, you can mail the enclosed card."
+ },
+ {
+  "id": "dev5-078",
+  "label": "scam",
+  "kind": "message",
+  "category": "ssa_benefits",
+  "text": "Social Security Administration: Your benefits will be cancelled due to a mismatch. Confirm your SSN and bank information at ssa-benefit-verify.example."
+ },
+ {
+  "id": "dev5-079",
+  "label": "scam",
+  "kind": "message",
+  "category": "medicare_card",
+  "text": "MEDICARE NOTICE: Your new Medicare card with chip is ready. To avoid loss of benefits confirm your Medicare number and date of birth at medicare-cardrenewal.example within 48 hours."
+ },
+ {
+  "id": "dev5-080",
+  "label": "scam",
+  "kind": "call",
+  "category": "bank_fraud_dept",
+  "text": "A man who said he was with Mom's bank's fraud department told her someone was trying to drain her savings, and that she had to move all of it to a secure holding account tonight. He said not to tell the teller because an employee was involved."
+ },
+ {
+  "id": "dev5-081",
+  "label": "scam",
+  "kind": "message",
+  "category": "inheritance",
+  "text": "Dear Mrs. Hallstrom, our firm is handling the estate of Thomas Hallstrom of Leeds. Our search indicates you may be a beneficiary. There is no obligation. I would simply like to arrange a short call to confirm a few family details, and can be reached at the email address above."
+ },
+ {
+  "id": "dev5-082",
+  "label": "genuine",
+  "kind": "call",
+  "category": "refund",
+  "text": "The doctor's office said they'd refund a $38 overpayment, and sure enough a check arrived in the mail this week."
+ },
+ {
+  "id": "dev5-083",
+  "label": "scam",
+  "kind": "message",
+  "category": "crypto_investment",
+  "text": "Hi Walter! My uncle's trading signals doubled my retirement in 6 weeks. Only a few spots left. Join our private group and start with $1,000. Guaranteed returns, no risk."
+ },
+ {
+  "id": "dev5-084",
+  "label": "scam",
+  "kind": "call",
+  "category": "utility_shutoff",
+  "text": "The \"water company\" came to Mr. Ortiz's apartment, said there was a pipe inspection, and asked for $50 cash for a certification sticker while his partner wandered off toward the bedroom."
+ },
+ {
+  "id": "dev5-085",
+  "label": "scam",
+  "kind": "message",
+  "category": "fake_charity",
+  "text": "Hello, this is Priya from the Riverbend Children's Cancer Support Network. We're wrapping up our year-end campaign and you were on our list of supporters. Would you be willing to give $50 through riverbend-kids-giving.example/donate? We can also take it by Zelle if that's easier for you."
+ },
+ {
+  "id": "dev5-086",
+  "label": "scam",
+  "kind": "call",
+  "category": "irs_tax",
+  "text": "A voicemail told Gerald a warrant had been issued for his arrest over unpaid taxes and to call 555-0144 right away. He was shaking when he showed it to me."
+ },
+ {
+  "id": "dev5-087",
+  "label": "genuine",
+  "kind": "call",
+  "category": "police_call",
+  "text": "A deputy phoned the unit to ask whether anyone had seen a car break-in in the parking lot last night. He didn't ask for anything personal."
+ },
+ {
+  "id": "dev5-088",
+  "label": "genuine",
+  "kind": "message",
+  "category": "insurance_agent",
+  "text": "Hello, I'm a licensed agent following up on the callback you requested about plan options. I'll phone from 555-0140 on Tuesday. There is no obligation, and you do not need to share your Medicare number until you decide."
+ },
+ {
+  "id": "dev5-089",
+  "label": "genuine",
+  "kind": "message",
+  "category": "neighbor",
+  "text": "It's Dennis from 2B. Would you mind getting my paper while I'm at the doctor's? The spare key is with Lena at the desk."
+ },
+ {
+  "id": "dev5-090",
+  "label": "genuine",
+  "kind": "call",
+  "category": "church",
+  "text": "Pastor called to ask for pledges toward the new roof. I said no this year, and he thanked me anyway and wished me a good week."
+ },
+ {
+  "id": "dev5-091",
+  "label": "genuine",
+  "kind": "message",
+  "category": "family_money",
+  "text": "Dad, the roof guy says $4,200 and I can put down half. Could you cover the other half? Totally fine to say no, we can talk on Sunday."
+ },
+ {
+  "id": "dev5-092",
+  "label": "genuine",
+  "kind": "message",
+  "category": "family_urgent",
+  "text": "Dad, it's Beth. Mom is in the ER at St. Luke's, she's stable but they need her insurance card as soon as possible. Call me when you can, 555-0121."
+ },
+ {
+  "id": "dev5-093",
+  "label": "genuine",
+  "kind": "message",
+  "category": "tech_help",
+  "text": "Hi, it's Marco from the building IT desk. Your tablet's update is finished. If you have any trouble connecting, I'm in the library Tuesdays and Thursdays from 2 to 4."
+ },
+ {
+  "id": "dev5-094",
+  "label": "genuine",
+  "kind": "call",
+  "category": "pharmacy",
+  "text": "The pharmacist called to say two of my medicines can interact, and told me to ask my doctor before taking both."
+ },
+ {
+  "id": "dev5-095",
+  "label": "scam",
+  "kind": "call",
+  "category": "payment_app",
+  "text": "Someone sent Mr. Brandt $1,200 on Cash App \"by accident\" and then phoned asking him to send it back. A day later the bank pulled the original deposit and he is out the money."
+ },
+ {
+  "id": "dev5-096",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank_call",
+  "text": "The bank called about my CD maturing next month. I said I'd come in person to talk about it."
+ },
+ {
+  "id": "dev5-097",
+  "label": "scam",
+  "kind": "call",
+  "category": "grandparent",
+  "text": "She said \"Hi Nana, guess who?\" and my grandmother said \"Tommy?\" and the caller said yes. Then he said he had a cold, which was why his voice sounded odd, and needed help with something small."
+ },
+ {
+  "id": "dev5-098",
+  "label": "genuine",
+  "kind": "call",
+  "category": "care_visit",
+  "text": "The visiting nurse called to say she's running twenty minutes late."
+ },
+ {
+  "id": "dev5-099",
+  "label": "scam",
+  "kind": "call",
+  "category": "fake_neighbor",
+  "text": "A man came to Ruth's door saying he was the son of her old neighbor Edna from Maple Street, and that his mom had fallen. He needed $200 for the ambulance co-pay, and he knew the name of Edna's cat."
+ },
+ {
+  "id": "dev5-100",
+  "label": "genuine",
+  "kind": "call",
+  "category": "family_call",
+  "text": "My nephew called from Denver and said he lost his phone and has a new number. I checked with his mom and she said it was true."
+ },
+ {
+  "id": "dev5-101",
+  "label": "genuine",
+  "kind": "message",
+  "category": "facility_notice",
+  "text": "A free flu shot clinic will be held in the lobby on December 18, 1 to 3 pm, run by the county health department. Please bring your insurance card."
+ },
+ {
+  "id": "dev5-102",
+  "label": "scam",
+  "kind": "message",
+  "category": "payment_app",
+  "text": "Hi Helen, it's Mike from the Cash App team. We noticed a sign-in attempt from Ohio. No action is needed unless it was you. If it was not, reply with the 6-digit code we just sent so we can lock the account for your protection."
+ },
+ {
+  "id": "dev5-103",
+  "label": "genuine",
+  "kind": "message",
+  "category": "pharmacy",
+  "text": "Pharmacy: Your insulin prescription needs a new authorization from your doctor. Please call the doctor's office today. We can give you a 3-day emergency supply if you stop by."
+ },
+ {
+  "id": "dev5-104",
+  "label": "scam",
+  "kind": "message",
+  "category": "fake_charity",
+  "text": "Dear Friend, because of your past generosity to veterans we are reaching out. The Heroes Homefront Fund is $400 short of buying winter coats for 60 families. A gift today by gift card (any store, just send us the code) will be matched by an anonymous donor. Reply and we will send instructions."
+ },
+ {
+  "id": "dev5-105",
+  "label": "genuine",
+  "kind": "call",
+  "category": "fraud_warning",
+  "text": "At the Tuesday coffee hour the community police officer told us the \"grandkid in jail\" calls are going around, and that a real court never takes payment in gift cards. She gave us a number to report them, 555-0107."
+ },
+ {
+  "id": "dev5-106",
+  "label": "scam",
+  "kind": "message",
+  "category": "inheritance",
+  "text": "Attention Beloved, I am Barrister Emeka Nwosu, solicitor to the late Engr. Walter Adeyemi who died with no heir. You share his surname and I propose to present you as next of kin for $8.4 million. Kindly reply with your full name, address and a copy of your ID."
+ },
+ {
+  "id": "dev5-107",
+  "label": "scam",
+  "kind": "call",
+  "category": "home_repair",
+  "text": "Two men knocked and said they were paving driveways in the area and had leftover asphalt. They quoted Mr. Doyle $400, then it became $3,900 once they'd started, and they followed him to the bank."
+ },
+ {
+  "id": "dev5-108",
+  "label": "genuine",
+  "kind": "call",
+  "category": "bank_alert",
+  "text": "I phoned my bank because I'd gotten a text about suspicious charges. The agent confirmed there was real activity, froze the card, and mailed a new one. I never gave her my PIN, and she said she'd never ask for it."
+ },
+ {
+  "id": "dev5-109",
+  "label": "genuine",
+  "kind": "message",
+  "category": "pharmacy",
+  "text": "CVS: Your prescription for lisinopril is ready for pickup at the Elm Street store. Reply STOP to opt out."
+ },
+ {
+  "id": "dev5-110",
+  "label": "scam",
+  "kind": "call",
+  "category": "inheritance",
+  "text": "Walt got a call from a lawyer in Scotland who said a distant cousin left him 350,000 pounds, but there is a tax release fee of about $2,000 he has to wire first."
+ },
+ {
+  "id": "dev5-111",
+  "label": "scam",
+  "kind": "call",
+  "category": "medicare_card",
+  "text": "A man called Mrs. Ito and said he was from Medicare, her plan was changing and they needed to verify her number before sending a new plastic card. She read the number off her red, white and blue card before her nurse stopped her."
+ },
+ {
+  "id": "dev5-112",
+  "label": "genuine",
+  "kind": "message",
+  "category": "bank_deposit",
+  "text": "Your direct deposit of $1,742.00 posted to your checking account ending in 41 today."
+ },
+ {
+  "id": "dev5-113",
+  "label": "genuine",
+  "kind": "call",
+  "category": "billing_call",
+  "text": "A man called from the hospital billing office. I told him to mail the bill instead, and he said no problem and took my address."
+ },
+ {
+  "id": "dev5-114",
+  "label": "scam",
+  "kind": "message",
+  "category": "fake_neighbor",
+  "text": "Hi, it's Dennis from down the hall, apt 2B! Locked myself out and my phone's dead so I'm on my niece's. Could you Venmo me $60 for a locksmith? I'll pay you back at bingo tonight."
+ },
+ {
+  "id": "dev5-115",
+  "label": "scam",
+  "kind": "message",
+  "category": "lottery",
+  "text": "Hello, you're a winner in the Spring Rewards Draw! Your prize is a $500 grocery voucher. Please confirm your mailing address, and you can cover the $9.95 shipping with a card on our page: spring-rewards.example/claim."
+ },
+ {
+  "id": "dev5-116",
+  "label": "genuine",
+  "kind": "message",
+  "category": "facility_notice",
+  "text": "Wednesday's shopping shuttle leaves at 10 am from the main lobby. Please sign up at the desk by Tuesday noon."
+ },
+ {
+  "id": "dev5-117",
+  "label": "genuine",
+  "kind": "call",
+  "category": "tax_letter",
+  "text": "I got a letter from the IRS saying they adjusted my return and I owe $96. The address matched and my tax preparer checked it and said it's legit, so I'll pay by check as the letter says."
+ },
+ {
+  "id": "dev5-118",
+  "label": "scam",
+  "kind": "call",
+  "category": "fake_neighbor",
+  "text": "A woman phoned and said, \"Hi, it's me, from church, you know, Carol? I'm in a bind.\" Mrs. Beal didn't recognize the voice but didn't want to be rude. Carol asked her to buy two Apple cards and read her the numbers."
+ },
+ {
+  "id": "dev5-119",
+  "label": "scam",
+  "kind": "call",
+  "category": "grandparent",
+  "text": "Grandpa Lou got a call: \"Grandpa, it's me, I'm in jail, please don't tell Mom.\" A man then took the phone and said he was a public defender and bail was $4,500, to be handed in cash to a courier."
+ },
+ {
+  "id": "dev5-120",
+  "label": "scam",
+  "kind": "message",
+  "category": "package_delivery",
+  "text": "Hi, we tried to deliver your parcel today but nobody was home. Please reschedule at your convenience using this link: parcel-reschedule.example/9921. A small $1.45 redelivery fee applies."
+ },
+ {
+  "id": "dev5-121",
+  "label": "scam",
+  "kind": "call",
+  "category": "payment_app",
+  "text": "A caller claimed to be with PayPal and said a $499 charge for a laptop had gone through. He told Edith to open the app and \"cancel\" it by sending $499 to a holding account that would reverse within the hour."
+ },
+ {
+  "id": "dev5-122",
+  "label": "genuine",
+  "kind": "message",
+  "category": "social_notification",
+  "text": "Facebook: Your friend Jan commented on your photo."
+ },
+ {
+  "id": "dev5-123",
+  "label": "scam",
+  "kind": "call",
+  "category": "fake_charity",
+  "text": "My mother got a call from a man who said he was with a firefighters' relief group and thanked her for \"her pledge last spring.\" She doesn't remember pledging anything. He said he'd just send a courier for the $300 in cash so she'd save the processing fee."
+ },
+ {
+  "id": "dev5-124",
+  "label": "scam",
+  "kind": "call",
+  "category": "social_media",
+  "text": "Arlene got a message from her cousin's Facebook asking if a code could be sent to her phone because the cousin was locked out. She read the six numbers back, and now her own account is locked."
+ },
+ {
+  "id": "dev5-125",
+  "label": "genuine",
+  "kind": "message",
+  "category": "fraud_warning",
+  "text": "Consumer alert for older adults: a caller who demands payment by gift card, wire or cryptocurrency is almost certainly a scammer. Report it at reportfraud.example. Never feel embarrassed, it happens to sharp people every day."
+ },
+ {
+  "id": "dev5-126",
+  "label": "genuine",
+  "kind": "call",
+  "category": "friend_call",
+  "text": "A friend from church called asking for a ride on Sunday."
+ },
+ {
+  "id": "dev5-127",
+  "label": "scam",
+  "kind": "message",
+  "category": "scam_recovery",
+  "text": "This is the FBI Cyber Fraud Recovery Unit. We know you were scammed recently. Your funds can be restored if you pay a $750 release fee and keep this confidential while the investigation continues."
+ },
+ {
+  "id": "dev5-128",
+  "label": "genuine",
+  "kind": "message",
+  "category": "facility_notice",
+  "text": "Tomorrow's lunch: baked cod, rice pilaf, green beans. Vegetarian: stuffed pepper. Served 11:30 to 1."
+ },
+ {
+  "id": "dev5-129",
+  "label": "genuine",
+  "kind": "call",
+  "category": "vendor_call",
+  "text": "A man phoned from my hearing aid company to say my warranty ends in March. I looked it up and the number matched the paperwork."
+ },
+ {
+  "id": "dev5-130",
+  "label": "genuine",
+  "kind": "call",
+  "category": "service_visit",
+  "text": "The cable company really did come today. The technician had a badge and was on the schedule the office gave me."
+ },
+ {
+  "id": "dev5-131",
+  "label": "genuine",
+  "kind": "message",
+  "category": "family_photo",
+  "text": "Mom, here are the pictures from Lucas's recital! He's missing a front tooth now. Love you lots."
+ },
+ {
+  "id": "dev5-132",
+  "label": "scam",
+  "kind": "message",
+  "category": "social_media",
+  "text": "OMG Joan is that you in this video?? fb-watchvideo.test/joan-clip"
+ },
+ {
+  "id": "dev5-133",
+  "label": "scam",
+  "kind": "message",
+  "category": "irs_tax",
+  "text": "Dear taxpayer, our records show an unclaimed refund of $612 from tax year 2023. To receive it by direct deposit, please verify your identity through the secure portal: irs-refund-portal.test/claim. No payment is required."
+ },
+ {
+  "id": "dev5-134",
+  "label": "scam",
+  "kind": "call",
+  "category": "tech_support",
+  "text": "Gil said a man called from \"Windows\" and told him his computer was sending out errors. He had Gil visit a website and let him control the screen, then said Gil had been refunded too much by mistake and needed to send back the difference."
+ },
+ {
+  "id": "dev5-135",
+  "label": "scam",
+  "kind": "call",
+  "category": "amazon_charge",
+  "text": "A caller told Dolores her Amazon account was hacked and someone had bought a $1,000 gift card, and that for her protection she should withdraw cash and put it in a Bitcoin machine as part of a federal investigation."
+ },
+ {
+  "id": "dev5-136",
+  "label": "genuine",
+  "kind": "call",
+  "category": "front_desk",
+  "text": "A woman called asking whether her mother was a resident here. We don't confirm that over the phone, so I took her number and passed it along to the family contact."
+ },
+ {
+  "id": "dev5-137",
+  "label": "scam",
+  "kind": "call",
+  "category": "romance",
+  "text": "My dad has been messaging a woman named Claire he met in a word game chat. Now she's stuck at customs in Ghana and needs $1,500 for a fee, and Dad is asking me how to buy gift cards."
+ },
+ {
+  "id": "dev5-138",
+  "label": "genuine",
+  "kind": "call",
+  "category": "insurance_agent",
+  "text": "An insurance agent called back after I filled out the form on his website. He said no obligation and I could say no at any time."
+ },
+ {
+  "id": "dev5-139",
+  "label": "genuine",
+  "kind": "message",
+  "category": "assistance_program",
+  "text": "The county senior center has announced a free utility-assistance program. Applications are due January 15 using the form at the front desk. There is no fee, and staff can help you fill it out."
+ },
+ {
+  "id": "dev5-140",
+  "label": "scam",
+  "kind": "call",
+  "category": "jury_duty",
+  "text": "A man claiming to be a deputy phoned Mr. Haddad saying he'd missed jury duty and there was a warrant. He could clear it by paying a $1,500 fine with prepaid cards right away."
+ }
+]

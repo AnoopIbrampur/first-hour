@@ -37,7 +37,7 @@ test('first load of every route stays small (gzip, OCR excluded)', async ({ brow
     const { js, css } = await firstLoad(await context.newPage(), route);
     await context.close();
     rows.push(`${route.padEnd(14)} js ${(js / 1000).toFixed(1)} kB   css ${(css / 1000).toFixed(1)} kB`);
-    expect(js, `${route} script`).toBeLessThan(135_000);
+    expect(js, `${route} script`).toBeLessThan(145_000);
     expect(css, `${route} style`).toBeLessThan(20_000);
   }
   console.log(`gzip sizes per route:\n${rows.join('\n')}`);

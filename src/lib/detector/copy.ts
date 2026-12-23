@@ -36,6 +36,7 @@ export function isDanger(level: RiskLevel, hits: Hit[], text: string): boolean {
 }
 
 export function nextStepFor(level: RiskLevel, strongest: Hit | undefined, hits: Hit[] = [], text = '', kind: InputKind = 'message'): string {
+  if (hits.some((h) => h.id === 'self_harm_other') && !hits.some((h) => h.id === 'self_harm')) return 'Call 911 now if they might hurt themselves, and do not leave them alone.';
   if (hits.some((h) => h.id === 'self_harm')) return 'If you might hurt yourself, call 911 now, and stay with someone you trust.';
   const danger = isDanger(level, hits, text);
   const first = danger ? 'If you feel in danger, call 911. ' : '';
@@ -80,6 +81,7 @@ export function nextStepFor(level: RiskLevel, strongest: Hit | undefined, hits: 
 }
 
 export function verifyFor(hits: Hit[]): string[] {
+  if (hits.some((h) => h.id === 'self_harm_other') && !hits.some((h) => h.id === 'self_harm')) return ['Stay with them, and call someone you trust.'];
   if (hits.some((h) => h.id === 'self_harm')) return ['Stay with someone you trust.'];
   if (hits.some((h) => h.id === 'boss_favor')) return BOSS_VERIFY;
   return hits.some((h) => h.id.startsWith('family_')) ? FAMILY_VERIFY : DEFAULT_VERIFY;

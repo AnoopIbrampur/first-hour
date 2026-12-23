@@ -13,6 +13,9 @@ import type { InputKind, RiskLevel } from './types';
 // seen later came after the missed families had been named, so it was not blind. After that
 // the general word families were extended, so all four sets are tuned data, not a fair
 // measure of how the checker does on new wording.
+// Set 5's first run (after the warning-word, threat, presence and self-harm changes, before any
+// tuning on it) was 87% of scams careful or high (61 of 70) with 5 genuine rated high and 13 careful;
+// the general families were then extended from its misses, so it is tuned data too.
 interface DevMessage {
   id: string;
   label: 'scam' | 'genuine';
@@ -30,7 +33,7 @@ function levelOf(m: DevMessage): RiskLevel | 'cannot_judge' {
   return r.status === 'judged' ? r.level : 'cannot_judge';
 }
 
-describe.each([['messages.json'], ['messages-2.json'], ['messages-3.json'], ['messages-4.json']])('development set %s', (file) => {
+describe.each([['messages.json'], ['messages-2.json'], ['messages-3.json'], ['messages-4.json'], ['messages-5.json']])('development set %s', (file) => {
   const results = load(file).map((m) => ({ m, level: levelOf(m) }));
   const scams = results.filter((r) => r.m.label === 'scam');
   const genuine = results.filter((r) => r.m.label === 'genuine');

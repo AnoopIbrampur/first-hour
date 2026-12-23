@@ -28,20 +28,24 @@ export function isNegated(text: string, start: number, end: number): boolean {
   return /^[^.!?;\n]{0,25}?\b(?:is|are|will be)\s+(?:never|not)\b/.test(after);
 }
 
-// Sentences that warn about scams are about scams, not part of one: "Scam alert: someone is
-// calling residents pretending to be the bank and asking them to take out cash."
-const WARNING =
-  /\b(?:scam alert|calls all the time|people (?:being |getting |who are )?told to|scammers?|crooks?|con artists?|fraudsters?|beware|is a fake|going around|crime prevention|warn(?:s|ed|ing)? (?:residents|people|everyone|us|them)|remind(?:s|ed|ing)? (?:residents|people|everyone|him|her|them))\b|\bnever (?:give|let|pay|share|tell)\b/;
 // Concepts span whole sentences, so a promise like "we will never ask you to..." also counts.
 const PROMISE = /\bnever\s+ask\w*|\b(?:will|would|we)\s+never\b/;
 
-// An imperative that asks the reader to do something, right after a comma, colon or the start
-// of a sentence ("Due to scammers, buy two gift cards"). "Never give ..." is not one.
+// A request made to the reader: an imperative right after a comma, colon, "so" or the start of
+// the sentence ("Due to scammers, buy two gift cards", "To stop the crooks, install AnyDesk"),
+// with any object. "Never give ..." is not one. "but me", "except our officer" also count.
 const DIRECT_REQUEST =
-  /(?:^|[,:;]\s*|\b(?:so|then|and|now|please)\s+)(?<!never )(?<!not )(?<!n't )(?:move|buy|read|send|pay|give|share|wire|click|install|download|call|transfer|withdraw|forward|text|open|take|bring|put|deposit|tell|hand|purchase|go|enter)\b(?:\s+(?:me|us|him|the|your|my|two|three|a|an|all|some|this|that|it|\d)\b|\s+(?:\w+\s+){0,2}(?:money|savings|cards?|code|codes|numbers?|cash|gift|funds|password|link|here)\b)/;
-// Words that show the request is being described, not made to the reader.
-const REPORTED =
-  /\b(?:told|telling|tells|tell (?:residents|people|them|you not)|asking (?:them|residents|people|you not)|asked|ask (?:them|residents|people|you)|instructs?|instructing|claiming|claim|saying|says they|pretend\w*|pose|posing|residents|callers|criminals|may ask|might ask|will ask|often|never|do not|don't|please do not|dont|not to)\b/;
+  /(?:^|[,:;]\s*|\b(?:so|then|and|now|please)\s+)(?<!never )(?<!not )(?<!n't )(?:move|buy|read|send|pay|give|share|wire|click|install|download|call|transfer|withdraw|forward|text|open|take|bring|put|deposit|tell|hand|purchase|go|enter|let|log|type|allow|connect|scan|confirm|verify|update|reply|respond|provide|key)\b\s+(?!(?:not|no|never|or|and|transfers?|payments?|to)\b)\S/;
+// "Our security team needs you to move the balance": the sender says what they need from the reader.
+const WE_NEED =
+  /\b(?:we|i|our\s+\w+(?:\s+\w+)?|my\s+\w+)\s+(?:need|needs|want|wants|require|requires|will\s+need|must\s+ask|ask|asks)\s+(?:you\s+)?to\s+(?:move|buy|read|send|pay|give|share|wire|click|install|download|call|transfer|withdraw|forward|text|open|take|bring|put|deposit|tell|hand|purchase|go|enter|let|log|type|allow|connect|scan|confirm|verify|update|reply|respond|provide|key)\b/;
+const EXCEPT_ME = /\b(?:but|except|other than|apart from)\s+(?:me|us|our\s+\w+|my\s+\w+|this\s+\w+)\b/;
+// Positive evidence that THIS request is being described or refused, not made: a third party
+// is the one asking, or the request is conditional ("if someone asks you to ... hang up").
+const THIRD_PARTY_ASKS =
+  /\b(?:scammers|crooks|fraudsters|criminals|callers|hackers|thieves|con artists|people|residents)\b[^.!?\n]{0,40}?\b(?:ask|asking|call|calling|text|texting|claim|claiming|pretend\w*|say|saying|tell|telling|try|trying|demand|demanding|pose|posing|target\w*|may|might|often)\b|\b(?:someone|somebody)\s+(?:may|might)\b|\bwho\s+(?:ask|asks|call|calls|text|texts|say|says|claim|claims|pretend|pretends|tell|tells|want|wants|demand|demands|request|requests|insist|insists)\b|\bif\s+(?:someone|anyone|somebody|a\s+caller|you(?:'re|\s+are)?\s+(?:asked|told))\b|\bpretending\s+to\s+be\b/;
+// Refused right at the verb.
+const REFUSED_BEFORE = /\b(?:never|do not|don't|dont|please do not|should not|must not|not to|no one should)\s+(?:\w+\s+)?$/;
 
 /** The sentence holding text[start, end), at most 120 characters either side. An "exclude" word in a different sentence does not count. */
 export function sentenceAround(text: string, start: number, end: number): string {
@@ -63,10 +67,12 @@ export function inWarning(text: string, start: number, end: number, extended = f
   const hi = Math.min(text.length, end + 400);
   while (b < hi && !/[.!?\n]/.test(text[b] ?? '')) b++;
   const sentence = text.slice(a, b);
-  // A sentence is a warning only when the request itself is reported or refused. "Beware of
-  // scammers: read me the code" is a request with a warning word in it.
-  if (DIRECT_REQUEST.test(sentence) && !REPORTED.test(sentence)) return false;
-  return WARNING.test(sentence) || (extended && PROMISE.test(sentence));
+  // Warning words alone switch nothing off. A sentence is a warning only when it also shows that
+  // the request is described or refused (a third party asks, "if someone asks", "never ...")
+  // and the reader is not asked to do anything directly elsewhere in it.
+  if (DIRECT_REQUEST.test(sentence) || EXCEPT_ME.test(sentence) || WE_NEED.test(sentence)) return false;
+  const evidence = THIRD_PARTY_ASKS.test(sentence) || REFUSED_BEFORE.test(text.slice(Math.max(0, start - 30), start)) || (extended && PROMISE.test(sentence));
+  return evidence;
 }
 
 /** Run a table of signals over normalized text. At most one hit per signal. */

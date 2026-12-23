@@ -63,8 +63,8 @@ written in Social Security shape, and valid card numbers, are always masked.
 **D18. Monthly totals leave out sample reports once real ones exist.** The page says how many
 were left out.
 
-**D19. The script limit per page is 135 kB compressed, up from 120.** The warning-sign rules
-grew. The check page is the only one near the limit. All others are far below it.
+**D19. The script limit per page is 145 kB compressed, up from 120.** The warning-sign rules
+grew twice. The check page is the only one near the limit. All others are far below it.
 
 **D20. The checker recognises things that already happened.** People will describe a loss on
 the check page. "I gave the man my code" is rated high and points to the recovery steps.

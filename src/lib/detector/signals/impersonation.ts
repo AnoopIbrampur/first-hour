@@ -92,6 +92,8 @@ export const impersonationSignals: Signal[] = [
     explanation: 'Fake charges are used to get you to call a scammer. Look at your own statement instead.',
     weight: 0.55,
     negatable: false,
+    // A one-time code message that says "if you did not ask for it, call" is routine.
+    exclude: /\b(?:verification|security|one-time|login|sign-?in)\s+code\b|\bcode\s+is\b/,
     patterns: g(
       String.raw`\bif\s+(?:you|this)\s+(?:did\s+not|didn't|do\s+not|don't|was\s+not|wasn't|were\s+not|weren't|is\s+not|isn't)\s+(?:you|authori[sz]e\w*|make|made|recogni[sz]e|place|request|approve|initiate|expect)\b${CL}{0,60}?\bcall\b${CL}{0,25}?${PHONE}`,
       String.raw`\bcall\b${CL}{0,25}?${PHONE}${CL}{0,30}?\b(?:refund|cancel|dispute|stop|reverse)\b`,

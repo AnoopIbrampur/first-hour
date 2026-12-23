@@ -21,7 +21,7 @@ export const credentialsConcepts: Concept[] = [
     ],
     checkNegation: [1],
     // A person who typed the code themselves: "Nothing was asked of anyone on the phone."
-    exclude: /\b(?:typed|entered|enters|keyed?|types?|enter|put)\s+it(?:\s+in)?\b|\bmyself\b/,
+    exclude: /\bcode\s*word\b|\bsafe\s*word\b|\b(?:typed|entered|enters|keyed?|types?|enter|put)\s+it(?:\s+in)?\b|\bmyself\b/,
   },
   {
     // Clicked a link from a message, then typed details into the page.

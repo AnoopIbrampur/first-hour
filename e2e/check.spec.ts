@@ -135,7 +135,7 @@ test('every result shows the 911 line under the heading, before the next step, a
     await submit(page, text);
     const heading = page.getByRole('heading', { level: 2 });
     await expect(heading).toBeVisible();
-    const line = page.getByText('If someone is threatening you or you are in danger,');
+    const line = page.getByText('If someone is threatening or hurting you, will not leave, or might hurt themselves,');
     await expect(line).toBeVisible();
     const link = line.getByRole('link', { name: 'call 911' });
     await expect(link).toHaveAttribute('href', 'tel:911');

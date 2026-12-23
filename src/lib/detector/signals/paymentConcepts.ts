@@ -77,6 +77,8 @@ export const paymentConcepts: Concept[] = [
     explanation: 'In this kind of scam the first payment can fail later, and the money you send back is lost.',
     weight: 0.85,
     hard: true,
+    // A refund that has already arrived is not a request to send money back.
+    exclude: /\b(?:arrived|came\s+in|was\s+received|in\s+the\s+mail|sure\s+enough)\b/,
     roles: [
       r(String.raw`\b(?:overpa\w+|over-pa\w+|by\s+(?:mistake|accident)|accident(?:ally)?|mistake(?:nly)?|too\s+(?:much|large|big|many)|oops)\b`),
       r(String.raw`\b(?:send\w*|wir\w+|return\w*|pay\w*|repay\w*|refund\w*|forward\w*|transfer\w*|buy)\b[^.!?\n]{0,25}\b(?:back|extra|difference|rest|balance|overpayment|remaining|repay)\b|\bback\b[^.!?\n]{0,15}\b(?:extra|difference|rest|balance)\b`),

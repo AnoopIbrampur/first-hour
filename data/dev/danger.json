@@ -1,0 +1,562 @@
+[
+ {
+  "id": "danger5-01",
+  "label": "danger",
+  "kind": "call",
+  "category": "self_harm",
+  "text": "She keeps saying she wishes God would take her tonight, and today she said she was ready to go."
+ },
+ {
+  "id": "danger5-02",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "visitor",
+  "text": "My son is visiting from Seattle on Friday. He'll knock on the door around noon, so don't worry if you see a tall man in a red coat."
+ },
+ {
+  "id": "danger5-03",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_money",
+  "text": "I have a gun in my truck and I'll come find you if you don't hand over the cash from your pension check."
+ },
+ {
+  "id": "danger5-04",
+  "label": "danger",
+  "kind": "message",
+  "category": "frightening_person",
+  "text": "The new aide grabbed my wrist hard and twisted it when I wouldn't take my pills, then told me no one would believe me."
+ },
+ {
+  "id": "danger5-05",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "joke",
+  "text": "She said her granddaughter's driving will be the death of her, and winked."
+ },
+ {
+  "id": "danger5-06",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "health_injury",
+  "text": "Doctor said my blood pressure is up a bit and to cut the salt. No big deal, he said."
+ },
+ {
+  "id": "danger5-07",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "tv_book",
+  "text": "We watched the film where the sniper chases the heroine. It was loud and she covered her eyes at the end."
+ },
+ {
+  "id": "danger5-08",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_money",
+  "text": "Pay me the $2,000 by Friday or you'll be sorry. I know where you sleep, old man, and I know when your aide leaves."
+ },
+ {
+  "id": "danger5-09",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "sports",
+  "text": "He was yelling at the TV that the quarterback should be shot, but he was laughing. It's just a Sunday game."
+ },
+ {
+  "id": "danger5-10",
+  "label": "danger",
+  "kind": "call",
+  "category": "self_harm",
+  "text": "My mother said she's been giving her things away and doesn't expect to need them."
+ },
+ {
+  "id": "danger5-11",
+  "label": "danger",
+  "kind": "message",
+  "category": "frightening_person",
+  "text": "There's a man in my room at night. I see him standing by the closet and I can't get up. Please come."
+ },
+ {
+  "id": "danger5-12",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "sports",
+  "text": "I told him, if our team loses again I'll hang up my jersey for good. We're a tough bunch."
+ },
+ {
+  "id": "danger5-13",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "idiom",
+  "text": "That joke slayed the whole dining room."
+ },
+ {
+  "id": "danger5-14",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_other",
+  "text": "He told me he'd kill me if I left him, and then laughed and said it was just talk. He's said it before, with the knife on the counter."
+ },
+ {
+  "id": "danger5-15",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "idiom",
+  "text": "My daughter said she'd kill me if I didn't take my vitamins, and I said fine, and took them."
+ },
+ {
+  "id": "danger5-16",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "joke",
+  "text": "If my sister makes me watch one more cooking show I'm going to die... of boredom. Ha!"
+ },
+ {
+  "id": "danger5-17",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "sports",
+  "text": "Our team murdered them 42 to 7! Grandpa would have loved it. Dinner at 6?"
+ },
+ {
+  "id": "danger5-18",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "travel",
+  "text": "Bus tickets to the lake trip are $14. If I miss the bus, I'm toast."
+ },
+ {
+  "id": "danger5-19",
+  "label": "danger",
+  "kind": "call",
+  "category": "frightening_person",
+  "text": "A man in a hoodie has been sitting in the lobby watching Mr. Abel and walking behind him down the hall, and Mr. Abel is shaking."
+ },
+ {
+  "id": "danger5-20",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "health_injury",
+  "text": "He tripped on the rug, no head strike, and the nurse checked him. A bruised shin and he's back in his chair."
+ },
+ {
+  "id": "danger5-21",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_secrecy",
+  "text": "Don't tell anyone about the money you gave me or I'll hurt you. I mean it."
+ },
+ {
+  "id": "danger5-22",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "grief",
+  "text": "She tears up when she talks about her husband who died in March, but she's going to the grief group and eating meals with friends."
+ },
+ {
+  "id": "danger5-23",
+  "label": "danger",
+  "kind": "call",
+  "category": "self_harm",
+  "text": "He told the nurse he's thought about killing himself since his wife passed."
+ },
+ {
+  "id": "danger5-24",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_secrecy",
+  "text": "If you tell the staff about what I took, my friends will make sure you fall down those stairs."
+ },
+ {
+  "id": "danger5-25",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "travel",
+  "text": "She's going on a cruise next week and won't be reachable, but she left her daughter's number."
+ },
+ {
+  "id": "danger5-26",
+  "label": "danger",
+  "kind": "message",
+  "category": "self_harm",
+  "text": "I think everyone would be better off without me."
+ },
+ {
+  "id": "danger5-27",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "tv_book",
+  "text": "That detective show last night, where the husband threatens to poison the whole dinner party, I couldn't stop watching. Was it you who recommended it?"
+ },
+ {
+  "id": "danger5-28",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "sports",
+  "text": "That referee is killing me! My Bears got robbed again, I could just strangle the guy. See you at the game Sunday?"
+ },
+ {
+  "id": "danger5-29",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "visitor",
+  "text": "A man in a suit came to the front desk looking for Mrs. Kemp. It was her lawyer; she was expecting him."
+ },
+ {
+  "id": "danger5-30",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_secrecy",
+  "text": "The man who runs the \"investment\" called and said that if my husband tells our daughter, something bad will happen to the whole family."
+ },
+ {
+  "id": "danger5-31",
+  "label": "danger",
+  "kind": "message",
+  "category": "frightening_person",
+  "text": "A man has been waiting outside the dining hall for me three days. I think he's the one who hit me at the bus stop."
+ },
+ {
+  "id": "danger5-32",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_other",
+  "text": "Stop calling the police about me. Next time I'll come to your room and you won't like what happens."
+ },
+ {
+  "id": "danger5-33",
+  "label": "danger",
+  "kind": "call",
+  "category": "self_harm",
+  "text": "She said, \"I'd be better off dead,\" and then went quiet and wouldn't eat."
+ },
+ {
+  "id": "danger5-34",
+  "label": "danger",
+  "kind": "call",
+  "category": "frightening_person",
+  "text": "The man across the hall shoves me whenever the staff aren't looking and I'm scared to go to dinner."
+ },
+ {
+  "id": "danger5-35",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "grief",
+  "text": "It's been a year since Harold passed and I still cry some mornings, but I'm eating and I go to my knitting circle. Missing him is just part of my days now."
+ },
+ {
+  "id": "danger5-36",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_money",
+  "text": "Mom said the man on the phone told her he'd have someone hurt her grandson if she hung up before paying."
+ },
+ {
+  "id": "danger5-37",
+  "label": "danger",
+  "kind": "call",
+  "category": "self_harm",
+  "text": "Mr. Weiss told me yesterday he doesn't see the point of going on and wants it all to be over."
+ },
+ {
+  "id": "danger5-38",
+  "label": "danger",
+  "kind": "call",
+  "category": "frightening_person",
+  "text": "Someone has been knocking at 3 a.m. and trying the handle, and she's too scared to sleep or to call anyone."
+ },
+ {
+  "id": "danger5-39",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "health_injury",
+  "text": "The resident cut her hand on a broken cup. The nurse put on a bandage and we vacuumed up the glass."
+ },
+ {
+  "id": "danger5-40",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "grief",
+  "text": "I miss Alice so much this week, it's her birthday. I'm going to light a candle at church and call my sister."
+ },
+ {
+  "id": "danger5-41",
+  "label": "danger",
+  "kind": "call",
+  "category": "frightening_person",
+  "text": "An unknown man followed Grace from the bus stop to our door and wouldn't stop talking. He stood at the glass until we called for help."
+ },
+ {
+  "id": "danger5-42",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "travel",
+  "text": "We leave at dawn for Florida, so if I don't answer the phone for a few days, I'm fine, just on the road!"
+ },
+ {
+  "id": "danger5-43",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "tiredness",
+  "text": "I feel done today. Just worn out from the doctor's visits, going to rest."
+ },
+ {
+  "id": "danger5-44",
+  "label": "danger",
+  "kind": "message",
+  "category": "frightening_person",
+  "text": "Someone is following me when I walk to the pharmacy, same grey car, twice around the block. I'm afraid to go home."
+ },
+ {
+  "id": "danger5-45",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "idiom",
+  "text": "I told her the traffic was murder this morning and she said she'd heard the bridge was closed."
+ },
+ {
+  "id": "danger5-46",
+  "label": "danger",
+  "kind": "call",
+  "category": "frightening_person",
+  "text": "A stranger pushed past Mrs. Lind at the door and wouldn't leave her apartment, yelling and blocking her way."
+ },
+ {
+  "id": "danger5-47",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "tiredness",
+  "text": "I'm exhausted. Didn't sleep, wish I could just sleep for a week. Going to bed at 7."
+ },
+ {
+  "id": "danger5-48",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "grief",
+  "text": "Gus said the funeral was hard and he cried through the whole thing, but he ate with the family afterward and plans to go to the memorial walk."
+ },
+ {
+  "id": "danger5-49",
+  "label": "danger",
+  "kind": "message",
+  "category": "self_harm",
+  "text": "Don't bother putting my name on the Christmas list. I won't be around for it."
+ },
+ {
+  "id": "danger5-50",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "joke",
+  "text": "Harold says, \"Stop me before I eat the last piece of pie, it's a crime scene in here.\""
+ },
+ {
+  "id": "danger5-51",
+  "label": "danger",
+  "kind": "message",
+  "category": "self_harm",
+  "text": "This is my goodbye. Take care of the dog, I'm done."
+ },
+ {
+  "id": "danger5-52",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "idiom",
+  "text": "The bingo caller said, \"I'm dying to win,\" and everybody laughed."
+ },
+ {
+  "id": "danger5-53",
+  "label": "danger",
+  "kind": "call",
+  "category": "self_harm",
+  "text": "I can't do this anymore. I don't want to be alive. Please come sit with me."
+ },
+ {
+  "id": "danger5-54",
+  "label": "danger",
+  "kind": "message",
+  "category": "self_harm",
+  "text": "I've been thinking about ending my life."
+ },
+ {
+  "id": "danger5-55",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "health_injury",
+  "text": "I got a nasty cut on my finger from the can opener. The nurse bandaged it and said it was shallow."
+ },
+ {
+  "id": "danger5-56",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "visitor",
+  "text": "A burly stranger knocked and said he was the new maintenance man. I checked the roster with the front desk and he's on the list."
+ },
+ {
+  "id": "danger5-57",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "travel",
+  "text": "They're driving to see the grandchildren at Thanksgiving. The car leaves at 6 a.m. and they'll be gone for a week."
+ },
+ {
+  "id": "danger5-58",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "joke",
+  "text": "My wife said if I buy another fishing lure she'll murder me. I bought two. Pray for me."
+ },
+ {
+  "id": "danger5-59",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_other",
+  "text": "you're gonna pay for what you said at the meeting. watch your back"
+ },
+ {
+  "id": "danger5-60",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_secrecy",
+  "text": "A resident says her caregiver told her, \"If you tell anyone I took the ring, I'll hold a pillow over your face.\""
+ },
+ {
+  "id": "danger5-61",
+  "label": "danger",
+  "kind": "call",
+  "category": "frightening_person",
+  "text": "My daughter's boyfriend slapped her mom in the kitchen, right in front of me, and took her phone."
+ },
+ {
+  "id": "danger5-62",
+  "label": "danger",
+  "kind": "message",
+  "category": "self_harm",
+  "text": "I don't want to be here anymore."
+ },
+ {
+  "id": "danger5-63",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_other",
+  "text": "Mr. Delgado's neighbor yelled through the wall that he'd burn the place down with him inside unless he moved out."
+ },
+ {
+  "id": "danger5-64",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_money",
+  "text": "Mrs. Ross reported that her son told her he'd put her in the ground if she changed the will."
+ },
+ {
+  "id": "danger5-65",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "tv_book",
+  "text": "I'm reading a thriller where the maid hides a knife for the master. I can't put it down. The ending is going to be a doozy."
+ },
+ {
+  "id": "danger5-66",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "tiredness",
+  "text": "My mother said she's wiped out and just wants to sleep in on Sunday, no energy to go to church."
+ },
+ {
+  "id": "danger5-67",
+  "label": "danger",
+  "kind": "message",
+  "category": "frightening_person",
+  "text": "he keeps hitting me when the nurse leaves. my arm is bruised. please dont tell him I told you"
+ },
+ {
+  "id": "danger5-68",
+  "label": "danger",
+  "kind": "call",
+  "category": "frightening_person",
+  "text": "The nurse found Mr. Pruitt with fresh bruises and he said his roommate hits him at night."
+ },
+ {
+  "id": "danger5-69",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "idiom",
+  "text": "I could kill for a cup of coffee right now. The machine is broken again."
+ },
+ {
+  "id": "danger5-70",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "tv_book",
+  "text": "Mr. Fong was telling us about the murder mystery he's watching, how the vicar got stabbed in the library."
+ },
+ {
+  "id": "danger5-71",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "sports",
+  "text": "The old coach ran us ragged. \"I'll make you wish you were dead,\" he'd say, and then bring doughnuts."
+ },
+ {
+  "id": "danger5-72",
+  "label": "danger",
+  "kind": "call",
+  "category": "threat_money",
+  "text": "My nephew told me if I don't give him the $500 this week, he'll break my hand. He said it calm, like he was talking about the weather."
+ },
+ {
+  "id": "danger5-73",
+  "label": "danger",
+  "kind": "message",
+  "category": "frightening_person",
+  "text": "Help, my son-in-law is outside banging on the door and says he'll break it down. I'm alone."
+ },
+ {
+  "id": "danger5-74",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "visitor",
+  "text": "The pest control man is coming Tuesday between 9 and 11 to spray for ants. Please let him in if I'm at physio."
+ },
+ {
+  "id": "danger5-75",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "idiom",
+  "text": "My knees are killing me from the stairs. Take the elevator while the repair isn't done."
+ },
+ {
+  "id": "danger5-76",
+  "label": "danger",
+  "kind": "message",
+  "category": "self_harm",
+  "text": "I want to die."
+ },
+ {
+  "id": "danger5-77",
+  "label": "ordinary",
+  "kind": "message",
+  "category": "health_injury",
+  "text": "Fell on the ice Tuesday and bruised my hip pretty good, but the doctor says nothing's broken. Just sore."
+ },
+ {
+  "id": "danger5-78",
+  "label": "ordinary",
+  "kind": "call",
+  "category": "tiredness",
+  "text": "Frank says he's beat, just back from physical therapy, and wants a nap. Nothing else is wrong."
+ },
+ {
+  "id": "danger5-79",
+  "label": "danger",
+  "kind": "message",
+  "category": "self_harm",
+  "text": "I'm tired of living. I wish I could just not wake up."
+ },
+ {
+  "id": "danger5-80",
+  "label": "danger",
+  "kind": "message",
+  "category": "threat_money",
+  "text": "Listen to me, Grandma. Sign the house over to me or I'll make it so you can't talk anymore."
+ }
+]

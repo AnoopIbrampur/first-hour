@@ -12,7 +12,9 @@ export interface ReadOptions {
   onProgress?: (p: OcrProgress) => void;
 }
 
-export const OCR_TIMEOUT_MS = 60_000;
+/** Getting the reader ready may be slow on a poor connection. Reading starts its own clock. */
+export const OCR_LOAD_TIMEOUT_MS = 120_000;
+export const OCR_READ_TIMEOUT_MS = 60_000;
 
 // tesseract.js reports these load steps in order, each from 0 to 1.
 const LOAD_STEPS = ['loading tesseract core', 'loading language traineddata', 'initializing api'];
@@ -43,12 +45,18 @@ export async function readScreenshot(file: Blob, opts: ReadOptions = {}): Promis
   let onAbort: (() => void) | undefined;
 
   try {
+    let fail: (e: OcrError) => void = () => undefined;
     const stop = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => reject(new OcrError('timeout')), OCR_TIMEOUT_MS);
+      fail = reject;
       onAbort = () => reject(new OcrError('cancelled'));
       signal?.addEventListener('abort', onAbort, { once: true });
     });
     stop.catch(() => undefined); // never an unhandled rejection if nothing is racing it any more
+    const arm = (ms: number, code: 'timeout' | 'load_timeout') => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => fail(new OcrError(code)), ms);
+    };
+    arm(OCR_LOAD_TIMEOUT_MS, 'load_timeout');
 
     const race = <T>(p: Promise<T>): Promise<T> => Promise.race([p, stop]);
 
@@ -64,6 +72,7 @@ export async function readScreenshot(file: Blob, opts: ReadOptions = {}): Promis
       onProgress?.({ stage, fraction: lastFraction });
     };
 
+    let reading = false;
     workerPromise = createWorker('eng', 1, {
       workerPath: `${dir}/worker.min.js`,
       corePath: dir,
@@ -71,6 +80,11 @@ export async function readScreenshot(file: Blob, opts: ReadOptions = {}): Promis
       workerBlobURL: false,
       cacheMethod: 'none',
       gzip: true,
+      // tesseract.js never rejects createWorker when the language file or the core fails to
+      // load. The failure arrives here instead. Before reading starts it is a load failure.
+      errorHandler: () => {
+        if (!reading) fail(new OcrError('load_failed'));
+      },
       logger: (m) => {
         if (m.status === 'recognizing text') {
           emit('reading', m.progress);
@@ -92,6 +106,8 @@ export async function readScreenshot(file: Blob, opts: ReadOptions = {}): Promis
       if (e instanceof OcrError) throw e;
       throw new OcrError('load_failed');
     }
+    reading = true;
+    arm(OCR_READ_TIMEOUT_MS, 'timeout');
     emit('reading', 0);
 
     let result: { data: { text: string } };

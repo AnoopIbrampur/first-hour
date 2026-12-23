@@ -45,6 +45,8 @@ export function useScreenshot({ onText }: Options) {
       abort.current?.abort();
       const controller = new AbortController();
       abort.current = controller;
+      // A result only counts while this is still the current reading.
+      const current = () => abort.current === controller;
       setUrl(file.type.startsWith('image/') ? URL.createObjectURL(file) : null);
       setState({ phase: 'working', stage: 'loading', fraction: 0 });
       try {
@@ -53,35 +55,40 @@ export function useScreenshot({ onText }: Options) {
           const { text } = await readScreenshot(file, {
             signal: controller.signal,
             onProgress: (p) => {
-              if (!controller.signal.aborted) setState({ phase: 'working', stage: p.stage, fraction: p.fraction });
+              if (current()) setState({ phase: 'working', stage: p.stage, fraction: p.fraction });
             },
           });
-          if (controller.signal.aborted) return;
+          if (!current()) return;
           onTextRef.current(text);
           setState({ phase: 'done' });
         } catch (e) {
-          if (controller.signal.aborted && !(e instanceof OcrError && e.code !== 'cancelled')) {
-            if (abort.current === controller) {
-              setUrl(null);
-              setState({ phase: 'idle' });
-            }
-            return;
-          }
-          if (abort.current !== controller) return;
+          if (!current()) return;
           setUrl(null);
           const code = e instanceof OcrError ? e.code : 'unreadable';
-          setState({ phase: 'error', message: OCR_MESSAGES[code] });
+          if (code === 'cancelled') setState({ phase: 'idle' });
+          else setState({ phase: 'error', message: OCR_MESSAGES[code] });
         }
       } catch {
-        if (abort.current !== controller) return;
+        if (!current()) return;
         setUrl(null);
-        setState({ phase: 'error', message: 'The picture reader did not start. Reload the page and try again, or type the message in the box.' });
+        setState({
+          phase: 'error',
+          message: 'The picture reader did not start. Reload the page and try again, or type the message in the box.',
+        });
       }
     },
     [setUrl],
   );
 
-  const cancel = useCallback(() => abort.current?.abort(), []);
+  /** Goes back to the start at once. Anything the reader finishes later is ignored. */
+  const cancel = useCallback(() => {
+    const running = abort.current;
+    if (!running) return;
+    abort.current = null;
+    running.abort();
+    setUrl(null);
+    setState({ phase: 'idle' });
+  }, [setUrl]);
 
   return { state, previewUrl, start, cancel };
 }

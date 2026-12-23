@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { InputKind } from '@/lib/detector';
 import { Button } from '@/components/Button';
 import { Choice, ChoiceGroup } from '@/components/Choice';
-import { ScreenshotInput } from './ScreenshotInput';
+import { CarefulIcon } from './icons';
+import { SHOT_NOTICE_ID, ScreenshotInput } from './ScreenshotInput';
 import { useScreenshot } from './useScreenshot';
 
 export const KIND_COPY: Record<InputKind, { choice: string; label: string; hint: string; button: string }> = {
@@ -34,16 +35,20 @@ interface Props {
   /** Goes up each time the page should put focus in the field. */
   focusSignal: number;
   busy: boolean;
+  /** Set when checking itself failed. */
+  failed?: boolean;
 }
 
-export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, focusSignal, busy }: Props) {
+export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, focusSignal, busy, failed }: Props) {
   const area = useRef<HTMLTextAreaElement>(null);
   const [emptyTries, setEmptyTries] = useState(0);
   const copy = KIND_COPY[kind];
+  const [addedBelow, setAddedBelow] = useState(false);
   const shot = useScreenshot({
     onText: (read) => {
-      onTextChange(text.trim() === '' ? read : `${text.trimEnd()}\n\n${read}`);
-      area.current?.focus();
+      const below = text.trim() !== '';
+      setAddedBelow(below);
+      onTextChange(below ? `${text.trimEnd()}\n\n${read}` : read);
     },
   });
   const reading = shot.state.phase === 'working';
@@ -95,13 +100,14 @@ export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, fo
           value={text}
           onChange={(e) => onTextChange(e.target.value)}
           onPaste={(e) => {
+            // Words on the clipboard win. A picture is used only when there are no words.
             const image = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
-            if (image) {
+            if (image && e.clipboardData.getData('text/plain') === '') {
               e.preventDefault();
               void shot.start(image);
             }
           }}
-          aria-describedby={showError ? 'check-error check-hint' : 'check-hint'}
+          aria-describedby={[showError ? 'check-error' : '', 'check-hint', shot.state.phase === 'done' ? SHOT_NOTICE_ID : ''].filter(Boolean).join(' ')}
           aria-invalid={showError || undefined}
           rows={9}
           autoComplete="off"
@@ -109,12 +115,19 @@ export function CheckForm({ kind, text, onKindChange, onTextChange, onSubmit, fo
           className="block min-h-60 w-full resize-y rounded-sheet border-2 border-edge bg-sheet p-3 text-xl text-ink"
         />
         <div data-slot="screenshot-input">
-          <ScreenshotInput state={shot.state} previewUrl={shot.previewUrl} onFile={(f) => void shot.start(f)} onCancel={shot.cancel} />
+          <ScreenshotInput state={shot.state} previewUrl={shot.previewUrl} addedBelow={addedBelow} fieldRef={area} onFile={(f) => void shot.start(f)} onCancel={shot.cancel} />
         </div>
         <p className="mt-3 text-ink-soft">
-          What you type stays in this browser. It is not sent anywhere and not saved.
+          What you type or add stays in this browser. It is not sent anywhere and not saved.
         </p>
       </div>
+
+      {failed ? (
+        <p role="alert" className="flex items-start gap-3 rounded-sheet border-l-4 border-caution bg-caution-tint p-3 font-bold">
+          <CarefulIcon size={24} />
+          <span>Something went wrong and we could not check this. Try again, or ask someone you trust.</span>
+        </p>
+      ) : null}
 
       <Button type="submit" disabled={busy || reading} className="w-full sm:w-auto">
         {copy.button}

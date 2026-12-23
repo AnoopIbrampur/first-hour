@@ -1,7 +1,9 @@
 import { OcrError } from './errors';
 
 export const MAX_BYTES = 10 * 1024 * 1024;
-export const MAX_SIDE = 2000;
+/** Most pixels the reader gets, and the longest any side may be. Long scrolling screenshots stay readable. */
+export const MAX_PIXELS = 12_000_000;
+export const MAX_DIM = 8000;
 /** Pictures whose longest side is shorter than this are enlarged, up to MAX_UPSCALE times. */
 export const MIN_SIDE = 1200;
 export const MAX_UPSCALE = 3;
@@ -11,15 +13,19 @@ export function validateFile(file: Blob): void {
   if (file.size > MAX_BYTES) throw new OcrError('too_big');
 }
 
-/** Pure size rule: shrink huge images to MAX_SIDE, enlarge tiny ones toward MIN_SIDE. */
+/** Pure size rule: shrink images over MAX_PIXELS or MAX_DIM, enlarge tiny ones toward MIN_SIDE. */
 export function targetSize(width: number, height: number): { width: number; height: number } {
   const longest = Math.max(width, height);
   let scale = 1;
-  if (longest > MAX_SIDE) scale = MAX_SIDE / longest;
-  else if (longest < MIN_SIDE) scale = Math.min(MAX_UPSCALE, MIN_SIDE / longest);
+  if (longest > MAX_DIM || width * height > MAX_PIXELS) {
+    scale = Math.min(MAX_DIM / longest, Math.sqrt(MAX_PIXELS / (width * height)));
+  } else if (longest < MIN_SIDE) {
+    scale = Math.min(MAX_UPSCALE, MIN_SIDE / longest);
+  }
+  // Rounding down keeps both limits true.
   return {
-    width: Math.max(1, Math.round(width * scale)),
-    height: Math.max(1, Math.round(height * scale)),
+    width: Math.max(1, Math.floor(width * scale)),
+    height: Math.max(1, Math.floor(height * scale)),
   };
 }
 

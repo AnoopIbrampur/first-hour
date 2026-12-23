@@ -13,6 +13,7 @@ export default function Check() {
   const [shown, setShown] = useState(0);
   const [focusSignal, setFocusSignal] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   // Put focus on the result heading each time a result appears.
@@ -22,10 +23,13 @@ export default function Check() {
 
   const run = async () => {
     setBusy(true);
+    setFailed(false);
     try {
       // The person's own words go in unchanged, so every quote is exactly what they wrote.
       setOutcome(await rulesDetector.check({ text, kind }));
       setShown((n) => n + 1);
+    } catch {
+      setFailed(true);
     } finally {
       setBusy(false);
     }
@@ -56,6 +60,7 @@ export default function Check() {
           onSubmit={() => void run()}
           focusSignal={focusSignal}
           busy={busy}
+          failed={failed}
         />
       )}
     </Sheet>

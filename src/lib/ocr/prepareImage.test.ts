@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { OcrError } from './errors';
-import { MAX_BYTES, MAX_SIDE, targetSize, validateFile } from './prepareImage';
+import { MAX_BYTES, MAX_DIM, MAX_PIXELS, targetSize, validateFile } from './prepareImage';
 
 describe('validateFile', () => {
   it('rejects non-images', () => {
@@ -26,8 +26,21 @@ describe('validateFile', () => {
 });
 
 describe('targetSize', () => {
-  it('shrinks huge images to the max side, keeping the ratio', () => {
-    expect(targetSize(4000, 2000)).toEqual({ width: MAX_SIDE, height: 1000 });
+  it('leaves a 4000 by 2000 picture alone, because it is under the pixel limit', () => {
+    expect(targetSize(4000, 2000)).toEqual({ width: 4000, height: 2000 });
+  });
+  it('keeps a long scrolling screenshot at full size', () => {
+    expect(targetSize(1170, 8000)).toEqual({ width: 1170, height: 8000 });
+  });
+  it('shrinks a side over the limit, keeping the ratio', () => {
+    expect(targetSize(1000, 16000)).toEqual({ width: 500, height: 8000 });
+  });
+  it('shrinks a picture with too many pixels', () => {
+    const { width, height } = targetSize(6000, 6000);
+    expect(width * height).toBeLessThanOrEqual(MAX_PIXELS);
+    expect(Math.max(width, height)).toBeLessThanOrEqual(MAX_DIM);
+    expect(width).toBe(height);
+    expect(width).toBeGreaterThan(3400);
   });
   it('enlarges tiny images, but not more than 3 times', () => {
     expect(targetSize(300, 200)).toEqual({ width: 900, height: 600 });

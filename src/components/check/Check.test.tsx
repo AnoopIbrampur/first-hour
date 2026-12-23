@@ -1,7 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { rulesDetector } from '@/lib/detector';
+import type { CheckResult } from '@/lib/detector';
 import { App } from '@/App';
 
 function setup() {
@@ -91,7 +93,10 @@ describe('check result', () => {
     await screen.findByRole('heading', { level: 2, name: 'High risk' });
     expect(screen.getByText('http://amaz0n-help.example.com/verify')).toBeInTheDocument();
     for (const a of document.querySelectorAll('main a')) {
-      expect(a.getAttribute('href') ?? '').not.toMatch(/amaz0n|^https?:|^tel:/);
+      const href = a.getAttribute('href') ?? '';
+      expect(href).not.toMatch(/amaz0n|^https?:/);
+      // The only phone link is the 911 one.
+      if (href.startsWith('tel:')) expect(href).toBe('tel:911');
     }
   });
 
@@ -141,5 +146,91 @@ describe('check result', () => {
     await user.click(await screen.findByRole('button', { name: 'Check something else' }));
     expect(screen.getByRole('textbox')).toHaveValue('');
     expect(screen.getByRole('textbox')).toHaveFocus();
+  });
+});
+
+const NONE_FOUND: CheckResult = {
+  status: 'judged',
+  level: 'none_found',
+  reasons: [],
+  nextStep: 'Do not use any link or number in the message. Use a number you already have.',
+  verify: ['Call the number on the back of your card.'],
+  links: [],
+  limits: [],
+};
+
+describe('the 911 line', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  async function resultFor(result: CheckResult) {
+    vi.spyOn(rulesDetector, 'check').mockResolvedValue(result);
+    const user = setup();
+    await check(user, 'He said he will come to my door and hurt me if I do not answer.');
+    return screen.findByRole('heading', { level: 2 });
+  }
+
+  it.each([
+    ['none found', NONE_FOUND],
+    [
+      'could not judge',
+      { status: 'cannot_judge', limit: 'too_short', message: 'This is too short to judge.', verify: ['Ask someone you trust.'], reasons: [], links: [] } satisfies CheckResult,
+    ],
+  ])('shows it under the heading and before the next step when the result is %s', async (_n, result) => {
+    const heading = await resultFor(result);
+    const line = screen.getByText(/If someone is threatening you or you are in danger,/);
+    const next = screen.getByText(result.status === 'judged' ? result.nextStep : result.message);
+    expect(heading.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(line.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const link = screen.getByRole('link', { name: 'call 911' });
+    expect(link).toHaveAttribute('href', 'tel:911');
+    expect(link.className).toMatch(/min-h-12/);
+    expect(line.closest('div')?.className ?? '').not.toMatch(/urgent-tint/);
+  });
+
+  it('is not said twice when the next step already names 911', async () => {
+    await resultFor({ ...NONE_FOUND, nextStep: 'If you feel in danger, call 911. Stop replying.' });
+    expect(screen.queryByText(/If someone is threatening you/)).not.toBeInTheDocument();
+    const links = screen.getAllByRole('link', { name: /911/ });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute('href', 'tel:911');
+  });
+});
+
+describe('when checking fails', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('says so in plain words and keeps the text', async () => {
+    vi.spyOn(rulesDetector, 'check').mockRejectedValue(new Error('boom'));
+    const user = setup();
+    await check(user, SCAM);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Something went wrong and we could not check this. Try again, or ask someone you trust.',
+    );
+    expect(screen.getByRole('textbox')).toHaveValue(SCAM);
+    expect(screen.getByRole('button', { name: 'Check this message' })).toBeEnabled();
+  });
+});
+
+describe('links', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('lists a link written twice once', async () => {
+    const link = { raw: 'http://amaz0n-help.example.com/verify', notes: ['The name is spelled with a zero.'] } as CheckResult['links'][number];
+    vi.spyOn(rulesDetector, 'check').mockResolvedValue({ ...NONE_FOUND, links: [link, { ...link }] });
+    const user = setup();
+    await check(user, SCAM);
+    await screen.findByRole('heading', { level: 2 });
+    expect(screen.getAllByText(link.raw)).toHaveLength(1);
+  });
+
+  it('says "What we noticed" when it could not judge but has reasons', async () => {
+    const reason = { group: 'secrecy', title: 'Asks you to keep it secret', explanation: 'x', quote: 'tell no one', start: 0, end: 5 } as never;
+    vi.spyOn(rulesDetector, 'check').mockResolvedValue({
+      status: 'cannot_judge', limit: 'not_english', message: 'We can only read English.', verify: ['Ask someone you trust.'], reasons: [reason], links: [],
+    });
+    const user = setup();
+    await check(user, SCAM);
+    expect(await screen.findByRole('heading', { level: 3, name: 'What we noticed' })).toBeInTheDocument();
+    expect(screen.queryByText('Why we say this')).not.toBeInTheDocument();
   });
 });

@@ -16,9 +16,34 @@ function htmlFromConfig(): Plugin {
   };
 }
 
+/** Preloads the main (Latin) font file so text does not flash in a fallback font. */
+function preloadFont(): Plugin {
+  let base = '/';
+  return {
+    name: 'preload-font',
+    configResolved(c) {
+      base = c.base;
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const file = Object.keys(ctx.bundle ?? {}).find((f) => /atkinson-hyperlegible-next-latin-wght-normal.*\.woff2$/.test(f));
+        if (!file) return [];
+        return [
+          {
+            tag: 'link',
+            attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `${base}${file}` },
+            injectTo: 'head',
+          },
+        ];
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
-  plugins: [react(), tailwindcss(), htmlFromConfig()],
+  plugins: [react(), tailwindcss(), htmlFromConfig(), preloadFont()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

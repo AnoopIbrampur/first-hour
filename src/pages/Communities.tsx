@@ -1,5 +1,6 @@
 import { formatChecked } from '@/components/recovery/format';
 import type { ReactNode } from 'react';
+import { Button } from '@/components/Button';
 import { PageHeading } from '@/components/PageHeading';
 import { Sheet } from '@/components/Sheet';
 import { config } from '@/config';
@@ -62,6 +63,11 @@ export default function Communities() {
 
       <Section heading={t.how.heading}>
         <List items={t.how.items} />
+        <div className="mt-6 flex">
+          <Button to="/front-desk" variant="secondary">
+            See the front-desk sheet
+          </Button>
+        </div>
       </Section>
 
       <Section heading={t.does.heading}>

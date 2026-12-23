@@ -23,6 +23,7 @@ export const COMMUNITIES = {
       'Each step names its official source, such as the FTC or the FBI. The printed plan usually fits on one page.',
       'Call scripts give staff and residents the words to say to a bank, a payment app, or a gift card company.',
       'If a message looks odd, staff can paste it in and see known warning signs, with the exact words that raised them.',
+      'A one-page sheet for the front desk has the first steps, a code to scan, and space for your own contacts.',
       'A simple list helps a community notice when several residents get the same kind of call.',
     ],
   },

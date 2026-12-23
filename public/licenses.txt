@@ -36,3 +36,11 @@ this page), copied from the package it belongs to when the site was built.
    Full text: licenses/atkinson-hyperlegible-next-OFL.txt
    Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
    (https://github.com/googlefonts/atkinson-hyperlegible-next).
+
+5. uqr 0.1.3
+   What it is: the QR code maker. It draws the code on the front-desk sheet, in your
+   browser, from the site address.
+   Licence: MIT.
+   Full text: licenses/uqr-LICENSE.txt
+   Copyright (c) Project Nayuki
+   Copyright (c) 2023 Anthony Fu (https://github.com/antfu)

@@ -75,6 +75,9 @@ export function IncidentList() {
         <Button to="/staff/summary" variant="secondary">
           Monthly summary
         </Button>
+        <Button to="/front-desk" variant="secondary">
+          Front-desk sheet
+        </Button>
       </div>
 
       {patterns.length > 0 ? (

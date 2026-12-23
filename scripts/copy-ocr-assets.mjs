@@ -33,6 +33,7 @@ const licenses = [
   [join(nm, 'tesseract.js', 'LICENSE.md'), 'tesseract.js-LICENSE.md'],
   [join(nm, 'tesseract.js-core', 'LICENSE'), 'tesseract.js-core-LICENSE.txt'],
   [join(nm, '@fontsource-variable', 'atkinson-hyperlegible-next', 'LICENSE'), 'atkinson-hyperlegible-next-OFL.txt'],
+  [join(nm, 'uqr', 'LICENSE'), 'uqr-LICENSE.txt'],
 ];
 for (const [src] of licenses) {
   if (!existsSync(src)) {

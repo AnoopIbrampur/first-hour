@@ -27,6 +27,7 @@ const states: Record<string, (page: Page) => Promise<void>> = {
   home: (p) => gotoRoute(p, '/'),
   'not found': (p) => gotoRoute(p, '/not-a-page'),
   communities: (p) => gotoRoute(p, '/communities'),
+  'front desk': (p) => gotoRoute(p, '/front-desk'),
 
   'check danger question': (p) => gotoRoute(p, '/check'),
   'check danger yes': async (p) => {
@@ -247,7 +248,7 @@ async function smallTargets(page: Page): Promise<string[]> {
   });
 }
 
-const pageStates = ['home', 'check danger question', 'check danger yes', 'check form', 'check high', 'recover question 1', 'recover plan', 'recover report draft', 'staff empty', 'staff sample data', 'staff new form', 'staff summary', 'communities', 'not found'];
+const pageStates = ['home', 'check danger question', 'check danger yes', 'check form', 'check high', 'recover question 1', 'recover plan', 'recover report draft', 'staff empty', 'staff sample data', 'staff new form', 'staff summary', 'communities', 'front desk', 'not found'];
 
 test.describe('touch targets, focus and zoom', () => {
   for (const name of pageStates) {

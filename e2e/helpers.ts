@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
-export const routes = ['/', '/check', '/recover', '/staff', '/communities', '/not-a-page'] as const;
+export const routes = ['/', '/check', '/recover', '/staff', '/communities', '/front-desk', '/not-a-page'] as const;
 
 export async function expectNoSeriousA11yIssues(page: Page) {
   const results = await new AxeBuilder({ page }).analyze();

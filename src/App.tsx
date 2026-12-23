@@ -7,6 +7,7 @@ import { Home } from '@/pages/Home';
 const Check = lazy(() => import('@/pages/Check'));
 const Recover = lazy(() => import('@/pages/Recover'));
 const Staff = lazy(() => import('@/pages/Staff'));
+const FrontDesk = lazy(() => import('@/pages/FrontDesk'));
 const Communities = lazy(() => import('@/pages/Communities'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
@@ -24,6 +25,7 @@ export function App() {
               <Route path="/check" element={<Check />} />
               <Route path="/recover" element={<Recover />} />
               <Route path="/staff/*" element={<Staff />} />
+              <Route path="/front-desk" element={<FrontDesk />} />
               <Route path="/communities" element={<Communities />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

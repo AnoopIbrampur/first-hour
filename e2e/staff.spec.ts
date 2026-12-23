@@ -412,6 +412,24 @@ test('unreadable saved reports are kept, counted, and removed only by Delete all
   await expect(page.getByText(/could not be read/)).toHaveCount(0);
 });
 
+test('Delete all data is offered when only unreadable records exist', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (window.localStorage.getItem('first-hour:staff-incidents') === null) {
+      window.localStorage.setItem(
+        'first-hour:staff-incidents',
+        JSON.stringify({ version: 1, incidents: [{ id: 'odd', date: 'nonsense', note: 'keep me' }] }),
+      );
+    }
+  });
+  await gotoRoute(page, '/staff');
+  await expect(page.getByText('1 saved report could not be read. It has been kept.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'No reports yet' })).toBeVisible();
+  await page.getByRole('button', { name: 'Delete all data' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Yes, delete all data' }).click();
+  await expect(page.getByText(/could not be read/)).toHaveCount(0);
+  expect(await page.evaluate(() => window.localStorage.getItem('first-hour:staff-incidents'))).toBeNull();
+});
+
 test('records from a newer version say to reload and cannot be cleared', async ({ page }) => {
   await page.addInitScript(() =>
     window.localStorage.setItem('first-hour:staff-incidents', JSON.stringify({ version: 99, incidents: [] })),

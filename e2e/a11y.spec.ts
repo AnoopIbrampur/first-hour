@@ -206,7 +206,8 @@ async function focusIsVisible(page: Page): Promise<string[]> {
         const s = getComputedStyle(n);
         return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || s.boxShadow !== 'none';
       };
-      return { label, mark, ok: draws(el) || draws(el.closest('label')) };
+      // The app moves focus to a heading after some actions. Tab never stops there, so it needs no ring.
+      return { label, mark, ok: el.tabIndex < 0 || draws(el) || draws(el.closest('label')) };
     });
     if (!stop || seen.has(stop.mark)) break;
     seen.add(stop.mark);

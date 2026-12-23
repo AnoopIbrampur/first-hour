@@ -235,6 +235,7 @@ test('print: the typical case fits on one page, with the sheet showing', async (
   const text = await page.getByTestId('print-plan').innerText();
   expect(text).toMatch(/Sources: FTC \(consumer\.ftc\.gov/);
   expect(text).toContain('This is an early demo.');
+  expect(text).toContain('consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams');
   expect(text).not.toContain('Show what to say');
 
   const pdf = await page.pdf({ format: 'Letter', printBackground: true });

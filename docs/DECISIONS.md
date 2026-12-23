@@ -83,3 +83,9 @@ site, so there is nothing to store and nothing personal on screen. Each line rep
 and names it in the code, and phone numbers are read from that step, so the sheet cannot drift from
 its sources. The QR code always opens the live site (`siteUrl` in `src/config.ts`), even when the
 sheet is printed from a test copy. If the site moves, change `siteUrl` and print the sheet again.
+
+**D24. The demo is a tour of the real pages, not a copy of them.** Each stop at `/demo` opens the
+working page with a made-up example, so the demo cannot drift from the product. It runs in memory: it
+never reads or writes the saved plan or the staff records, and a browser test compares both before and
+after the whole tour. Every stop, printout and copied plan says it is an example. The front-desk sheet
+is the exception: it holds no story, so a copy printed from the tour is a real one.

@@ -5,6 +5,9 @@ staff.
 
 **Try it: https://anoopibrampur.github.io/first-hour/**
 
+**Just looking?** [Take the tour](https://anoopibrampur.github.io/first-hour/#/demo). It walks through
+each part with a made-up example, and nothing you do in it is saved.
+
 This is an early demo. It gives general information, not legal or financial advice.
 
 ![A first-hour plan with numbered steps under the heading Right now](docs/images/plan.png)
@@ -69,6 +72,7 @@ npm run dev
 | --- | --- |
 | `src/content/recovery` | Recovery steps, scripts and sources |
 | `src/content/frontDesk.ts` | The front-desk sheet, built from the recovery steps |
+| `src/content/demo.ts` | The story and examples for the tour |
 | `src/lib/recovery` | Turns answers into an ordered plan |
 | `src/lib/detector` | Warning-sign rules, behind a `Detector` interface |
 | `src/lib/incidents` | Browser storage for staff records, behind an `IncidentStore` interface |

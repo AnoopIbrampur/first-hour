@@ -10,6 +10,8 @@ https://anoopibrampur.github.io/first-hour/
   about danger first, and every result shows when to call 911.
 - **Front-desk sheet:** at `/front-desk`. One printed page on Letter and A4 in Chrome. Safari's engine
   measures the same height. Firefox and a real printer have not been tried.
+- **Demo tour:** at `/demo`. Four stops on the real pages with a made-up story. Browser tests confirm
+  that it leaves a saved plan and saved reports unchanged. No one outside the project has tried it.
 - **Work for people:** see `NEEDS_HUMAN.md`.
 - **To resume:** read `CLAUDE.md`, `SAFETY.md` and this file, then run `npm install` and
   `npm run check`.

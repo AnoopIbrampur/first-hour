@@ -2,6 +2,9 @@
 
 For a senior living manager. Use a laptop or tablet. Everything here is invented.
 
+This script is for a call you lead. For someone looking on their own, send them the tour:
+https://anoopibrampur.github.io/first-hour/#/demo
+
 **Before you start**
 
 1. Open the live site once while you have internet.

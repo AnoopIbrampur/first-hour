@@ -11,14 +11,14 @@ test('home choices lead to their pages', async ({ page }) => {
   await gotoRoute(page, '/');
   await page.getByRole('main').getByRole('link', { name: /something already happened/i }).click();
   await expect(page).toHaveURL(/#\/recover$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Something already happened' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Is anyone in danger/ })).toBeVisible();
 });
 
 test('refreshing /#/recover stays there', async ({ page }) => {
   await gotoRoute(page, '/recover');
   await page.reload();
   await expect(page).toHaveURL(/#\/recover$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Something already happened' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Is anyone in danger/ })).toBeVisible();
 });
 
 test('the recovery link is visible in the header at 360px', async ({ page }) => {

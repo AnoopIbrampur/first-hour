@@ -31,7 +31,7 @@ export const prizeRefundSignals: Signal[] = [
     id: 'medicare_offer',
     group: 'prize_refund',
     title: 'Offers a free medical item or a new Medicare card',
-    explanation: 'Medicare does not send texts or calls offering free braces, tests or new cards.',
+    explanation: 'An offer of a free brace, a free test or a new Medicare card is a warning sign.',
     weight: 0.55,
     patterns: g(
       String.raw`\bfree\b${CL}{0,30}?\b(?:back brace|knee brace|knee supports?|genetic test|dna (?:test|kit)|cheek swab|medical alert|catheters?|diabetic (?:supplies|testing)|walker)\b`,

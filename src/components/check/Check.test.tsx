@@ -180,7 +180,7 @@ describe('the 911 line', () => {
     ],
   ])('shows it under the heading and before the next step when the result is %s', async (_n, result) => {
     const heading = await resultFor(result);
-    const line = screen.getByText(/If someone is threatening you or you are in danger,/);
+    const line = screen.getByText(/If someone is threatening or hurting you, will not leave, or might hurt themselves,/);
     const next = screen.getByText(result.status === 'judged' ? result.nextStep : result.message);
     expect(heading.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(line.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -190,9 +190,14 @@ describe('the 911 line', () => {
     expect(line.closest('div')?.className ?? '').not.toMatch(/urgent-tint/);
   });
 
+  it('adds the limit line under it only when nothing was found or it could not judge', async () => {
+    await resultFor(NONE_FOUND);
+    expect(screen.getByText('This tool looks for signs of a scam. It cannot tell whether someone is in danger.')).toBeInTheDocument();
+  });
+
   it('is not said twice when the next step already names 911', async () => {
     await resultFor({ ...NONE_FOUND, nextStep: 'If you feel in danger, call 911. Stop replying.' });
-    expect(screen.queryByText(/If someone is threatening you/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/If someone is threatening or hurting you/)).not.toBeInTheDocument();
     const links = screen.getAllByRole('link', { name: /911/ });
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute('href', 'tel:911');
@@ -218,7 +223,7 @@ describe('when checking fails', () => {
     const user = setup();
     await check(user, SCAM);
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('If someone is threatening you or you are in danger, call 911.');
+    expect(alert).toHaveTextContent('If someone is threatening or hurting you, will not leave, or might hurt themselves, call 911.');
     expect(alert.querySelector('a[href="tel:911"]')).not.toBeNull();
   });
 });

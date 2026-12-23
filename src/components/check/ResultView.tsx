@@ -75,6 +75,11 @@ export const ResultView = forwardRef<HTMLHeadingElement, Props>(function ResultV
           </h2>
         </div>
         {names911 ? null : <DangerLine />}
+        {!judged || result.level === 'none_found' ? (
+          <p className="max-w-none" data-testid="danger-limit">
+            This tool looks for signs of a scam. It cannot tell whether someone is in danger.
+          </p>
+        ) : null}
         <p className="max-w-none text-2xl font-bold">
           {names911
             ? nextStep.split(/(\b911\b)/).map((part, i) => (part === '911' ? <Call911 key={i} label="911" /> : part))

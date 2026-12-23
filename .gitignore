@@ -12,3 +12,4 @@ blob-report
 .claude/settings.local.json
 .claude/launch.json
 .playwright-mcp
+public/ocr
